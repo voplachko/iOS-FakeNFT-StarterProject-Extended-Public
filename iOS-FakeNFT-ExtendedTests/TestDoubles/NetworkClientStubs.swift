@@ -25,6 +25,7 @@ actor NetworkClientStub: NetworkClient {
 actor RoutingNetworkClientStub: NetworkClient {
     private let routes: [String: String]
     private(set) var requestedPaths: [String] = []
+    private(set) var requestedURLs: [URL] = []
     private var inFlight = 0
     private(set) var maxInFlight = 0
 
@@ -35,6 +36,9 @@ actor RoutingNetworkClientStub: NetworkClient {
     func send(request: NetworkRequest) async throws -> Data {
         let path = request.endpoint?.path ?? ""
         requestedPaths.append(path)
+        if let url = request.endpoint {
+            requestedURLs.append(url)
+        }
         inFlight += 1
         maxInFlight = max(maxInFlight, inFlight)
         // Случайная задержка — ответы приходят не по порядку.

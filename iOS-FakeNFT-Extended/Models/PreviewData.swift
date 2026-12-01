@@ -96,4 +96,72 @@ extension Currency {
         )
     ]
 }
+
+extension User {
+    static let previews: [User] = [
+        User(
+            id: "1",
+            name: "Alex",
+            avatar: "",
+            description: "Коллекционер NFT",
+            website: "https://practicum.yandex.ru/ios-developer",
+            nfts: ["1", "2"],
+            rating: 51
+        ),
+        User(
+            id: "2",
+            name: "Bill",
+            avatar: "",
+            description: "Коллекционер NFT",
+            website: "https://practicum.yandex.ru/ios-developer",
+            nfts: ["1", "2", "3"],
+            rating: 35
+        ),
+        User(
+            id: "3",
+            name: "Alla",
+            avatar: "",
+            description: "Коллекционер NFT",
+            website: "https://practicum.yandex.ru/ios-developer",
+            nfts: ["1"],
+            rating: 71
+        ),
+        User(
+            id: "4",
+            name: "Mads",
+            avatar: "",
+            description: "Коллекционер NFT",
+            website: "https://practicum.yandex.ru/ios-developer",
+            nfts: ["1", "2"],
+            rating: 61
+        ),
+        User(
+            id: "5",
+            name: "Timothée",
+            avatar: "",
+            description: "Коллекционер NFT",
+            website: "https://practicum.yandex.ru/ios-developer",
+            nfts: ["1", "2", "3"],
+            rating: 45
+        ),
+        User(
+            id: "6",
+            name: "Lea",
+            avatar: "",
+            description: "Коллекционер NFT",
+            website: "https://practicum.yandex.ru/ios-developer",
+            nfts: ["1"],
+            rating: 23
+        ),
+        User(
+            id: "7",
+            name: "Eric",
+            avatar: "",
+            description: "Коллекционер NFT",
+            website: "https://practicum.yandex.ru/ios-developer",
+            nfts: ["1", "2"],
+            rating: 11
+        )
+    ]
+}
 #endif
