@@ -9,6 +9,7 @@ final class ServicesAssembly {
     let profileService: ProfileService
     let orderService: OrderService
     let collectionsService: CollectionsService
+    let currencyService: CurrencyService
     let nftService: NftService
 
     init(
@@ -20,6 +21,7 @@ final class ServicesAssembly {
         self.profileService = ProfileServiceImpl(networkClient: networkClient)
         self.orderService = OrderServiceImpl(networkClient: networkClient)
         self.collectionsService = CollectionsServiceImpl(networkClient: networkClient)
+        self.currencyService = CurrencyServiceImpl(networkClient: networkClient)
         self.nftService = NftServiceImpl(networkClient: networkClient, storage: nftStorage)
     }
 }
