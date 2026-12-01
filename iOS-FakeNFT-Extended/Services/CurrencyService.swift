@@ -30,17 +30,21 @@ actor CurrencyServiceMock: CurrencyService {
     private let currencies: [Currency]
     private let isPaymentSuccessful: Bool
     private let error: Error?
+    private let paymentError: Error?
     private let delay: Duration
+    private(set) var paidCurrencyIds: [String] = []
 
     init(
         currencies: [Currency] = Currency.previews,
         isPaymentSuccessful: Bool = true,
         error: Error? = nil,
+        paymentError: Error? = nil,
         delay: Duration = .zero
     ) {
         self.currencies = currencies
         self.isPaymentSuccessful = isPaymentSuccessful
         self.error = error
+        self.paymentError = paymentError
         self.delay = delay
     }
 
@@ -50,7 +54,11 @@ actor CurrencyServiceMock: CurrencyService {
     }
 
     func pay(currencyId: String) async throws -> PaymentResult {
+        paidCurrencyIds.append(currencyId)
         try await simulateNetwork()
+        if let paymentError {
+            throw paymentError
+        }
         return PaymentResult(
             id: currencyId,
             success: isPaymentSuccessful,
