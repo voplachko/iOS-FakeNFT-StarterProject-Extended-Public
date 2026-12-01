@@ -5,6 +5,7 @@ struct CartView: View {
     @State private var viewModel: CartViewModel
     @Environment(UserStore.self) private var userStore
     @State private var isPaymentPresented = false
+    @State private var nftToRemove: Nft?
 
     init(userStore: UserStore, nftService: NftService) {
         _viewModel = State(initialValue: CartViewModel(userStore: userStore, nftService: nftService))
@@ -26,6 +27,11 @@ struct CartView: View {
                 Button(NSLocalizedString("Error.cancel", comment: ""), role: .cancel) {}
                 Button(NSLocalizedString("Error.repeat", comment: "")) {
                     Task { await viewModel.load() }
+                }
+            }
+            .cartDeleteConfirmation(item: $nftToRemove) { nft in
+                withAnimation(.easeOut(duration: Constants.removalAnimationDuration)) {
+                    viewModel.remove(nft)
                 }
             }
             .task { await viewModel.load() }
@@ -59,9 +65,7 @@ struct CartView: View {
         List {
             ForEach(viewModel.sortedNfts) { nft in
                 CartCell(nft: nft) {
-                    withAnimation(.easeOut(duration: Constants.removalAnimationDuration)) {
-                        viewModel.remove(nft)
-                    }
+                    nftToRemove = nft
                 }
                 .cartRowStyle()
             }

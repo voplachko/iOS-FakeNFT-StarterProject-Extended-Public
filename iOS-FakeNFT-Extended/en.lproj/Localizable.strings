@@ -35,3 +35,6 @@
 "Cart.count" = "%ld NFT";
 "Cart.toPayment" = "К оплате";
 "Cart.pay" = "Выберите способ оплаты";
+"Cart.deleteConfirmation" = "Вы уверены, что хотите удалить объект из корзины?";
+"Cart.delete" = "Удалить";
+"Cart.back" = "Вернуться";
