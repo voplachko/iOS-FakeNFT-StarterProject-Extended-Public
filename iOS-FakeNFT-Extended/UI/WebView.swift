@@ -64,7 +64,6 @@ struct WebView: UIViewRepresentable {
 struct WebScreen: View {
     let url: URL
 
-    @Environment(\.dismiss) private var dismiss
     @State private var progress: Double = 0
     @State private var isLoading = true
 
@@ -74,32 +73,19 @@ struct WebScreen: View {
             progress: $progress,
             isLoading: $isLoading
         )
-            .ignoresSafeArea(edges: .bottom)
-            .overlay(alignment: .top) {
-                if isLoading {
-                    ProgressView(value: progress)
-                        .progressViewStyle(.linear)
-                        .tint(.ypBlue)
-                        .accessibilityLabel(Text(NSLocalizedString("Web.loading", comment: "")))
-                }
+        .ignoresSafeArea(edges: .bottom)
+        .overlay(alignment: .top) {
+            if isLoading {
+                ProgressView(value: progress)
+                    .progressViewStyle(.linear)
+                    .tint(.ypBlue)
+                    .accessibilityLabel(Text(NSLocalizedString("Web.loading", comment: "")))
             }
-            .background(.ypWhite)
-            .toolbar(.visible, for: .navigationBar)
-            .navigationBarBackButtonHidden(true)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button {
-                        dismiss()
-                    } label: {
-                        Image(systemName: "chevron.backward")
-                            .font(.ypBold17)
-                            .foregroundStyle(.ypBlack)
-                    }
-                    .accessibilityLabel(Text(NSLocalizedString("Common.back", comment: "")))
-                }
-            }
-            .toolbar(.hidden, for: .tabBar)
+        }
+        .background(.ypWhite)
+        .toolbar(.visible, for: .navigationBar)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .tabBar)
     }
 }
 

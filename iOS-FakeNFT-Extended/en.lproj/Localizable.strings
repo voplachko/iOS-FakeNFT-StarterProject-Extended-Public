@@ -8,7 +8,6 @@
 "Error.title" = "Ошибка";
 "Rating.accessibility" = "Рейтинг %ld из %ld";
 "Web.loading" = "Загрузка страницы";
-"Common.back" = "Назад";
 "Sort.title" = "Сортировка";
 "Sort.byName" = "По имени";
 "Sort.byTitle" = "По названию";
@@ -34,7 +33,14 @@
 "Cart.price" = "Цена";
 "Cart.count" = "%ld NFT";
 "Cart.toPayment" = "К оплате";
-"Cart.pay" = "Выберите способ оплаты";
 "Cart.deleteConfirmation" = "Вы уверены, что хотите удалить объект из корзины?";
 "Cart.delete" = "Удалить";
 "Cart.back" = "Вернуться";
+"Currency.title" = "Выберите способ оплаты";
+"Currency.agreementPrefix" = "Совершая покупку, вы соглашаетесь с условиями";
+"Currency.agreementLink" = "Пользовательского соглашения";
+"Currency.pay" = "Оплатить";
+"Payment.failed" = "Не удалось произвести оплату";
+"Payment.success" = "Успех! Оплата прошла, поздравляем с покупкой!";
+"Common.back" = "Назад";
+"Payment.backToCart" = "Вернуться в корзину";

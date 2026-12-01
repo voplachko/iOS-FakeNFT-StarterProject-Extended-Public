@@ -97,6 +97,18 @@ final class UserStore {
         cartIds = Set(order.nfts)
     }
 
+    func clearCart() async throws {
+        await cartSync?.value
+        let previous = cartIds
+        cartIds = []
+        do {
+            _ = try await orderService.updateOrder(nfts: [])
+        } catch {
+            cartIds = previous
+            throw error
+        }
+    }
+
     // MARK: - Mutations
 
     @discardableResult

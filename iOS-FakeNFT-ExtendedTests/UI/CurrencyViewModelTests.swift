@@ -54,21 +54,33 @@ final class CurrencyViewModelTests: XCTestCase {
         XCTAssertFalse(viewModel.isSelected(currencies[0]))
     }
 
-    func testSuccessfulPaymentNavigatesAndRefreshesCart() async {
+    func testSuccessfulPaymentShowsSuccessAndClearsCart() async {
         let orders = OrderServiceStub()
         let service = CurrencyServiceMock(currencies: currencies, isPaymentSuccessful: true)
         let (viewModel, store) = await makeViewModel(service: service, orders: orders)
         await viewModel.load()
         viewModel.select(currencies[1])
-        await orders.setServerNfts([])
 
         await viewModel.pay()
 
-        XCTAssertTrue(viewModel.isPaymentSucceeded)
+        XCTAssertTrue(viewModel.isSuccessPresented)
         XCTAssertFalse(viewModel.isPaymentErrorPresented)
-        XCTAssertTrue(store.cartIds.isEmpty, "После оплаты корзина обновлена с сервера")
+        XCTAssertTrue(store.cartIds.isEmpty)
+        let sent = await orders.sentNfts
+        XCTAssertEqual(sent.last, [], "После оплаты уходит PUT пустого заказа")
         let paid = await service.paidCurrencyIds
         XCTAssertEqual(paid, ["4"])
+    }
+
+    func testClosingSuccessScreenResetsState() async {
+        let (viewModel, _) = await makeViewModel(service: CurrencyServiceMock(currencies: currencies))
+        await viewModel.load()
+        viewModel.select(currencies[0])
+        await viewModel.pay()
+
+        viewModel.isSuccessPresented = false
+
+        XCTAssertEqual(viewModel.paymentState, .idle)
     }
 
     func testDeclinedPaymentShowsError() async {

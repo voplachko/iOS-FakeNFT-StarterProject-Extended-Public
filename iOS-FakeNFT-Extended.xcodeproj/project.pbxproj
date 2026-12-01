@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		F1A0B0C02E0A001F00000002 /* PaymentSuccessView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001F00000001 /* PaymentSuccessView.swift */; };
+		F1A0B0C02E0A001D00000002 /* CurrencyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001D00000001 /* CurrencyView.swift */; };
 		F1A0B0C02E0A001C00000002 /* CurrencyViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001C00000001 /* CurrencyViewModel.swift */; };
 		F1A0B0C02E0A001B00000002 /* CartDeleteConfirmation.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001B00000001 /* CartDeleteConfirmation.swift */; };
 		F1A0B0C02E0A001A00000002 /* CartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001A00000001 /* CartView.swift */; };
@@ -95,9 +97,10 @@
 		F1A0B0C02E0A000500000004 /* OrderRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A000500000003 /* OrderRequests.swift */; };
 		F1A0B0C02E0A000600000002 /* UserStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A000600000001 /* UserStore.swift */; };
 		F1A0B0C02E0A001800000004 /* NftLoadingPlaceholder.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001800000003 /* NftLoadingPlaceholder.swift */; };
+		F1A0B0C02E0A001E00000002 /* BackButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001E00000001 /* BackButton.swift */; };
 		F1A0B0C02E0A000700000002 /* RatingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A000700000001 /* RatingView.swift */; };
 		F1A0B0C02E0A000700000004 /* LoadingOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A000700000003 /* LoadingOverlay.swift */; };
-		F1A0B0C02E0A001500000004 /* UINavigationController+SwipeBack.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001500000003 /* UINavigationController+SwipeBack.swift */; };
+		F1A0B0C02E0A001E00000004 /* UINavigationController+SwipeBack.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001E00000003 /* UINavigationController+SwipeBack.swift */; };
 		F1A0B0C02E0A000700000006 /* PriceFormatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A000700000005 /* PriceFormatting.swift */; };
 		F1A0B0C02E0A000800000002 /* WebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A000800000001 /* WebView.swift */; };
 		F1A0B0C02E0A000900000002 /* SplashTimeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A000900000001 /* SplashTimeline.swift */; };
@@ -124,6 +127,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		F1A0B0C02E0A001F00000001 /* PaymentSuccessView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentSuccessView.swift; sourceTree = "<group>"; };
+		F1A0B0C02E0A001D00000001 /* CurrencyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrencyView.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A001C00000001 /* CurrencyViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrencyViewModel.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A001B00000001 /* CartDeleteConfirmation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartDeleteConfirmation.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A001A00000001 /* CartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartView.swift; sourceTree = "<group>"; };
@@ -213,9 +218,10 @@
 		F1A0B0C02E0A000500000003 /* OrderRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderRequests.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A000600000001 /* UserStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserStore.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A001800000003 /* NftLoadingPlaceholder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NftLoadingPlaceholder.swift; sourceTree = "<group>"; };
+		F1A0B0C02E0A001E00000001 /* BackButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BackButton.swift"; sourceTree = "<group>"; };
 		F1A0B0C02E0A000700000001 /* RatingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatingView.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A000700000003 /* LoadingOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingOverlay.swift; sourceTree = "<group>"; };
-		F1A0B0C02E0A001500000003 /* UINavigationController+SwipeBack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UINavigationController+SwipeBack.swift"; sourceTree = "<group>"; };
+		F1A0B0C02E0A001E00000003 /* UINavigationController+SwipeBack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UINavigationController+SwipeBack.swift"; sourceTree = "<group>"; };
 		F1A0B0C02E0A000700000005 /* PriceFormatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PriceFormatting.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A000800000001 /* WebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebView.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A000900000001 /* SplashTimeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashTimeline.swift; sourceTree = "<group>"; };
@@ -254,6 +260,8 @@
 		F1A0B0C02E0A001C00000000 /* Currency */ = {
 			isa = PBXGroup;
 			children = (
+				F1A0B0C02E0A001D00000001 /* CurrencyView.swift */,
+				F1A0B0C02E0A001F00000001 /* PaymentSuccessView.swift */,
 				F1A0B0C02E0A001C00000001 /* CurrencyViewModel.swift */,
 			);
 			path = Currency;
@@ -362,6 +370,7 @@
 		F1A0B0C02E0A000D00000011 /* Components */ = {
 			isa = PBXGroup;
 			children = (
+				F1A0B0C02E0A001E00000001 /* BackButton.swift */,
 				F1A0B0C02E0A000700000001 /* RatingView.swift */,
 				F1A0B0C02E0A001800000003 /* NftLoadingPlaceholder.swift */,
 				F1A0B0C02E0A000700000003 /* LoadingOverlay.swift */,
@@ -453,7 +462,7 @@
 				ABC5E1A22C31F7E8002B4068 /* NetworkClient */,
 				ABC5E1A72C31FA90002B4068 /* DateFormatters+Presets.swift */,
 				F1A0B0C02E0A000B00000001 /* SortOptions.swift */,
-				F1A0B0C02E0A001500000003 /* UINavigationController+SwipeBack.swift */,
+				F1A0B0C02E0A001E00000003 /* UINavigationController+SwipeBack.swift */,
 				F1A0B0C02E0A000700000005 /* PriceFormatting.swift */,
 			);
 			path = Foundation;
@@ -744,6 +753,8 @@
 				ABC5E1DD2C3204DC002B4068 /* CellsReusingUtils.swift in Sources */,
 				ABC5E1B52C31FC57002B4068 /* TabBarView.swift in Sources */,
 				F1A0B0C02E0A001C00000002 /* CurrencyViewModel.swift in Sources */,
+				F1A0B0C02E0A001D00000002 /* CurrencyView.swift in Sources */,
+				F1A0B0C02E0A001F00000002 /* PaymentSuccessView.swift in Sources */,
 				F1A0B0C02E0A001900000002 /* CartViewModel.swift in Sources */,
 				F1A0B0C02E0A001A00000002 /* CartView.swift in Sources */,
 				F1A0B0C02E0A001B00000002 /* CartDeleteConfirmation.swift in Sources */,
@@ -771,6 +782,7 @@
 				F1A0B0C02E0A001200000002 /* ActionSheet.swift in Sources */,
 				F1A0B0C02E0A000700000004 /* LoadingOverlay.swift in Sources */,
 				F1A0B0C02E0A000700000002 /* RatingView.swift in Sources */,
+				F1A0B0C02E0A001E00000002 /* BackButton.swift in Sources */,
 				F1A0B0C02E0A001800000004 /* NftLoadingPlaceholder.swift in Sources */,
 				ABC5E1A42C31F800002B4068 /* NetworkClient.swift in Sources */,
 				ABC5E1D32C320438002B4068 /* NftDetailAssembly.swift in Sources */,
@@ -803,7 +815,7 @@
 				ABC5E1A82C31FA90002B4068 /* DateFormatters+Presets.swift in Sources */,
 				F1A0B0C02E0A000B00000002 /* SortOptions.swift in Sources */,
 				F1A0B0C02E0A000700000006 /* PriceFormatting.swift in Sources */,
-				F1A0B0C02E0A001500000004 /* UINavigationController+SwipeBack.swift in Sources */,
+				F1A0B0C02E0A001E00000004 /* UINavigationController+SwipeBack.swift in Sources */,
 				ABC5E1D12C32042C002B4068 /* NftDetailPresenter.swift in Sources */,
 				ABC5E1B02C31FB90002B4068 /* RequestConstants.swift in Sources */,
 			);

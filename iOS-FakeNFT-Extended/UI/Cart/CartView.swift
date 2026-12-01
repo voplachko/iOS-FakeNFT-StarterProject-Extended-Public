@@ -7,18 +7,30 @@ struct CartView: View {
     @State private var isPaymentPresented = false
     @State private var nftToRemove: Nft?
 
-    init(userStore: UserStore, nftService: NftService) {
+    private let currencyService: CurrencyService
+
+    init(
+        userStore: UserStore,
+        nftService: NftService,
+        currencyService: CurrencyService
+    ) {
         _viewModel = State(initialValue: CartViewModel(userStore: userStore, nftService: nftService))
+        self.currencyService = currencyService
     }
 
     var body: some View {
         content
             .background(.ypWhite)
             .navigationBarTitleDisplayMode(.inline)
+            .toolbarRole(.editor)
             .sortable(selection: $viewModel.sortOption, isEnabled: !viewModel.isEmpty)
             .loadingOverlay(viewModel.isLoaderVisible)
             .navigationDestination(isPresented: $isPaymentPresented) {
-                PlaceholderView(title: NSLocalizedString("Cart.pay", comment: ""))
+                CurrencyView(
+                    currencyService: currencyService,
+                    userStore: userStore,
+                    onPaymentFinished: { isPaymentPresented = false }
+                )
             }
             .alert(
                 Text(NSLocalizedString("Error.loadData", comment: "")),
@@ -211,7 +223,11 @@ private enum Constants {
 #Preview("Данные") {
     let store = UserStore.preview()
     NavigationStack {
-        CartView(userStore: store, nftService: NftServiceMock(delay: .seconds(1)))
+        CartView(
+            userStore: store,
+            nftService: NftServiceMock(delay: .seconds(1)),
+            currencyService: CurrencyServiceMock()
+        )
     }
     .environment(store)
     .task { await store.load() }
@@ -220,7 +236,11 @@ private enum Constants {
 #Preview("Пусто") {
     let store = UserStore.preview(order: Order(id: "1", nfts: []))
     NavigationStack {
-        CartView(userStore: store, nftService: NftServiceMock())
+        CartView(
+            userStore: store,
+            nftService: NftServiceMock(),
+            currencyService: CurrencyServiceMock()
+        )
     }
     .environment(store)
     .task { await store.load() }

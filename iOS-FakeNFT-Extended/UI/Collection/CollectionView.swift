@@ -4,7 +4,6 @@ import SwiftUI
 struct CollectionView: View {
     @State private var viewModel: CollectionViewModel
     @State private var selectedNft: Nft?
-    @Environment(\.dismiss) private var dismiss
 
     init(
         collection: NftCollection,
@@ -42,6 +41,7 @@ struct CollectionView: View {
         .toolbar(.hidden, for: .navigationBar)
         .toolbar(.hidden, for: .tabBar)
         .navigationBarBackButtonHidden(true)
+        .toolbarRole(.editor)
         .sheet(item: $selectedNft) { nft in
             NftDetailBridgeView(nftId: nft.id)
                 .ignoresSafeArea()
@@ -124,17 +124,8 @@ struct CollectionView: View {
     }
 
     private var backButton: some View {
-        Button {
-            dismiss()
-        } label: {
-            Image(systemName: "chevron.backward")
-                .font(.ypBold17)
-                .foregroundStyle(.ypBlack)
-                .frame(width: Constants.backButtonSize, height: Constants.backButtonSize)
-                .contentShape(Rectangle())
-        }
-        .padding(.leading, Spacing.x1)
-        .accessibilityLabel(Text(NSLocalizedString("Common.back", comment: "")))
+        BackButton(size: Constants.backButtonSize)
+            .padding(.leading, Spacing.x1)
     }
 }
 
@@ -164,9 +155,9 @@ private struct CollectionCover: View {
 }
 
 private enum Constants {
+    static let backButtonSize: CGFloat = 24
     static let slotAnimationDuration: TimeInterval = 0.2
     static let coverHeight: CGFloat = 310
-    static let backButtonSize: CGFloat = 24
 }
 
 #if DEBUG

@@ -36,6 +36,15 @@ final class CurrencyViewModel {
         paymentState == .succeeded
     }
 
+    var isSuccessPresented: Bool {
+        get { paymentState == .succeeded }
+        set {
+            if !newValue, paymentState == .succeeded {
+                paymentState = .idle
+            }
+        }
+    }
+
     var isLoadErrorPresented: Bool {
         get { loadError != nil }
         set { if !newValue { loadError = nil } }
@@ -107,10 +116,20 @@ final class CurrencyViewModel {
                 paymentState = .failed(.declined)
                 return
             }
+            await clearCart()
             paymentState = .succeeded
-            try? await userStore.refreshCart()
         } catch {
             paymentState = error.isCancellation ? .idle : .failed(.network)
+        }
+    }
+
+    // MARK: - Private
+
+    private func clearCart() async {
+        do {
+            try await userStore.clearCart()
+        } catch {
+            try? await userStore.refreshCart()
         }
     }
 }

@@ -167,5 +167,31 @@ final class UserStoreTests: XCTestCase {
         XCTAssertEqual(store.loadState, .failed)
         XCTAssertTrue(store.isSyncErrorPresented)
     }
+
+    func testClearCartSendsEmptyOrder() async throws {
+        let orders = OrderServiceStub()
+        let store = UserStore(profileService: ProfileServiceStub(), orderService: orders)
+        await store.load()
+
+        try await store.clearCart()
+
+        XCTAssertTrue(store.cartIds.isEmpty)
+        let sent = await orders.sentNfts
+        XCTAssertEqual(sent, [[]])
+    }
+
+    func testClearCartRollsBackOnError() async {
+        let orders = OrderServiceStub()
+        let store = UserStore(profileService: ProfileServiceStub(), orderService: orders)
+        await store.load()
+        await orders.setShouldFail(true)
+
+        do {
+            try await store.clearCart()
+            XCTFail("Ожидалась ошибка")
+        } catch {}
+
+        XCTAssertEqual(store.cartIds, ["10", "11"])
+    }
 }
 
