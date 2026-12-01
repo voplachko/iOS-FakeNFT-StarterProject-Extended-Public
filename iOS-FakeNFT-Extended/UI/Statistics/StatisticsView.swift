@@ -3,13 +3,9 @@ import SwiftUI
 
 struct StatisticsView: View {
     @State private var viewModel: StatisticsViewModel
-    private let usersService: UsersService
-    private let nftService: NftService
 
-    init(usersService: UsersService, nftService: NftService) {
+    init(usersService: UsersService) {
         _viewModel = State(initialValue: StatisticsViewModel(usersService: usersService))
-        self.usersService = usersService
-        self.nftService = nftService
     }
 
     var body: some View {
@@ -17,7 +13,7 @@ struct StatisticsView: View {
             ForEach(viewModel.users) { user in
                 StatisticsRow(place: viewModel.place(of: user), user: user)
                     .background {
-                        NavigationLink(value: user) { EmptyView() }
+                        NavigationLink(value: AppRoute.user(user)) { EmptyView() }
                             .opacity(0)
                     }
                     .statisticsRowStyle()
@@ -41,9 +37,6 @@ struct StatisticsView: View {
         .sortable(selection: $viewModel.sortOption)
         .loadingOverlay(viewModel.isLoading && viewModel.users.isEmpty)
         .refreshable { await viewModel.reload() }
-        .navigationDestination(for: User.self) { user in
-            UserCardView(user: user, usersService: usersService, nftService: nftService)
-        }
         .alert(
             Text(NSLocalizedString("Error.loadData", comment: "")),
             isPresented: $viewModel.isErrorPresented
@@ -144,10 +137,7 @@ private enum Constants {
 #if DEBUG
 #Preview {
     NavigationStack {
-        StatisticsView(
-            usersService: UsersServiceMock(delay: .seconds(1)),
-            nftService: NftServiceMock()
-        )
+        StatisticsView(usersService: UsersServiceMock(delay: .seconds(1)))
     }
 }
 #endif

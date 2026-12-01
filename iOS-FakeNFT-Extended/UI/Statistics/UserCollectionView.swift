@@ -14,7 +14,6 @@ struct UserCollectionView: View {
             .navigationTitle(NSLocalizedString("UserCollection.title", comment: ""))
             .navigationBarTitleDisplayMode(.inline)
             .toolbarRole(.editor)
-            .toolbar(.hidden, for: .tabBar)
             .sheet(item: $selectedNft) { nft in
                 NftDetailBridgeView(nftId: nft.id)
                     .ignoresSafeArea()

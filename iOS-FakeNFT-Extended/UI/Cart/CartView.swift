@@ -4,18 +4,10 @@ import SwiftUI
 struct CartView: View {
     @State private var viewModel: CartViewModel
     @Environment(UserStore.self) private var userStore
-    @State private var isPaymentPresented = false
     @State private var nftToRemove: Nft?
 
-    private let currencyService: CurrencyService
-
-    init(
-        userStore: UserStore,
-        nftService: NftService,
-        currencyService: CurrencyService
-    ) {
+    init(userStore: UserStore, nftService: NftService) {
         _viewModel = State(initialValue: CartViewModel(userStore: userStore, nftService: nftService))
-        self.currencyService = currencyService
     }
 
     var body: some View {
@@ -25,13 +17,6 @@ struct CartView: View {
             .toolbarRole(.editor)
             .sortable(selection: $viewModel.sortOption, isEnabled: !viewModel.isEmpty)
             .loadingOverlay(viewModel.isLoaderVisible)
-            .navigationDestination(isPresented: $isPaymentPresented) {
-                CurrencyView(
-                    currencyService: currencyService,
-                    userStore: userStore,
-                    onPaymentFinished: { isPaymentPresented = false }
-                )
-            }
             .alert(
                 Text(NSLocalizedString("Error.loadData", comment: "")),
                 isPresented: $viewModel.isErrorPresented
@@ -65,8 +50,7 @@ struct CartView: View {
                     if viewModel.nftCount > 0 {
                         CartSummaryBar(
                             count: viewModel.nftCount,
-                            total: viewModel.totalPrice,
-                            onPay: { isPaymentPresented = true }
+                            total: viewModel.totalPrice
                         )
                     }
                 }
@@ -163,7 +147,6 @@ private struct CartLoadingCell: View {
 private struct CartSummaryBar: View {
     let count: Int
     let total: Double
-    let onPay: () -> Void
 
     var body: some View {
         HStack(spacing: Spacing.x6) {
@@ -177,7 +160,7 @@ private struct CartSummaryBar: View {
             }
             .accessibilityElement(children: .combine)
 
-            Button(action: onPay) {
+            NavigationLink(value: AppRoute.payment) {
                 Text(NSLocalizedString("Cart.toPayment", comment: ""))
                     .font(.ypBold17)
                     .foregroundStyle(.ypWhite)
@@ -223,11 +206,7 @@ private enum Constants {
 #Preview("Данные") {
     let store = UserStore.preview()
     NavigationStack {
-        CartView(
-            userStore: store,
-            nftService: NftServiceMock(delay: .seconds(1)),
-            currencyService: CurrencyServiceMock()
-        )
+        CartView(userStore: store, nftService: NftServiceMock(delay: .seconds(1)))
     }
     .environment(store)
     .task { await store.load() }
@@ -236,11 +215,7 @@ private enum Constants {
 #Preview("Пусто") {
     let store = UserStore.preview(order: Order(id: "1", nfts: []))
     NavigationStack {
-        CartView(
-            userStore: store,
-            nftService: NftServiceMock(),
-            currencyService: CurrencyServiceMock()
-        )
+        CartView(userStore: store, nftService: NftServiceMock())
     }
     .environment(store)
     .task { await store.load() }

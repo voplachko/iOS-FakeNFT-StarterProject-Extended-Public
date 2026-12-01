@@ -39,7 +39,6 @@ struct CollectionView: View {
         }
         .background(.ypWhite)
         .toolbar(.hidden, for: .navigationBar)
-        .toolbar(.hidden, for: .tabBar)
         .navigationBarBackButtonHidden(true)
         .toolbarRole(.editor)
         .sheet(item: $selectedNft) { nft in
@@ -86,9 +85,7 @@ struct CollectionView: View {
                 .foregroundStyle(.ypBlack)
 
             if let url = viewModel.collection.websiteURL {
-                NavigationLink {
-                    WebScreen(url: url)
-                } label: {
+                NavigationLink(value: AppRoute.website(url)) {
                     Text(viewModel.collection.author)
                         .font(.ypRegular15)
                         .foregroundStyle(.ypBlue)

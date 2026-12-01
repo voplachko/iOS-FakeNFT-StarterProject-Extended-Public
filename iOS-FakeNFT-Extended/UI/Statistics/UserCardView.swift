@@ -3,11 +3,9 @@ import SwiftUI
 
 struct UserCardView: View {
     @State private var viewModel: UserCardViewModel
-    private let nftService: NftService
 
-    init(user: User, usersService: UsersService, nftService: NftService) {
+    init(user: User, usersService: UsersService) {
         _viewModel = State(initialValue: UserCardViewModel(user: user, usersService: usersService))
-        self.nftService = nftService
     }
 
     var body: some View {
@@ -35,7 +33,6 @@ struct UserCardView: View {
         .background(.ypWhite)
         .navigationBarTitleDisplayMode(.inline)
         .toolbarRole(.editor)
-        .toolbar(.hidden, for: .tabBar)
         .task { await viewModel.refreshIfNeeded() }
     }
 
@@ -64,9 +61,7 @@ struct UserCardView: View {
     }
 
     private func websiteButton(url: URL) -> some View {
-        NavigationLink {
-            WebScreen(url: url)
-        } label: {
+        NavigationLink(value: AppRoute.website(url)) {
             Text(NSLocalizedString("UserCard.website", comment: ""))
                 .font(.ypRegular15)
                 .foregroundStyle(.ypBlack)
@@ -81,9 +76,7 @@ struct UserCardView: View {
     }
 
     private var collectionLink: some View {
-        NavigationLink {
-            UserCollectionView(nftIds: viewModel.user.nfts, nftService: nftService)
-        } label: {
+        NavigationLink(value: AppRoute.userCollection(nftIds: viewModel.user.nfts)) {
             HStack {
                 Text(collectionTitle)
                     .font(.ypBold17)
@@ -118,11 +111,7 @@ private enum Constants {
 #if DEBUG
 #Preview {
     NavigationStack {
-        UserCardView(
-            user: User.previews[0],
-            usersService: UsersServiceMock(),
-            nftService: NftServiceMock()
-        )
+        UserCardView(user: User.previews[0], usersService: UsersServiceMock())
     }
 }
 #endif

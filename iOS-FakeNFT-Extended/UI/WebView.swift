@@ -85,7 +85,6 @@ struct WebScreen: View {
         .background(.ypWhite)
         .toolbar(.visible, for: .navigationBar)
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar(.hidden, for: .tabBar)
     }
 }
 

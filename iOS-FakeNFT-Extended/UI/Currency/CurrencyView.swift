@@ -44,7 +44,6 @@ struct CurrencyView: View {
         .navigationTitle(NSLocalizedString("Currency.title", comment: ""))
         .navigationBarTitleDisplayMode(.inline)
         .toolbarRole(.editor)
-        .toolbar(.hidden, for: .tabBar)
         .loadingOverlay(viewModel.isLoading && viewModel.currencies.isEmpty)
         .sensoryFeedback(.selection, trigger: viewModel.selectedCurrencyId)
         .fullScreenCover(isPresented: $viewModel.isSuccessPresented, onDismiss: onPaymentFinished) {
@@ -136,9 +135,7 @@ private struct PaymentBar: View {
                     .font(.ypRegular13)
                     .foregroundStyle(.ypBlack)
                 if let url = AppLinks.userAgreement {
-                    NavigationLink {
-                        WebScreen(url: url)
-                    } label: {
+                    NavigationLink(value: AppRoute.website(url)) {
                         Text(NSLocalizedString("Currency.agreementLink", comment: ""))
                             .font(.ypRegular13)
                             .foregroundStyle(.ypBlue)

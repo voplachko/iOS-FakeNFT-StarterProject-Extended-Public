@@ -2,7 +2,6 @@ import Kingfisher
 import SwiftUI
 
 struct CatalogView: View {
-    @Environment(ServicesAssembly.self) private var servicesAssembly
     @State private var viewModel: CatalogViewModel
 
     init(service: CollectionsService) {
@@ -13,7 +12,7 @@ struct CatalogView: View {
         List(viewModel.sortedCollections) { collection in
             CatalogCell(collection: collection)
                 .background {
-                    NavigationLink(value: collection) { EmptyView() }
+                    NavigationLink(value: AppRoute.collection(collection)) { EmptyView() }
                         .opacity(0)
                 }
                 .listRowInsets(EdgeInsets(
@@ -37,13 +36,6 @@ struct CatalogView: View {
         .loadingOverlay(viewModel.isLoading && viewModel.collections.isEmpty)
         .sortable(selection: $viewModel.sortOption)
         .navigationBarTitleDisplayMode(.inline)
-        .navigationDestination(for: NftCollection.self) { collection in
-            CollectionView(
-                collection: collection,
-                collectionsService: servicesAssembly.collectionsService,
-                nftService: servicesAssembly.nftService
-            )
-        }
         .alert(
             Text(NSLocalizedString("Error.loadData", comment: "")),
             isPresented: $viewModel.isErrorPresented

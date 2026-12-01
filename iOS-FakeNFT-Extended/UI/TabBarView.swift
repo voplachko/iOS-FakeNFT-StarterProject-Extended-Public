@@ -5,6 +5,10 @@ struct TabBarView: View {
     @Environment(ServicesAssembly.self) private var servicesAssembly
     @Environment(UserStore.self) private var userStore
     @State private var selectedTab: Tab = .catalog
+    @State private var profileRouter = Router()
+    @State private var catalogRouter = Router()
+    @State private var cartRouter = Router()
+    @State private var statisticsRouter = Router()
 
     init() {
         _ = Self.appearanceConfigured
@@ -13,34 +17,27 @@ struct TabBarView: View {
     private static let appearanceConfigured: Void = configureAppearance()
 
     var body: some View {
-        TabView(selection: $selectedTab) {
-            NavigationStack {
+        TabView(selection: tabSelection) {
+            stack(router: profileRouter) {
                 PlaceholderView(title: Tab.profile.title)
             }
             .tabItem { Tab.profile.label }
             .tag(Tab.profile)
 
-            NavigationStack {
+            stack(router: catalogRouter) {
                 CatalogView(service: servicesAssembly.collectionsService)
             }
             .tabItem { Tab.catalog.label }
             .tag(Tab.catalog)
 
-            NavigationStack {
-                CartView(
-                    userStore: userStore,
-                    nftService: servicesAssembly.nftService,
-                    currencyService: servicesAssembly.currencyService
-                )
+            stack(router: cartRouter) {
+                CartView(userStore: userStore, nftService: servicesAssembly.nftService)
             }
             .tabItem { Tab.cart.label }
             .tag(Tab.cart)
 
-            NavigationStack {
-                StatisticsView(
-                    usersService: servicesAssembly.usersService,
-                    nftService: servicesAssembly.nftService
-                )
+            stack(router: statisticsRouter) {
+                StatisticsView(usersService: servicesAssembly.usersService)
             }
             .tabItem { Tab.statistics.label }
             .tag(Tab.statistics)
@@ -55,6 +52,41 @@ struct TabBarView: View {
             Text(NSLocalizedString("Error.saveFailedMessage", comment: ""))
         }
     }
+
+    // MARK: - Navigation
+
+    private var tabSelection: Binding<Tab> {
+        Binding {
+            selectedTab
+        } set: { newTab in
+            if newTab == selectedTab {
+                router(for: newTab).popToRoot()
+            }
+            selectedTab = newTab
+        }
+    }
+
+    private func router(for tab: Tab) -> Router {
+        switch tab {
+        case .profile: profileRouter
+        case .catalog: catalogRouter
+        case .cart: cartRouter
+        case .statistics: statisticsRouter
+        }
+    }
+
+    private func stack<Root: View>(
+        router: Router,
+        @ViewBuilder root: () -> Root
+    ) -> some View {
+        NavigationStack(path: Bindable(router).path) {
+            root()
+                .appRoutes()
+        }
+        .environment(router)
+    }
+
+    // MARK: - Appearance
 
     private static func configureAppearance() {
         let activeColor = UIColor(resource: ColorResource.ypBlue)
