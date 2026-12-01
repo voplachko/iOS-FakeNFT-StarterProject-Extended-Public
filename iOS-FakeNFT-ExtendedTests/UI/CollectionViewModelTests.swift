@@ -83,4 +83,31 @@ final class CollectionViewModelTests: XCTestCase {
         let requested = await nftService.requestedIds
         XCTAssertEqual(requested.count, 1)
     }
+
+    func testAllSlotsAreLoadedAfterLoad() async {
+        let viewModel = CollectionViewModel(
+            collection: collection(nfts: ["2", "1"]),
+            collectionsService: CollectionsServiceMock(collections: [collection(nfts: ["2", "1"])]),
+            nftService: NftServiceMock(nfts: ["1", "2"].map(nft))
+        )
+
+        await viewModel.load()
+
+        XCTAssertEqual(viewModel.slots.map(\.id), ["2", "1"])
+        XCTAssertTrue(viewModel.slots.allSatisfy { $0.nft != nil })
+    }
+
+    func testUnloadedSlotsAreRemovedOnError() async {
+        let viewModel = CollectionViewModel(
+            collection: collection(nfts: ["1", "2"]),
+            collectionsService: CollectionsServiceMock(collections: [collection(nfts: ["1", "2"])]),
+            nftService: NftServiceMock(error: NetworkClientError.httpStatusCode(500))
+        )
+
+        await viewModel.load()
+
+        XCTAssertTrue(viewModel.slots.isEmpty, "Спиннеры не висят бесконечно после ошибки")
+        XCTAssertTrue(viewModel.isErrorPresented)
+    }
 }
+

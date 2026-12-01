@@ -29,3 +29,4 @@
 "Error.saveFailedMessage" = "Проверьте подключение к интернету и попробуйте ещё раз.";
 "Common.ok" = "ОК";
 "Common.close" = "Закрыть";
+"Nft.loading" = "NFT загружается";

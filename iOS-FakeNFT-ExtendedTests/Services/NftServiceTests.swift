@@ -49,4 +49,20 @@ final class NftServiceTests: XCTestCase {
             XCTFail("Ожидалась ошибка")
         } catch {}
     }
+
+    func testUpdatesStreamYieldsEveryNftWithItsIndex() async throws {
+        let ids = (1...10).map(String.init).shuffled()
+        let service = NftServiceImpl(networkClient: makeClient(ids: ids), storage: NftStorageImpl())
+
+        var received: [Int: String] = [:]
+        for try await update in service.nftUpdates(ids: ids) {
+            received[update.index] = update.nft.id
+        }
+
+        XCTAssertEqual(received.count, ids.count)
+        for (index, id) in ids.enumerated() {
+            XCTAssertEqual(received[index], id)
+        }
+    }
 }
+

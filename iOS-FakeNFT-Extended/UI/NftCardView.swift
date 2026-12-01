@@ -109,6 +109,30 @@ private enum Constants {
     static let buttonSize: CGFloat = 40
 }
 
+struct NftCardPlaceholder: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: Spacing.x2) {
+            NftLoadingPlaceholder()
+                .aspectRatio(1, contentMode: .fit)
+            VStack(alignment: .leading, spacing: Spacing.x1) {
+                RatingView(rating: 0)
+                HStack(spacing: 0) {
+                    VStack(alignment: .leading, spacing: Spacing.x1) {
+                        Text(verbatim: " ")
+                            .font(.ypBold17)
+                        Text(verbatim: " ")
+                            .font(.ypMedium10)
+                    }
+                    Spacer(minLength: 0)
+                    Color.clear
+                        .frame(width: Constants.buttonSize, height: Constants.buttonSize)
+                }
+            }
+            .hidden()
+        }
+    }
+}
+
 enum NftGrid {
     static let columnSpacing: CGFloat = 9
     static let rowSpacing: CGFloat = Spacing.x7

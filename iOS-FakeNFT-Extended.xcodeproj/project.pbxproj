@@ -22,6 +22,7 @@
 		F1A0B0C02E0A001000000052 /* PriceFormattingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001000000051 /* PriceFormattingTests.swift */; };
 		F1A0B0C02E0A001300000004 /* NetworkLoggerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001300000003 /* NetworkLoggerTests.swift */; };
 		F1A0B0C02E0A001000000042 /* FormURLEncoderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001000000041 /* FormURLEncoderTests.swift */; };
+		F1A0B0C02E0A001800000006 /* NftSlotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001800000005 /* NftSlotTests.swift */; };
 		F1A0B0C02E0A001000000032 /* NetworkModelsDecodingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001000000031 /* NetworkModelsDecodingTests.swift */; };
 		F1A0B0C02E0A001000000022 /* ServiceStubs.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001000000021 /* ServiceStubs.swift */; };
 		F1A0B0C02E0A001000000012 /* NetworkClientStubs.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001000000011 /* NetworkClientStubs.swift */; };
@@ -39,6 +40,7 @@
 		ABC5E1972C31F656002B4068 /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC5E1962C31F656002B4068 /* Colors.swift */; };
 		ABC5E1992C31F666002B4068 /* Fonts.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC5E1982C31F666002B4068 /* Fonts.swift */; };
 		ABC5E19D2C31F6A6002B4068 /* NftStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC5E19C2C31F6A6002B4068 /* NftStorage.swift */; };
+		F1A0B0C02E0A001800000002 /* NftSlot.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001800000001 /* NftSlot.swift */; };
 		F1A0B0C02E0A001600000002 /* PreviewData.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001600000001 /* PreviewData.swift */; };
 		ABC5E1A12C31F6D7002B4068 /* Nft.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC5E1A02C31F6D7002B4068 /* Nft.swift */; };
 		ABC5E1A42C31F800002B4068 /* NetworkClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC5E1A32C31F800002B4068 /* NetworkClient.swift */; };
@@ -86,6 +88,7 @@
 		F1A0B0C02E0A001700000004 /* CurrencyRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001700000003 /* CurrencyRequests.swift */; };
 		F1A0B0C02E0A000500000004 /* OrderRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A000500000003 /* OrderRequests.swift */; };
 		F1A0B0C02E0A000600000002 /* UserStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A000600000001 /* UserStore.swift */; };
+		F1A0B0C02E0A001800000004 /* NftLoadingPlaceholder.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001800000003 /* NftLoadingPlaceholder.swift */; };
 		F1A0B0C02E0A000700000002 /* RatingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A000700000001 /* RatingView.swift */; };
 		F1A0B0C02E0A000700000004 /* LoadingOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A000700000003 /* LoadingOverlay.swift */; };
 		F1A0B0C02E0A001500000004 /* UINavigationController+SwipeBack.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001500000003 /* UINavigationController+SwipeBack.swift */; };
@@ -130,6 +133,7 @@
 		F1A0B0C02E0A001000000051 /* PriceFormattingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PriceFormattingTests.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A001300000003 /* NetworkLoggerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkLoggerTests.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A001000000041 /* FormURLEncoderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormURLEncoderTests.swift; sourceTree = "<group>"; };
+		F1A0B0C02E0A001800000005 /* NftSlotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NftSlotTests.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A001000000031 /* NetworkModelsDecodingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkModelsDecodingTests.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A001000000021 /* ServiceStubs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServiceStubs.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A001000000011 /* NetworkClientStubs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkClientStubs.swift; sourceTree = "<group>"; };
@@ -150,6 +154,7 @@
 		ABC5E1962C31F656002B4068 /* Colors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Colors.swift; sourceTree = "<group>"; };
 		ABC5E1982C31F666002B4068 /* Fonts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Fonts.swift; sourceTree = "<group>"; };
 		ABC5E19C2C31F6A6002B4068 /* NftStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NftStorage.swift; sourceTree = "<group>"; };
+		F1A0B0C02E0A001800000001 /* NftSlot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NftSlot.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A001600000001 /* PreviewData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewData.swift; sourceTree = "<group>"; };
 		ABC5E1A02C31F6D7002B4068 /* Nft.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Nft.swift; sourceTree = "<group>"; };
 		ABC5E1A32C31F800002B4068 /* NetworkClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkClient.swift; sourceTree = "<group>"; };
@@ -195,6 +200,7 @@
 		F1A0B0C02E0A001700000003 /* CurrencyRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrencyRequests.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A000500000003 /* OrderRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderRequests.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A000600000001 /* UserStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserStore.swift; sourceTree = "<group>"; };
+		F1A0B0C02E0A001800000003 /* NftLoadingPlaceholder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NftLoadingPlaceholder.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A000700000001 /* RatingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatingView.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A000700000003 /* LoadingOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingOverlay.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A001500000003 /* UINavigationController+SwipeBack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UINavigationController+SwipeBack.swift"; sourceTree = "<group>"; };
@@ -255,6 +261,7 @@
 			isa = PBXGroup;
 			children = (
 				F1A0B0C02E0A001000000031 /* NetworkModelsDecodingTests.swift */,
+				F1A0B0C02E0A001800000005 /* NftSlotTests.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -324,6 +331,7 @@
 			isa = PBXGroup;
 			children = (
 				F1A0B0C02E0A000700000001 /* RatingView.swift */,
+				F1A0B0C02E0A001800000003 /* NftLoadingPlaceholder.swift */,
 				F1A0B0C02E0A000700000003 /* LoadingOverlay.swift */,
 				F1A0B0C02E0A001200000001 /* ActionSheet.swift */,
 				F1A0B0C02E0A000B00000003 /* SortDialog.swift */,
@@ -431,6 +439,7 @@
 			isa = PBXGroup;
 			children = (
 				F1A0B0C02E0A001600000001 /* PreviewData.swift */,
+				F1A0B0C02E0A001800000001 /* NftSlot.swift */,
 				ABC5E19F2C31F6CB002B4068 /* Network */,
 			);
 			path = Models;
@@ -724,10 +733,12 @@
 				F1A0B0C02E0A001200000002 /* ActionSheet.swift in Sources */,
 				F1A0B0C02E0A000700000004 /* LoadingOverlay.swift in Sources */,
 				F1A0B0C02E0A000700000002 /* RatingView.swift in Sources */,
+				F1A0B0C02E0A001800000004 /* NftLoadingPlaceholder.swift in Sources */,
 				ABC5E1A42C31F800002B4068 /* NetworkClient.swift in Sources */,
 				ABC5E1D32C320438002B4068 /* NftDetailAssembly.swift in Sources */,
 				ABC5E1A12C31F6D7002B4068 /* Nft.swift in Sources */,
 				F1A0B0C02E0A001600000002 /* PreviewData.swift in Sources */,
+				F1A0B0C02E0A001800000002 /* NftSlot.swift in Sources */,
 				F1A0B0C02E0A000300000004 /* ProfileUpdate.swift in Sources */,
 				F1A0B0C02E0A00020000000E /* String+APIURL.swift in Sources */,
 				F1A0B0C02E0A00020000000C /* PaymentResult.swift in Sources */,
@@ -767,6 +778,7 @@
 				F1A0B0C02E0A001000000012 /* NetworkClientStubs.swift in Sources */,
 				F1A0B0C02E0A001000000022 /* ServiceStubs.swift in Sources */,
 				F1A0B0C02E0A001000000032 /* NetworkModelsDecodingTests.swift in Sources */,
+				F1A0B0C02E0A001800000006 /* NftSlotTests.swift in Sources */,
 				F1A0B0C02E0A001000000042 /* FormURLEncoderTests.swift in Sources */,
 				F1A0B0C02E0A001300000004 /* NetworkLoggerTests.swift in Sources */,
 				F1A0B0C02E0A001000000052 /* PriceFormattingTests.swift in Sources */,

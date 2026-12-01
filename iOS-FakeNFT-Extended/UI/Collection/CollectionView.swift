@@ -104,15 +104,13 @@ struct CollectionView: View {
         }
     }
 
-    @ViewBuilder
     private var grid: some View {
-        if viewModel.nfts.isEmpty && viewModel.isLoading {
-            ProgressView()
-                .frame(maxWidth: .infinity)
-                .padding(.top, Spacing.x6)
-        } else {
-            LazyVGrid(columns: NftGrid.columns, spacing: NftGrid.rowSpacing) {
-                ForEach(viewModel.nfts) { nft in
+        LazyVGrid(columns: NftGrid.columns, spacing: NftGrid.rowSpacing) {
+            ForEach(viewModel.slots) { slot in
+                switch slot {
+                case .loading:
+                    NftCardPlaceholder()
+                case .loaded(let nft):
                     NftCardView(nft: nft)
                         .contentShape(Rectangle())
                         .onTapGesture { selectedNft = nft }
@@ -122,6 +120,7 @@ struct CollectionView: View {
                 }
             }
         }
+        .animation(.easeOut(duration: Constants.slotAnimationDuration), value: viewModel.slots)
     }
 
     private var backButton: some View {
@@ -165,6 +164,7 @@ private struct CollectionCover: View {
 }
 
 private enum Constants {
+    static let slotAnimationDuration: TimeInterval = 0.2
     static let coverHeight: CGFloat = 310
     static let backButtonSize: CGFloat = 24
 }
