@@ -83,7 +83,11 @@ final class StatisticsViewModel {
         }
 
         do {
-            let page = try await usersService.loadUsers(page: 0, size: pageSize, sortBy: sort.sortQuery)
+            let page = try await usersService.loadUsers(
+                page: 0,
+                size: pageSize,
+                sortBy: sort.sortQuery
+            )
             guard currentGeneration == generation else { return }
             users = []
             append(page)
@@ -106,7 +110,11 @@ final class StatisticsViewModel {
         }
 
         do {
-            let users = try await usersService.loadUsers(page: page, size: pageSize, sortBy: sortOption.sortQuery)
+            let users = try await usersService.loadUsers(
+                page: page,
+                size: pageSize,
+                sortBy: sortOption.sortQuery
+            )
             guard currentGeneration == generation else { return }
             append(users)
         } catch {

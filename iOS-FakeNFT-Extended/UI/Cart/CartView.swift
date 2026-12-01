@@ -72,7 +72,11 @@ struct CartView: View {
         }
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
-        .contentMargins(.top, Spacing.x5, for: .scrollContent)
+        .contentMargins(
+            .top,
+            Spacing.x5,
+            for: .scrollContent
+        )
         .refreshable { await viewModel.load() }
     }
 }

@@ -30,7 +30,11 @@ struct StatisticsView: View {
         }
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
-        .contentMargins(.top, Spacing.x5, for: .scrollContent)
+        .contentMargins(
+            .top,
+            Spacing.x5,
+            for: .scrollContent
+        )
         .background(.ypWhite)
         .navigationBarTitleDisplayMode(.inline)
         .toolbarRole(.editor)

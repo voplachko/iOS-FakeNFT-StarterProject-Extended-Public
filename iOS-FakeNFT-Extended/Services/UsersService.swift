@@ -1,7 +1,11 @@
 import Foundation
 
 protocol UsersService: Sendable {
-    func loadUsers(page: Int, size: Int, sortBy: SortQuery?) async throws -> [User]
+    func loadUsers(
+        page: Int,
+        size: Int,
+        sortBy: SortQuery?
+    ) async throws -> [User]
     func loadUser(id: String) async throws -> User
 }
 
@@ -23,8 +27,17 @@ actor UsersServiceImpl: UsersService {
         self.networkClient = networkClient
     }
 
-    func loadUsers(page: Int, size: Int, sortBy: SortQuery?) async throws -> [User] {
-        try await networkClient.send(request: UsersRequest(page: page, size: size, sortBy: sortBy))
+    func loadUsers(
+        page: Int,
+        size: Int,
+        sortBy: SortQuery?
+    ) async throws -> [User] {
+        let request = UsersRequest(
+            page: page,
+            size: size,
+            sortBy: sortBy
+        )
+        return try await networkClient.send(request: request)
     }
 
     func loadUser(id: String) async throws -> User {
@@ -51,7 +64,11 @@ actor UsersServiceMock: UsersService {
         self.delay = delay
     }
 
-    func loadUsers(page: Int, size: Int, sortBy: SortQuery?) async throws -> [User] {
+    func loadUsers(
+        page: Int,
+        size: Int,
+        sortBy: SortQuery?
+    ) async throws -> [User] {
         requestedPages.append(page)
         try await simulateNetwork()
         let sorted: [User]
