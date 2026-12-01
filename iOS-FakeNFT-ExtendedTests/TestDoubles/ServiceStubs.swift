@@ -27,17 +27,25 @@ actor ProfileServiceStub: ProfileService {
 actor OrderServiceStub: OrderService {
     var shouldFail = false
     private(set) var sentNfts: [[String]] = []
+    private var nfts: [String]
+
+    init(nfts: [String] = ["10", "11"]) {
+        self.nfts = nfts
+    }
 
     func setShouldFail(_ value: Bool) { shouldFail = value }
 
+    func setServerNfts(_ value: [String]) { nfts = value }
+
     func loadOrder() async throws -> Order {
         if shouldFail { throw StubError() }
-        return Order(id: "1", nfts: ["10", "11"])
+        return Order(id: "1", nfts: nfts)
     }
 
     func updateOrder(nfts: [String]) async throws -> Order {
         sentNfts.append(nfts)
         if shouldFail { throw StubError() }
+        self.nfts = nfts
         return Order(id: "1", nfts: nfts)
     }
 }

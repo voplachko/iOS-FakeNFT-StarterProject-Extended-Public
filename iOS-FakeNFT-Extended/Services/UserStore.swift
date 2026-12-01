@@ -85,6 +85,18 @@ final class UserStore {
         }
     }
 
+    func refreshCart() async throws {
+        guard loadState == .loaded else {
+            await load()
+            if let loadError { throw loadError }
+            return
+        }
+        guard pendingCartIds.isEmpty else { return }
+        let order = try await orderService.loadOrder()
+        guard pendingCartIds.isEmpty else { return }
+        cartIds = Set(order.nfts)
+    }
+
     // MARK: - Mutations
 
     @discardableResult
