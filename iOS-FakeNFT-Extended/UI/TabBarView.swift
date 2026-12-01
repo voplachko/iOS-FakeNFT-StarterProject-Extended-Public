@@ -27,7 +27,7 @@ struct TabBarView: View {
             .tag(Tab.catalog)
 
             NavigationStack {
-                PlaceholderView(title: Tab.cart.title)
+                CartView(userStore: userStore, nftService: servicesAssembly.nftService)
             }
             .tabItem { Tab.cart.label }
             .tag(Tab.cart)

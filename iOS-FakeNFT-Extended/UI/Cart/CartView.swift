@@ -1,0 +1,224 @@
+import Kingfisher
+import SwiftUI
+
+struct CartView: View {
+    @State private var viewModel: CartViewModel
+    @Environment(UserStore.self) private var userStore
+    @State private var isPaymentPresented = false
+
+    init(userStore: UserStore, nftService: NftService) {
+        _viewModel = State(initialValue: CartViewModel(userStore: userStore, nftService: nftService))
+    }
+
+    var body: some View {
+        content
+            .background(.ypWhite)
+            .navigationBarTitleDisplayMode(.inline)
+            .sortable(selection: $viewModel.sortOption, isEnabled: !viewModel.isEmpty)
+            .loadingOverlay(viewModel.isLoaderVisible)
+            .navigationDestination(isPresented: $isPaymentPresented) {
+                PlaceholderView(title: NSLocalizedString("Cart.pay", comment: ""))
+            }
+            .alert(
+                Text(NSLocalizedString("Error.loadData", comment: "")),
+                isPresented: $viewModel.isErrorPresented
+            ) {
+                Button(NSLocalizedString("Error.cancel", comment: ""), role: .cancel) {}
+                Button(NSLocalizedString("Error.repeat", comment: "")) {
+                    Task { await viewModel.load() }
+                }
+            }
+            .task { await viewModel.load() }
+            .task(id: userStore.cartIds) { await viewModel.syncWithCart() }
+    }
+
+    // MARK: - Content
+
+    @ViewBuilder
+    private var content: some View {
+        if viewModel.isEmpty {
+            Text(NSLocalizedString("Cart.empty", comment: ""))
+                .font(.ypBold17)
+                .foregroundStyle(.ypBlack)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+        } else {
+            list
+                .safeAreaInset(edge: .bottom, spacing: 0) {
+                    if viewModel.nftCount > 0 {
+                        CartSummaryBar(
+                            count: viewModel.nftCount,
+                            total: viewModel.totalPrice,
+                            onPay: { isPaymentPresented = true }
+                        )
+                    }
+                }
+        }
+    }
+
+    private var list: some View {
+        List {
+            ForEach(viewModel.sortedNfts) { nft in
+                CartCell(nft: nft) {
+                    withAnimation(.easeOut(duration: Constants.removalAnimationDuration)) {
+                        viewModel.remove(nft)
+                    }
+                }
+                .cartRowStyle()
+            }
+            ForEach(viewModel.loadingSlots) { _ in
+                CartLoadingCell()
+                    .cartRowStyle()
+            }
+        }
+        .listStyle(.plain)
+        .scrollContentBackground(.hidden)
+        .contentMargins(.top, Spacing.x5, for: .scrollContent)
+        .refreshable { await viewModel.load() }
+    }
+}
+
+// MARK: - Cell
+
+private struct CartCell: View {
+    let nft: Nft
+    let onDelete: () -> Void
+
+    @Environment(UserStore.self) private var userStore
+
+    var body: some View {
+        HStack(spacing: Spacing.x5) {
+            Color.ypLightGrey
+                .overlay {
+                    KFImage(nft.images.first)
+                        .placeholder { ProgressView() }
+                        .cancelOnDisappear(true)
+                        .resizable()
+                        .scaledToFill()
+                }
+                .frame(width: Constants.imageSize, height: Constants.imageSize)
+                .clipShape(RoundedRectangle(cornerRadius: Radius.medium))
+                .accessibilityHidden(true)
+
+            VStack(alignment: .leading, spacing: Spacing.x1) {
+                Text(nft.name)
+                    .font(.ypBold17)
+                    .foregroundStyle(.ypBlack)
+                    .lineLimit(1)
+                RatingView(rating: nft.rating)
+                Text(NSLocalizedString("Cart.price", comment: ""))
+                    .font(.ypRegular13)
+                    .foregroundStyle(.ypBlack)
+                    .padding(.top, Spacing.x3)
+                Text(nft.price.ethFormatted())
+                    .font(.ypBold17)
+                    .foregroundStyle(.ypBlack)
+            }
+            .accessibilityElement(children: .combine)
+
+            Spacer(minLength: 0)
+
+            Button(action: onDelete) {
+                Image(.ic40CartRemove)
+                    .renderingMode(.template)
+                    .foregroundStyle(.ypBlack)
+                    .frame(width: Constants.buttonSize, height: Constants.buttonSize)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .disabled(!userStore.canToggleCart(nft.id))
+            .accessibilityLabel(Text(NSLocalizedString("Nft.removeFromCart", comment: "")))
+        }
+    }
+}
+
+private struct CartLoadingCell: View {
+    var body: some View {
+        HStack(spacing: Spacing.x5) {
+            NftLoadingPlaceholder()
+                .frame(width: Constants.imageSize, height: Constants.imageSize)
+            Spacer(minLength: 0)
+        }
+        .frame(height: Constants.imageSize)
+    }
+}
+
+// MARK: - Summary
+
+private struct CartSummaryBar: View {
+    let count: Int
+    let total: Double
+    let onPay: () -> Void
+
+    var body: some View {
+        HStack(spacing: Spacing.x6) {
+            VStack(alignment: .leading, spacing: Spacing.x0_5) {
+                Text(String(format: NSLocalizedString("Cart.count", comment: ""), count))
+                    .font(.ypRegular15)
+                    .foregroundStyle(.ypBlack)
+                Text(total.ethFormatted())
+                    .font(.ypBold17)
+                    .foregroundStyle(.ypGreen)
+            }
+            .accessibilityElement(children: .combine)
+
+            Button(action: onPay) {
+                Text(NSLocalizedString("Cart.toPayment", comment: ""))
+                    .font(.ypBold17)
+                    .foregroundStyle(.ypWhite)
+                    .frame(maxWidth: .infinity, minHeight: Constants.payButtonHeight)
+                    .background(.ypBlack, in: RoundedRectangle(cornerRadius: Radius.large))
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(Spacing.x4)
+        .background(
+            .ypLightGrey,
+            in: UnevenRoundedRectangle(
+                topLeadingRadius: Radius.medium,
+                topTrailingRadius: Radius.medium
+            )
+        )
+    }
+}
+
+// MARK: - Style
+
+private extension View {
+    func cartRowStyle() -> some View {
+        listRowInsets(EdgeInsets(
+            top: Spacing.x4,
+            leading: Spacing.x4,
+            bottom: Spacing.x4,
+            trailing: Spacing.x4
+        ))
+        .listRowSeparator(.hidden)
+        .listRowBackground(Color.ypWhite)
+    }
+}
+
+private enum Constants {
+    static let imageSize: CGFloat = 108
+    static let buttonSize: CGFloat = 40
+    static let payButtonHeight: CGFloat = 44
+    static let removalAnimationDuration: TimeInterval = 0.25
+}
+
+#if DEBUG
+#Preview("Данные") {
+    let store = UserStore.preview()
+    NavigationStack {
+        CartView(userStore: store, nftService: NftServiceMock(delay: .seconds(1)))
+    }
+    .environment(store)
+    .task { await store.load() }
+}
+
+#Preview("Пусто") {
+    let store = UserStore.preview(order: Order(id: "1", nfts: []))
+    NavigationStack {
+        CartView(userStore: store, nftService: NftServiceMock())
+    }
+    .environment(store)
+    .task { await store.load() }
+}
+#endif

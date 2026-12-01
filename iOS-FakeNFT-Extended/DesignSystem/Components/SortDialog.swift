@@ -18,8 +18,11 @@ extension View {
         )
     }
 
-    func sortable<Option: SortOption>(selection: Binding<Option>) -> some View {
-        modifier(SortableModifier(selection: selection))
+    func sortable<Option: SortOption>(
+        selection: Binding<Option>,
+        isEnabled: Bool = true
+    ) -> some View {
+        modifier(SortableModifier(selection: selection, isEnabled: isEnabled))
     }
 }
 
@@ -38,14 +41,17 @@ struct SortButton: View {
 
 private struct SortableModifier<Option: SortOption>: ViewModifier {
     @Binding var selection: Option
+    let isEnabled: Bool
     @State private var isPresented = false
 
     func body(content: Content) -> some View {
         content
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    SortButton {
-                        isPresented = true
+                if isEnabled {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        SortButton {
+                            isPresented = true
+                        }
                     }
                 }
             }

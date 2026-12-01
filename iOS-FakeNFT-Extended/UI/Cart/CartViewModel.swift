@@ -38,6 +38,11 @@ final class CartViewModel {
         cartSlots.compactMap(\.nft).reduce(0) { $0 + $1.price }
     }
 
+    var isLoaderVisible: Bool {
+        guard nftCount == 0 else { return false }
+        return isLoading || userStore.loadState == .idle || userStore.loadState == .loading
+    }
+
     var isEmpty: Bool {
         userStore.loadState == .loaded && userStore.cartIds.isEmpty
     }

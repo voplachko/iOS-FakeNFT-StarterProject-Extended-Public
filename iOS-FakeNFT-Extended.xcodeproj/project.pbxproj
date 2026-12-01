@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		F1A0B0C02E0A001A00000002 /* CartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001A00000001 /* CartView.swift */; };
 		F1A0B0C02E0A001900000002 /* CartViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001900000001 /* CartViewModel.swift */; };
 		F1A0B0C02E0A001500000002 /* CollectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001500000001 /* CollectionView.swift */; };
 		F1A0B0C02E0A001400000002 /* CollectionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001400000001 /* CollectionViewModel.swift */; };
@@ -120,6 +121,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		F1A0B0C02E0A001A00000001 /* CartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartView.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A001900000001 /* CartViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartViewModel.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A001500000001 /* CollectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CollectionView.swift"; sourceTree = "<group>"; };
 		F1A0B0C02E0A001400000001 /* CollectionViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionViewModel.swift; sourceTree = "<group>"; };
@@ -246,6 +248,7 @@
 		F1A0B0C02E0A001900000000 /* Cart */ = {
 			isa = PBXGroup;
 			children = (
+				F1A0B0C02E0A001A00000001 /* CartView.swift */,
 				F1A0B0C02E0A001900000001 /* CartViewModel.swift */,
 			);
 			path = Cart;
@@ -724,6 +727,7 @@
 				ABC5E1DD2C3204DC002B4068 /* CellsReusingUtils.swift in Sources */,
 				ABC5E1B52C31FC57002B4068 /* TabBarView.swift in Sources */,
 				F1A0B0C02E0A001900000002 /* CartViewModel.swift in Sources */,
+				F1A0B0C02E0A001A00000002 /* CartView.swift in Sources */,
 				F1A0B0C02E0A001400000002 /* CollectionViewModel.swift in Sources */,
 				F1A0B0C02E0A001500000002 /* CollectionView.swift in Sources */,
 				F1A0B0C02E0A000F00000002 /* CatalogViewModel.swift in Sources */,

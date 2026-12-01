@@ -30,3 +30,8 @@
 "Common.ok" = "ОК";
 "Common.close" = "Закрыть";
 "Nft.loading" = "NFT загружается";
+"Cart.empty" = "Корзина пуста";
+"Cart.price" = "Цена";
+"Cart.count" = "%ld NFT";
+"Cart.toPayment" = "К оплате";
+"Cart.pay" = "Выберите способ оплаты";

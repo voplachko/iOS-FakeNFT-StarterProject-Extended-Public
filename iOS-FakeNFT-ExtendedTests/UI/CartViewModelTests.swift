@@ -124,4 +124,22 @@ final class CartViewModelTests: XCTestCase {
         XCTAssertTrue(viewModel.isErrorPresented)
         XCTAssertFalse(viewModel.isLoading)
     }
+
+    func testLoaderIsVisibleWhileStoreIsStillLoading() {
+        let store = UserStore(profileService: ProfileServiceStub(), orderService: OrderServiceStub())
+        let viewModel = CartViewModel(userStore: store, nftService: NftServiceMock(nfts: nfts), defaults: defaults)
+
+        XCTAssertTrue(viewModel.isLoaderVisible)
+        XCTAssertFalse(viewModel.isEmpty, "Пока данные не пришли, «Корзина пуста» не показывается")
+    }
+
+    func testLoaderIsHiddenForEmptyCart() async {
+        let (viewModel, store) = await makeViewModel(orders: OrderServiceStub(nfts: []))
+        await viewModel.load()
+
+        XCTAssertFalse(viewModel.isLoaderVisible)
+        XCTAssertTrue(viewModel.isEmpty)
+        XCTAssertEqual(store.loadState, .loaded)
+    }
 }
+
