@@ -2,16 +2,15 @@ import Foundation
 import Observation
 import SwiftUI
 
-/// Экран каталога: список коллекций с сортировкой.
 @MainActor
 @Observable
 final class CatalogViewModel {
+    // MARK: - State
+
     private(set) var collections: [NftCollection] = []
     private(set) var isLoading = false
-    /// Ошибка загрузки — показывается алертом «Не удалось получить данные».
     var error: Error?
 
-    /// Выбранная сортировка. Хранится в @AppStorage, переживает перезапуск.
     var sortOption: CatalogSortOption {
         get {
             access(keyPath: \.sortOption)
@@ -24,7 +23,6 @@ final class CatalogViewModel {
         }
     }
 
-    /// Коллекции в выбранном порядке — их и показывает экран.
     var sortedCollections: [NftCollection] {
         collections.sorted(by: sortOption)
     }
@@ -38,6 +36,8 @@ final class CatalogViewModel {
     @ObservationIgnored @AppStorage private var storedSortOption: CatalogSortOption
     @ObservationIgnored private var hasLoaded = false
 
+    // MARK: - Init
+
     init(service: CollectionsService, defaults: UserDefaults = .standard) {
         self.service = service
         _storedSortOption = AppStorage(
@@ -47,13 +47,13 @@ final class CatalogViewModel {
         )
     }
 
-    /// Первая загрузка при появлении экрана; повторные появления не дёргают сеть.
+    // MARK: - Loading
+
     func loadIfNeeded() async {
         guard !hasLoaded else { return }
         await load()
     }
 
-    /// Загрузка (и повтор после ошибки, и pull-to-refresh).
     func load() async {
         guard !isLoading else { return }
         isLoading = true
@@ -64,7 +64,6 @@ final class CatalogViewModel {
             collections = try await service.loadCollections()
             hasLoaded = true
         } catch {
-            // Экран закрыли во время загрузки — это не ошибка.
             guard !error.isCancellation else { return }
             self.error = error
         }

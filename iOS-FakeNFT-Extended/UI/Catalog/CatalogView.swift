@@ -1,7 +1,6 @@
 import Kingfisher
 import SwiftUI
 
-/// Экран «Каталог»: список коллекций NFT.
 struct CatalogView: View {
     @Environment(ServicesAssembly.self) private var servicesAssembly
     @State private var viewModel: CatalogViewModel
@@ -28,7 +27,11 @@ struct CatalogView: View {
         }
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
-        .contentMargins(.top, Spacing.x5, for: .scrollContent)
+        .contentMargins(
+            .top,
+            Spacing.x5,
+            for: .scrollContent
+        )
         .background(.ypWhite)
         .refreshable { await viewModel.load() }
         .loadingOverlay(viewModel.isLoading && viewModel.collections.isEmpty)
@@ -54,7 +57,6 @@ struct CatalogView: View {
     }
 }
 
-/// Ячейка коллекции: обложка во всю ширину и подпись «Название (количество)».
 private struct CatalogCell: View {
     let collection: NftCollection
 

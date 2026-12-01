@@ -10,7 +10,6 @@ struct TabBarView: View {
         _ = Self.appearanceConfigured
     }
 
-    /// Глобальный UIAppearance настраивается один раз, а не при каждой перерисовке корня.
     private static let appearanceConfigured: Void = configureAppearance()
 
     var body: some View {

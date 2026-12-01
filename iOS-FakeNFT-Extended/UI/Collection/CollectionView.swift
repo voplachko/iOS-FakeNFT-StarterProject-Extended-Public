@@ -1,7 +1,6 @@
 import Kingfisher
 import SwiftUI
 
-/// Экран коллекции (макет «Collection»): обложка, название, автор, описание и сетка NFT.
 struct CollectionView: View {
     @State private var viewModel: CollectionViewModel
     @State private var selectedNft: Nft?
@@ -41,11 +40,9 @@ struct CollectionView: View {
         }
         .background(.ypWhite)
         .toolbar(.hidden, for: .navigationBar)
-        // По макету на экране коллекции таббара нет.
         .toolbar(.hidden, for: .tabBar)
         .navigationBarBackButtonHidden(true)
         .sheet(item: $selectedNft) { nft in
-            // Экран NFT из шаблона (делает наставник).
             NftDetailBridgeView(nftId: nft.id)
                 .ignoresSafeArea()
         }

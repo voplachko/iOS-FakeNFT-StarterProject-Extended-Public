@@ -13,7 +13,6 @@ struct User: Decodable, Sendable, Identifiable, Hashable {
     var websiteURL: URL? { website.apiURL }
 }
 
-// init(from:) вынесен в расширение, чтобы сохранился memberwise-инициализатор для превью и тестов.
 extension User {
     private enum CodingKeys: String, CodingKey {
         case id, name, avatar, description, website, nfts, rating
@@ -28,7 +27,6 @@ extension User {
         website = try container.decodeIfPresent(String.self, forKey: .website) ?? ""
         nfts = try container.decodeIfPresent([String].self, forKey: .nfts) ?? []
 
-        // API отдаёт rating строкой ("51"), но на всякий случай принимаем и число.
         if let value = try? container.decode(Int.self, forKey: .rating) {
             rating = value
         } else {

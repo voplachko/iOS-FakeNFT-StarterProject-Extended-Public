@@ -4,12 +4,10 @@ import UIKit
 // MARK: - SwiftUI
 
 extension Color {
-    // Day / Night
     static let ypBlack = Color(ColorResource.ypBlack)
     static let ypWhite = Color(ColorResource.ypWhite)
     static let ypLightGrey = Color(ColorResource.ypLightGrey)
 
-    // Universal
     static let ypGrey = Color(ColorResource.ypGrey)
     static let ypRed = Color(ColorResource.ypRed)
     static let ypBackground = Color(ColorResource.ypBackground)
@@ -20,7 +18,6 @@ extension Color {
     static let ypYellow = Color(ColorResource.ypYellow)
 }
 
-/// Позволяет писать `.foregroundStyle(.ypBlack)` и `.background(.ypWhite)`.
 extension ShapeStyle where Self == Color {
     static var ypBlack: Color { Color(ColorResource.ypBlack) }
     static var ypWhite: Color { Color(ColorResource.ypWhite) }

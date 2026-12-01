@@ -3,14 +3,12 @@ import Foundation
 @Observable
 @MainActor
 final class ServicesAssembly {
-
     private let networkClient: NetworkClient
     private let nftStorage: NftStorage
 
     let profileService: ProfileService
     let orderService: OrderService
     let collectionsService: CollectionsService
-    /// Один экземпляр на приложение — общий кэш NFT для всех экранов.
     let nftService: NftService
 
     init(

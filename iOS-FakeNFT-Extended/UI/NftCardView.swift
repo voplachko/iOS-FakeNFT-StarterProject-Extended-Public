@@ -1,8 +1,6 @@
 import Kingfisher
 import SwiftUI
 
-/// Карточка NFT для сетки (макеты «Collection» и «Users collection»).
-/// Лайк и корзина берутся из общего UserStore, поэтому сразу видны на других вкладках.
 struct NftCardView: View {
     let nft: Nft
 
@@ -52,7 +50,7 @@ struct NftCardView: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .disabled(userStore.isLikePending(nft.id))
+        .disabled(!userStore.canToggleLike(nft.id))
         .sensoryFeedback(.selection, trigger: isLiked)
         .accessibilityLabel(Text(NSLocalizedString(isLiked ? "Nft.unlike" : "Nft.like", comment: "")))
     }
@@ -88,13 +86,12 @@ struct NftCardView: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .disabled(userStore.isCartPending(nft.id))
+        .disabled(!userStore.canToggleCart(nft.id))
         .sensoryFeedback(.impact(weight: .light), trigger: isInCart)
         .accessibilityLabel(Text(NSLocalizedString(isInCart ? "Nft.removeFromCart" : "Nft.addToCart", comment: "")))
     }
 }
 
-/// Иконка корзины: обычная или с крестиком, если NFT уже в корзине.
 private struct CartIcon: View {
     let isInCart: Bool
 
@@ -112,13 +109,15 @@ private enum Constants {
     static let buttonSize: CGFloat = 40
 }
 
-/// Сетка карточек NFT — общая для экрана коллекции и коллекции пользователя.
 enum NftGrid {
-    /// Расстояние между колонками — из макета (не кратно 4).
     static let columnSpacing: CGFloat = 9
     static let rowSpacing: CGFloat = Spacing.x7
     static let columns = Array(
-        repeating: GridItem(.flexible(), spacing: columnSpacing, alignment: .top),
+        repeating: GridItem(
+            .flexible(),
+            spacing: columnSpacing,
+            alignment: .top
+        ),
         count: 3
     )
 }
@@ -126,7 +125,15 @@ enum NftGrid {
 #if DEBUG
 #Preview {
     let store = UserStore.preview(
-        profile: Profile(id: "1", name: "", avatar: "", description: "", website: "", nfts: [], likes: ["1"]),
+        profile: Profile(
+            id: "1",
+            name: "",
+            avatar: "",
+            description: "",
+            website: "",
+            nfts: [],
+            likes: ["1"]
+        ),
         order: Order(id: "1", nfts: ["2"])
     )
     ScrollView {

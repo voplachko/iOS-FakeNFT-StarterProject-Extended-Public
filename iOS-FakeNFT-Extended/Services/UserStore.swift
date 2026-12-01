@@ -1,12 +1,6 @@
 import Foundation
 import Observation
 
-/// Общее состояние лайков и корзины для всех вкладок.
-///
-/// Изменения применяются сразу (оптимистично), затем на сервер уходит весь список.
-/// Запросы одного типа выполняются строго по очереди, чтобы более старый PUT
-/// не перезаписал более новый. Пока запрос по NFT не завершён, повторное нажатие
-/// по нему игнорируется. При ошибке откатывается только изменённый id и показывается алерт.
 @MainActor
 @Observable
 final class UserStore {
@@ -21,13 +15,10 @@ final class UserStore {
     private(set) var cartIds: Set<String> = []
     private(set) var loadState: LoadState = .idle
 
-    /// NFT, по которым сейчас идёт запрос, — их кнопки заблокированы.
     private(set) var pendingLikeIds: Set<String> = []
     private(set) var pendingCartIds: Set<String> = []
 
-    /// Не удалось загрузить лайки и корзину при старте.
     private(set) var loadError: Error?
-    /// Не удалось сохранить лайк или корзину — показывается алертом, изменение уже откатено.
     var syncError: Error?
 
     var isSyncErrorPresented: Bool {
@@ -63,9 +54,20 @@ final class UserStore {
         pendingCartIds.contains(id)
     }
 
+    func canToggleLike(_ id: String) -> Bool {
+        isInteractive && !isLikePending(id)
+    }
+
+    func canToggleCart(_ id: String) -> Bool {
+        isInteractive && !isCartPending(id)
+    }
+
+    private var isInteractive: Bool {
+        loadState == .loaded || loadState == .failed
+    }
+
     // MARK: - Loading
 
-    /// Загружает лайки из профиля и корзину из заказа параллельно.
     func load() async {
         guard loadState != .loading else { return }
         loadState = .loading
@@ -85,20 +87,28 @@ final class UserStore {
 
     // MARK: - Mutations
 
-    /// - Returns: задача синхронизации или `nil`, если по этому NFT уже идёт запрос.
     @discardableResult
     func toggleLike(_ id: String) -> Task<Void, Never>? {
         let service = profileService
-        return toggle(id, in: \.likedIds, pending: \.pendingLikeIds, queue: \.likesSync) { ids in
+        return toggle(
+            id,
+            in: \.likedIds,
+            pending: \.pendingLikeIds,
+            queue: \.likesSync
+        ) { ids in
             _ = try await service.updateLikes(ids.sorted())
         }
     }
 
-    /// - Returns: задача синхронизации или `nil`, если по этому NFT уже идёт запрос.
     @discardableResult
     func toggleCart(_ id: String) -> Task<Void, Never>? {
         let service = orderService
-        return toggle(id, in: \.cartIds, pending: \.pendingCartIds, queue: \.cartSync) { ids in
+        return toggle(
+            id,
+            in: \.cartIds,
+            pending: \.pendingCartIds,
+            queue: \.cartSync
+        ) { ids in
             _ = try await service.updateOrder(nfts: ids.sorted())
         }
     }
@@ -114,10 +124,22 @@ final class UserStore {
         queue: ReferenceWritableKeyPath<UserStore, Task<Void, Never>?>,
         send: @escaping (Set<String>) async throws -> Void
     ) -> Task<Void, Never>? {
+        switch loadState {
+        case .loaded:
+            break
+        case .failed:
+            return reloadAfterFailedStart()
+        case .idle, .loading:
+            return nil
+        }
         guard !self[keyPath: pending].contains(id) else { return nil }
 
         let wasMember = self[keyPath: ids].contains(id)
-        setMembership(of: id, in: ids, to: !wasMember)
+        setMembership(
+            of: id,
+            in: ids,
+            to: !wasMember
+        )
         self[keyPath: pending].insert(id)
 
         let previous = self[keyPath: queue]
@@ -125,10 +147,13 @@ final class UserStore {
             await previous?.value
             guard let self else { return }
             do {
-                // Отправляем актуальный список на момент запроса — с учётом всех нажатий до него.
                 try await send(self[keyPath: ids])
             } catch {
-                setMembership(of: id, in: ids, to: wasMember)
+                setMembership(
+                    of: id,
+                    in: ids,
+                    to: wasMember
+                )
                 if !error.isCancellation {
                     syncError = error
                 }
@@ -139,7 +164,21 @@ final class UserStore {
         return task
     }
 
-    private func setMembership(of id: String, in keyPath: IdsKeyPath, to isMember: Bool) {
+    private func reloadAfterFailedStart() -> Task<Void, Never> {
+        Task { [weak self] in
+            guard let self else { return }
+            await load()
+            if loadState == .failed {
+                syncError = loadError
+            }
+        }
+    }
+
+    private func setMembership(
+        of id: String,
+        in keyPath: IdsKeyPath,
+        to isMember: Bool
+    ) {
         if isMember {
             self[keyPath: keyPath].insert(id)
         } else {

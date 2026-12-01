@@ -2,12 +2,12 @@ import Foundation
 
 protocol NftService: Sendable {
     func loadNft(id: String) async throws -> Nft
-    /// Загружает NFT параллельно и возвращает их в порядке `ids`.
     func loadNfts(ids: [String]) async throws -> [Nft]
 }
 
+// MARK: - Implementation
+
 actor NftServiceImpl: NftService {
-    /// Сколько запросов NFT выполняется одновременно.
     static let maxConcurrentRequests = 6
 
     private let networkClient: NetworkClient
@@ -42,7 +42,6 @@ actor NftServiceImpl: NftService {
                 }
             }
 
-            // Скользящее окно: не больше maxConcurrentRequests запросов одновременно.
             while nextIndex < min(Self.maxConcurrentRequests, ids.count) {
                 addTask(for: nextIndex)
                 nextIndex += 1
@@ -59,15 +58,20 @@ actor NftServiceImpl: NftService {
     }
 }
 
+// MARK: - Mock
+
 #if DEBUG
-/// Сервис NFT для Preview.
 actor NftServiceMock: NftService {
     private let nfts: [String: Nft]
     private let error: Error?
     private let delay: Duration
     private(set) var requestedIds: [[String]] = []
 
-    init(nfts: [Nft] = Nft.previews, error: Error? = nil, delay: Duration = .zero) {
+    init(
+        nfts: [Nft] = Nft.previews,
+        error: Error? = nil,
+        delay: Duration = .zero
+    ) {
         self.nfts = Dictionary(uniqueKeysWithValues: nfts.map { ($0.id, $0) })
         self.error = error
         self.delay = delay
@@ -75,7 +79,7 @@ actor NftServiceMock: NftService {
 
     func loadNft(id: String) async throws -> Nft {
         try await simulateNetwork()
-        guard let nft = nfts[id] else { throw NetworkClientError.httpStatusCode(404) }
+        guard let nft = nfts[id] else { throw NetworkClientError.httpStatusCode(HTTPStatusCode.notFound) }
         return nft
     }
 

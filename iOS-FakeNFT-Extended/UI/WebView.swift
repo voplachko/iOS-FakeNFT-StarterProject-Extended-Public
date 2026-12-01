@@ -1,7 +1,6 @@
 import SwiftUI
 import WebKit
 
-/// Обёртка над WKWebView. Сообщает прогресс загрузки страницы (0...1).
 struct WebView: UIViewRepresentable {
     let url: URL
     @Binding var progress: Double
@@ -41,7 +40,6 @@ struct WebView: UIViewRepresentable {
         }
 
         func observe(_ webView: WKWebView) {
-            // KVO у WKWebView приходит на главном потоке.
             observations = [
                 webView.observe(\.estimatedProgress, options: [.initial, .new]) { [weak self] webView, _ in
                     MainActor.assumeIsolated {
@@ -63,7 +61,6 @@ struct WebView: UIViewRepresentable {
     }
 }
 
-/// Экран веб-страницы: кнопка «назад» и полоса прогресса загрузки (макет «Вебвью»).
 struct WebScreen: View {
     let url: URL
 
@@ -72,7 +69,11 @@ struct WebScreen: View {
     @State private var isLoading = true
 
     var body: some View {
-        WebView(url: url, progress: $progress, isLoading: $isLoading)
+        WebView(
+            url: url,
+            progress: $progress,
+            isLoading: $isLoading
+        )
             .ignoresSafeArea(edges: .bottom)
             .overlay(alignment: .top) {
                 if isLoading {
@@ -102,7 +103,6 @@ struct WebScreen: View {
     }
 }
 
-/// Постоянные ссылки приложения.
 enum AppLinks {
     static let userAgreement = URL(string: "https://yandex.ru/legal/practicum_termsofuse")
 }

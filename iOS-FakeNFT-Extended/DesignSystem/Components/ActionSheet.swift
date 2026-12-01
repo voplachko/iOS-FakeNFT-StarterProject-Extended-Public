@@ -1,7 +1,8 @@
 import SwiftUI
 import UIKit
 
-/// Пункт action sheet.
+// MARK: - Action
+
 struct ActionSheetAction: Identifiable {
     enum Role {
         case regular
@@ -14,12 +15,14 @@ struct ActionSheetAction: Identifiable {
     let handler: () -> Void
 }
 
+// MARK: - View + ActionSheet
+
 extension View {
     func actionSheet(
         isPresented: Binding<Bool>,
         title: String?,
         actions: [ActionSheetAction],
-        cancelTitle: String = NSLocalizedString("Sort.close", comment: "")
+        cancelTitle: String = NSLocalizedString("Common.close", comment: "")
     ) -> some View {
         background(
             ActionSheetPresenter(
@@ -34,11 +37,15 @@ extension View {
     }
 }
 
+// MARK: - Presenter
+
 private struct ActionSheetPresenter: UIViewControllerRepresentable {
     @Binding var isPresented: Bool
     let title: String?
     let actions: [ActionSheetAction]
     let cancelTitle: String
+
+    // MARK: - Coordinator
 
     final class Coordinator {
         var alert: UIAlertController?
@@ -47,6 +54,8 @@ private struct ActionSheetPresenter: UIViewControllerRepresentable {
     func makeCoordinator() -> Coordinator {
         Coordinator()
     }
+
+    // MARK: - UIViewControllerRepresentable
 
     func makeUIViewController(context: Context) -> UIViewController {
         let controller = UIViewController()
@@ -61,12 +70,10 @@ private struct ActionSheetPresenter: UIViewControllerRepresentable {
         if isPresented, coordinator.alert == nil {
             let alert = makeAlert(coordinator: coordinator)
             if controller.traitCollection.userInterfaceIdiom == .pad {
-                // На iPad action sheet обязан иметь точку привязки.
                 alert.popoverPresentationController?.sourceView = controller.view
                 alert.popoverPresentationController?.sourceRect = controller.view.bounds
             }
             coordinator.alert = alert
-            // Показываем после текущего прохода обновления SwiftUI.
             Task { @MainActor in
                 controller.present(alert, animated: true)
             }
@@ -76,8 +83,14 @@ private struct ActionSheetPresenter: UIViewControllerRepresentable {
         }
     }
 
+    // MARK: - Private
+
     private func makeAlert(coordinator: Coordinator) -> UIAlertController {
-        let alert = UIAlertController(title: title, message: nil, preferredStyle: .actionSheet)
+        let alert = UIAlertController(
+            title: title,
+            message: nil,
+            preferredStyle: .actionSheet
+        )
         let isPresented = $isPresented
 
         for action in actions {

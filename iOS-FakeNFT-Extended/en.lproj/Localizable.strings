@@ -10,7 +10,6 @@
 "Web.loading" = "Загрузка страницы";
 "Common.back" = "Назад";
 "Sort.title" = "Сортировка";
-"Sort.close" = "Закрыть";
 "Sort.byName" = "По имени";
 "Sort.byTitle" = "По названию";
 "Sort.byPrice" = "По цене";
@@ -29,3 +28,4 @@
 "Error.saveFailed" = "Не удалось сохранить изменения";
 "Error.saveFailedMessage" = "Проверьте подключение к интернету и попробуйте ещё раз.";
 "Common.ok" = "ОК";
+"Common.close" = "Закрыть";

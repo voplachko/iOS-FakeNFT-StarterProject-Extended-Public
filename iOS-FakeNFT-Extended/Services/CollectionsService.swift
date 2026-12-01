@@ -5,6 +5,8 @@ protocol CollectionsService: Sendable {
     func loadCollection(id: String) async throws -> NftCollection
 }
 
+// MARK: - Implementation
+
 actor CollectionsServiceImpl: CollectionsService {
     private let networkClient: NetworkClient
 
@@ -21,8 +23,9 @@ actor CollectionsServiceImpl: CollectionsService {
     }
 }
 
+// MARK: - Mock
+
 #if DEBUG
-/// Сервис для Preview и тестов: отдаёт коллекции из памяти, умеет «тормозить» и падать.
 actor CollectionsServiceMock: CollectionsService {
     private let collections: [NftCollection]
     private let error: Error?
@@ -46,7 +49,7 @@ actor CollectionsServiceMock: CollectionsService {
     func loadCollection(id: String) async throws -> NftCollection {
         try await simulateNetwork()
         guard let collection = collections.first(where: { $0.id == id }) else {
-            throw NetworkClientError.httpStatusCode(404)
+            throw NetworkClientError.httpStatusCode(HTTPStatusCode.notFound)
         }
         return collection
     }

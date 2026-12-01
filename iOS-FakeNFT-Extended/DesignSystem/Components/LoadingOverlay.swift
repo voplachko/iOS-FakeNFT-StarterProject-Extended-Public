@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Полноэкранный индикатор загрузки по центру экрана.
 struct FullScreenLoader: View {
     var body: some View {
         ProgressView()
@@ -32,7 +31,6 @@ private struct LoadingOverlayModifier: ViewModifier {
 }
 
 extension View {
-    /// Показывает лоадер поверх экрана и блокирует нажатия, пока идёт загрузка.
     func loadingOverlay(_ isLoading: Bool) -> some View {
         modifier(LoadingOverlayModifier(isLoading: isLoading))
     }

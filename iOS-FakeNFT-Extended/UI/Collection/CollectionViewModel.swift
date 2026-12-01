@@ -1,15 +1,12 @@
 import Foundation
 import Observation
 
-/// Экран коллекции: шапка коллекции и сетка её NFT.
-///
-/// Лайки и корзина не дублируются здесь — карточки берут их из общего UserStore,
-/// поэтому изменения сразу видны на других вкладках.
 @MainActor
 @Observable
 final class CollectionViewModel {
+    // MARK: - State
+
     private(set) var collection: NftCollection
-    /// NFT в том же порядке, что и `collection.nfts`.
     private(set) var nfts: [Nft] = []
     private(set) var isLoading = false
     var error: Error?
@@ -23,6 +20,8 @@ final class CollectionViewModel {
     @ObservationIgnored private let nftService: NftService
     @ObservationIgnored private var hasLoaded = false
 
+    // MARK: - Init
+
     init(
         collection: NftCollection,
         collectionsService: CollectionsService,
@@ -33,13 +32,13 @@ final class CollectionViewModel {
         self.nftService = nftService
     }
 
+    // MARK: - Loading
+
     func loadIfNeeded() async {
         guard !hasLoaded else { return }
         await load()
     }
 
-    /// Параллельно: свежая версия коллекции и NFT по уже известным id.
-    /// NFT внутри сервиса тоже грузятся параллельно (withThrowingTaskGroup) с сохранением порядка.
     func load() async {
         guard !isLoading else { return }
         isLoading = true
@@ -51,7 +50,6 @@ final class CollectionViewModel {
         do {
             var loaded = try await nftService.loadNfts(ids: knownIds)
 
-            // Обновление коллекции не критично: если не удалось — остаёмся с тем, что пришло из каталога.
             if let fresh = try? await freshCollection {
                 collection = fresh
                 if fresh.nfts != knownIds {

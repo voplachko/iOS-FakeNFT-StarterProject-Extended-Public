@@ -1,6 +1,5 @@
 import Foundation
 
-// Тестовые данные для Preview и моков. В Release-сборку не попадают.
 #if DEBUG
 extension Nft {
     static let previews: [Nft] = [
