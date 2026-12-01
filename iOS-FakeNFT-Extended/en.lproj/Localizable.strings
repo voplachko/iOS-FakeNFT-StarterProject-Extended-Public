@@ -44,3 +44,4 @@
 "Payment.success" = "Успех! Оплата прошла, поздравляем с покупкой!";
 "Common.back" = "Назад";
 "Payment.backToCart" = "Вернуться в корзину";
+"Statistics.rowAccessibility" = "Место %ld, %@, NFT: %ld";

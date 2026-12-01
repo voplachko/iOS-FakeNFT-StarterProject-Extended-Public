@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		F1A0B0C02E0A002200000002 /* StatisticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002200000001 /* StatisticsView.swift */; };
+		F1A0B0C02E0A002100000002 /* StatisticsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002100000001 /* StatisticsViewModel.swift */; };
 		F1A0B0C02E0A001F00000002 /* PaymentSuccessView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001F00000001 /* PaymentSuccessView.swift */; };
 		F1A0B0C02E0A001D00000002 /* CurrencyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001D00000001 /* CurrencyView.swift */; };
 		F1A0B0C02E0A001C00000002 /* CurrencyViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001C00000001 /* CurrencyViewModel.swift */; };
@@ -16,6 +18,7 @@
 		F1A0B0C02E0A001500000002 /* CollectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001500000001 /* CollectionView.swift */; };
 		F1A0B0C02E0A001400000002 /* CollectionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001400000001 /* CollectionViewModel.swift */; };
 		F1A0B0C02E0A001400000004 /* CollectionViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001400000003 /* CollectionViewModelTests.swift */; };
+		F1A0B0C02E0A002100000004 /* StatisticsViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002100000003 /* StatisticsViewModelTests.swift */; };
 		F1A0B0C02E0A001C00000004 /* CurrencyViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001C00000003 /* CurrencyViewModelTests.swift */; };
 		F1A0B0C02E0A001900000004 /* CartViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001900000003 /* CartViewModelTests.swift */; };
 		F1A0B0C02E0A0010000000D2 /* CatalogViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A0010000000D1 /* CatalogViewModelTests.swift */; };
@@ -130,6 +133,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		F1A0B0C02E0A002200000001 /* StatisticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsView.swift; sourceTree = "<group>"; };
+		F1A0B0C02E0A002100000001 /* StatisticsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsViewModel.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A001F00000001 /* PaymentSuccessView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentSuccessView.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A001D00000001 /* CurrencyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrencyView.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A001C00000001 /* CurrencyViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrencyViewModel.swift; sourceTree = "<group>"; };
@@ -139,6 +144,7 @@
 		F1A0B0C02E0A001500000001 /* CollectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CollectionView.swift"; sourceTree = "<group>"; };
 		F1A0B0C02E0A001400000001 /* CollectionViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionViewModel.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A001400000003 /* CollectionViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionViewModelTests.swift; sourceTree = "<group>"; };
+		F1A0B0C02E0A002100000003 /* StatisticsViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsViewModelTests.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A001C00000003 /* CurrencyViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrencyViewModelTests.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A001900000003 /* CartViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartViewModelTests.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A0010000000D1 /* CatalogViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogViewModelTests.swift; sourceTree = "<group>"; };
@@ -263,6 +269,15 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		F1A0B0C02E0A002100000000 /* Statistics */ = {
+			isa = PBXGroup;
+			children = (
+				F1A0B0C02E0A002200000001 /* StatisticsView.swift */,
+				F1A0B0C02E0A002100000001 /* StatisticsViewModel.swift */,
+			);
+			path = Statistics;
+			sourceTree = "<group>";
+		};
 		F1A0B0C02E0A001C00000000 /* Currency */ = {
 			isa = PBXGroup;
 			children = (
@@ -348,6 +363,7 @@
 				F1A0B0C02E0A0010000000C1 /* SplashTimelineTests.swift */,
 				F1A0B0C02E0A001900000003 /* CartViewModelTests.swift */,
 				F1A0B0C02E0A001C00000003 /* CurrencyViewModelTests.swift */,
+				F1A0B0C02E0A002100000003 /* StatisticsViewModelTests.swift */,
 				F1A0B0C02E0A0010000000D1 /* CatalogViewModelTests.swift */,
 				F1A0B0C02E0A001400000003 /* CollectionViewModelTests.swift */,
 			);
@@ -553,6 +569,7 @@
 		ABC5E1B32C31FC03002B4068 /* UI */ = {
 			isa = PBXGroup;
 			children = (
+				F1A0B0C02E0A002100000000 /* Statistics */,
 				F1A0B0C02E0A001C00000000 /* Currency */,
 				F1A0B0C02E0A001900000000 /* Cart */,
 				F1A0B0C02E0A001400000000 /* Collection */,
@@ -761,6 +778,8 @@
 				ABC5E1E62C320585002B4068 /* LinePageControl.swift in Sources */,
 				ABC5E1DD2C3204DC002B4068 /* CellsReusingUtils.swift in Sources */,
 				ABC5E1B52C31FC57002B4068 /* TabBarView.swift in Sources */,
+				F1A0B0C02E0A002100000002 /* StatisticsViewModel.swift in Sources */,
+				F1A0B0C02E0A002200000002 /* StatisticsView.swift in Sources */,
 				F1A0B0C02E0A001C00000002 /* CurrencyViewModel.swift in Sources */,
 				F1A0B0C02E0A001D00000002 /* CurrencyView.swift in Sources */,
 				F1A0B0C02E0A001F00000002 /* PaymentSuccessView.swift in Sources */,
@@ -855,6 +874,7 @@
 				F1A0B0C02E0A0010000000D2 /* CatalogViewModelTests.swift in Sources */,
 				F1A0B0C02E0A001900000004 /* CartViewModelTests.swift in Sources */,
 				F1A0B0C02E0A001C00000004 /* CurrencyViewModelTests.swift in Sources */,
+				F1A0B0C02E0A002100000004 /* StatisticsViewModelTests.swift in Sources */,
 				F1A0B0C02E0A001400000004 /* CollectionViewModelTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

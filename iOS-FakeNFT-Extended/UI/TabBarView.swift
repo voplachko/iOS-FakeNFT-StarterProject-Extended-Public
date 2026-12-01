@@ -37,7 +37,7 @@ struct TabBarView: View {
             .tag(Tab.cart)
 
             NavigationStack {
-                PlaceholderView(title: Tab.statistics.title)
+                StatisticsView(usersService: servicesAssembly.usersService)
             }
             .tabItem { Tab.statistics.label }
             .tag(Tab.statistics)
