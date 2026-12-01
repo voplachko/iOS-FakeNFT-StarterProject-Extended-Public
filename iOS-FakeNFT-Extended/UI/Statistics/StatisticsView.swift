@@ -3,9 +3,13 @@ import SwiftUI
 
 struct StatisticsView: View {
     @State private var viewModel: StatisticsViewModel
+    private let usersService: UsersService
+    private let nftService: NftService
 
-    init(usersService: UsersService) {
+    init(usersService: UsersService, nftService: NftService) {
         _viewModel = State(initialValue: StatisticsViewModel(usersService: usersService))
+        self.usersService = usersService
+        self.nftService = nftService
     }
 
     var body: some View {
@@ -38,7 +42,7 @@ struct StatisticsView: View {
         .loadingOverlay(viewModel.isLoading && viewModel.users.isEmpty)
         .refreshable { await viewModel.reload() }
         .navigationDestination(for: User.self) { user in
-            PlaceholderView(title: user.name)
+            UserCardView(user: user, usersService: usersService, nftService: nftService)
         }
         .alert(
             Text(NSLocalizedString("Error.loadData", comment: "")),
@@ -140,7 +144,10 @@ private enum Constants {
 #if DEBUG
 #Preview {
     NavigationStack {
-        StatisticsView(usersService: UsersServiceMock(delay: .seconds(1)))
+        StatisticsView(
+            usersService: UsersServiceMock(delay: .seconds(1)),
+            nftService: NftServiceMock()
+        )
     }
 }
 #endif

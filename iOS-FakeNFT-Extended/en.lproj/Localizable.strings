@@ -45,3 +45,7 @@
 "Common.back" = "Назад";
 "Payment.backToCart" = "Вернуться в корзину";
 "Statistics.rowAccessibility" = "Место %ld, %@, NFT: %ld";
+"UserCard.website" = "Перейти на сайт пользователя";
+"UserCard.collection" = "Коллекция NFT (%ld)";
+"UserCollection.title" = "Коллекция NFT";
+"UserCollection.empty" = "У пользователя пока нет NFT";
