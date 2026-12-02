@@ -24,7 +24,7 @@ struct NftCardView: View {
             .aspectRatio(1, contentMode: .fit)
             .overlay {
                 KFImage(nft.images.first)
-                    .placeholder { ProgressView() }
+                    .placeholder { SkeletonBlock(cornerRadius: 0) }
                     .cancelOnDisappear(true)
                     .resizable()
                     .scaledToFill()
@@ -107,6 +107,9 @@ private struct CartIcon: View {
 
 private enum Constants {
     static let buttonSize: CGFloat = 40
+    static let skeletonRatingWidth: CGFloat = 68
+    static let skeletonNameWidth: CGFloat = 60
+    static let skeletonPriceWidth: CGFloat = 44
 }
 
 struct NftCardPlaceholder: View {
@@ -129,6 +132,13 @@ struct NftCardPlaceholder: View {
                 }
             }
             .hidden()
+            .overlay(alignment: .leading) {
+                VStack(alignment: .leading, spacing: Spacing.x2) {
+                    SkeletonLine(width: Constants.skeletonRatingWidth, height: SkeletonMetrics.smallLineHeight)
+                    SkeletonLine(width: Constants.skeletonNameWidth)
+                    SkeletonLine(width: Constants.skeletonPriceWidth, height: SkeletonMetrics.smallLineHeight)
+                }
+            }
         }
     }
 }

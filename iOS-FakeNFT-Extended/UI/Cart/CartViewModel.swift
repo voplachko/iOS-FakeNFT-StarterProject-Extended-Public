@@ -38,7 +38,7 @@ final class CartViewModel {
         cartSlots.compactMap(\.nft).reduce(0) { $0 + $1.price }
     }
 
-    var isLoaderVisible: Bool {
+    var isSkeletonVisible: Bool {
         guard nftCount == 0 else { return false }
         return isLoading || userStore.loadState == .idle || userStore.loadState == .loading
     }

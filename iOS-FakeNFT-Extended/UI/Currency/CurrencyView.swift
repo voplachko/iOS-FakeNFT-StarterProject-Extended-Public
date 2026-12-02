@@ -20,6 +20,11 @@ struct CurrencyView: View {
     var body: some View {
         ScrollView {
             LazyVGrid(columns: Constants.columns, spacing: Constants.gridSpacing) {
+                if isSkeletonVisible {
+                    ForEach(0..<Constants.skeletonCount, id: \.self) { _ in
+                        CurrencySkeletonCell()
+                    }
+                }
                 ForEach(viewModel.currencies) { currency in
                     CurrencyCell(
                         currency: currency,
@@ -33,6 +38,8 @@ struct CurrencyView: View {
             .padding(.top, Spacing.x5)
         }
         .scrollIndicators(.hidden)
+        .scrollDisabled(isSkeletonVisible)
+        .animation(.easeOut, value: isSkeletonVisible)
         .safeAreaInset(edge: .bottom, spacing: 0) {
             PaymentBar(
                 canPay: viewModel.canPay,
@@ -44,32 +51,23 @@ struct CurrencyView: View {
         .navigationTitle(NSLocalizedString("Currency.title", comment: ""))
         .navigationBarTitleDisplayMode(.inline)
         .toolbarRole(.editor)
-        .loadingOverlay(viewModel.isLoading && viewModel.currencies.isEmpty)
         .sensoryFeedback(.selection, trigger: viewModel.selectedCurrencyId)
         .fullScreenCover(isPresented: $viewModel.isSuccessPresented, onDismiss: onPaymentFinished) {
             PaymentSuccessView {
                 viewModel.isSuccessPresented = false
             }
         }
-        .alert(
-            Text(NSLocalizedString("Error.loadData", comment: "")),
-            isPresented: $viewModel.isLoadErrorPresented
-        ) {
-            Button(NSLocalizedString("Error.cancel", comment: ""), role: .cancel) {}
-            Button(NSLocalizedString("Error.repeat", comment: "")) {
-                Task { await viewModel.load() }
-            }
+        .loadErrorAlert(isPresented: $viewModel.isLoadErrorPresented) {
+            await viewModel.load()
         }
-        .alert(
-            Text(NSLocalizedString("Payment.failed", comment: "")),
-            isPresented: $viewModel.isPaymentErrorPresented
-        ) {
-            Button(NSLocalizedString("Error.cancel", comment: ""), role: .cancel) {}
-            Button(NSLocalizedString("Error.repeat", comment: "")) {
-                Task { await viewModel.pay() }
-            }
+        .retryAlert(viewModel.paymentErrorTitle, isPresented: $viewModel.isPaymentErrorPresented) {
+            await viewModel.retryPayment()
         }
         .task { await viewModel.loadIfNeeded() }
+    }
+
+    private var isSkeletonVisible: Bool {
+        viewModel.isLoading && viewModel.currencies.isEmpty
     }
 }
 
@@ -118,6 +116,15 @@ private struct CurrencyCell: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(verbatim: "\(currency.title), \(currency.name)"))
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
+    }
+}
+
+private struct CurrencySkeletonCell: View {
+    var body: some View {
+        SkeletonBlock()
+            .frame(height: Constants.cellHeight)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(NSLocalizedString("Common.loading", comment: "")))
     }
 }
 
@@ -184,6 +191,7 @@ private enum Constants {
     static let selectionBorderWidth: CGFloat = 1
     static let payButtonHeight: CGFloat = 60
     static let disabledOpacity: Double = 0.5
+    static let skeletonCount = 8
 }
 
 #if DEBUG

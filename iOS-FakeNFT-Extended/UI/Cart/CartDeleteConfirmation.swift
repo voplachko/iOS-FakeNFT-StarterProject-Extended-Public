@@ -92,7 +92,7 @@ private struct CartDeleteConfirmationView: View {
         Color.ypLightGrey
             .overlay {
                 KFImage(nft.images.first)
-                    .placeholder { ProgressView() }
+                    .placeholder { SkeletonBlock(cornerRadius: 0) }
                     .resizable()
                     .scaledToFill()
             }

@@ -45,14 +45,8 @@ struct CollectionView: View {
             NftDetailBridgeView(nftId: nft.id)
                 .ignoresSafeArea()
         }
-        .alert(
-            Text(NSLocalizedString("Error.loadData", comment: "")),
-            isPresented: $viewModel.isErrorPresented
-        ) {
-            Button(NSLocalizedString("Error.cancel", comment: ""), role: .cancel) {}
-            Button(NSLocalizedString("Error.repeat", comment: "")) {
-                Task { await viewModel.load() }
-            }
+        .loadErrorAlert(isPresented: $viewModel.isErrorPresented) {
+            await viewModel.load()
         }
         .task { await viewModel.loadIfNeeded() }
     }
@@ -135,7 +129,7 @@ private struct CollectionCover: View {
             Color.ypLightGrey
                 .overlay {
                     KFImage(url)
-                        .placeholder { ProgressView() }
+                        .placeholder { SkeletonBlock(cornerRadius: 0) }
                         .resizable()
                         .scaledToFill()
                 }

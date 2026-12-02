@@ -29,6 +29,7 @@
 "Common.ok" = "ОК";
 "Common.close" = "Закрыть";
 "Nft.loading" = "NFT загружается";
+"Common.loading" = "Загрузка";
 "Cart.empty" = "Корзина пуста";
 "Cart.price" = "Цена";
 "Cart.count" = "%ld NFT";
@@ -41,6 +42,7 @@
 "Currency.agreementLink" = "Пользовательского соглашения";
 "Currency.pay" = "Оплатить";
 "Payment.failed" = "Не удалось произвести оплату";
+"Payment.cartNotCleared" = "Оплата прошла, но не удалось очистить корзину";
 "Payment.success" = "Успех! Оплата прошла, поздравляем с покупкой!";
 "Common.back" = "Назад";
 "Payment.backToCart" = "Вернуться в корзину";

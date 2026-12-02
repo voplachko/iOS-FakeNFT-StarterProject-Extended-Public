@@ -14,6 +14,7 @@ final class CurrencyViewModel {
     enum PaymentFailure: Equatable {
         case declined
         case network
+        case cartNotCleared
     }
 
     // MARK: - State
@@ -62,9 +63,17 @@ final class CurrencyViewModel {
         }
     }
 
+    var paymentErrorTitle: String {
+        guard isCartClearingPending else {
+            return NSLocalizedString("Payment.failed", comment: "")
+        }
+        return NSLocalizedString("Payment.cartNotCleared", comment: "")
+    }
+
     @ObservationIgnored private let currencyService: CurrencyService
     @ObservationIgnored private let userStore: UserStore
     @ObservationIgnored private var hasLoaded = false
+    @ObservationIgnored private var isCartClearingPending = false
 
     // MARK: - Init
 
@@ -109,6 +118,10 @@ final class CurrencyViewModel {
     func pay() async {
         guard canPay, let currencyId = selectedCurrencyId else { return }
         paymentState = .paying
+        guard !isCartClearingPending else {
+            await clearCart()
+            return
+        }
 
         do {
             let result = try await currencyService.pay(currencyId: currencyId)
@@ -116,11 +129,19 @@ final class CurrencyViewModel {
                 paymentState = .failed(.declined)
                 return
             }
-            await clearCart()
-            paymentState = .succeeded
         } catch {
             paymentState = error.isCancellation ? .idle : .failed(.network)
+            return
         }
+        isCartClearingPending = true
+        await clearCart()
+    }
+
+    func retryPayment() async {
+        if paymentState != .paying {
+            paymentState = .idle
+        }
+        await pay()
     }
 
     // MARK: - Private
@@ -128,8 +149,10 @@ final class CurrencyViewModel {
     private func clearCart() async {
         do {
             try await userStore.clearCart()
+            isCartClearingPending = false
+            paymentState = .succeeded
         } catch {
-            try? await userStore.refreshCart()
+            paymentState = error.isCancellation ? .idle : .failed(.cartNotCleared)
         }
     }
 }

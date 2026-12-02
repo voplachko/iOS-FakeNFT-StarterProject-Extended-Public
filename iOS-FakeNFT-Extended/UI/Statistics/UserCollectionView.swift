@@ -18,14 +18,8 @@ struct UserCollectionView: View {
                 NftDetailBridgeView(nftId: nft.id)
                     .ignoresSafeArea()
             }
-            .alert(
-                Text(NSLocalizedString("Error.loadData", comment: "")),
-                isPresented: $viewModel.isErrorPresented
-            ) {
-                Button(NSLocalizedString("Error.cancel", comment: ""), role: .cancel) {}
-                Button(NSLocalizedString("Error.repeat", comment: "")) {
-                    Task { await viewModel.load() }
-                }
+            .loadErrorAlert(isPresented: $viewModel.isErrorPresented) {
+                await viewModel.load()
             }
             .task { await viewModel.loadIfNeeded() }
     }

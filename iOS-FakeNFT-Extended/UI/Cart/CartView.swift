@@ -16,15 +16,8 @@ struct CartView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbarRole(.editor)
             .sortable(selection: $viewModel.sortOption, isEnabled: !viewModel.isEmpty)
-            .loadingOverlay(viewModel.isLoaderVisible)
-            .alert(
-                Text(NSLocalizedString("Error.loadData", comment: "")),
-                isPresented: $viewModel.isErrorPresented
-            ) {
-                Button(NSLocalizedString("Error.cancel", comment: ""), role: .cancel) {}
-                Button(NSLocalizedString("Error.repeat", comment: "")) {
-                    Task { await viewModel.load() }
-                }
+            .loadErrorAlert(isPresented: $viewModel.isErrorPresented) {
+                await viewModel.load()
             }
             .cartDeleteConfirmation(item: $nftToRemove) { nft in
                 withAnimation(.easeOut(duration: Constants.removalAnimationDuration)) {
@@ -59,6 +52,12 @@ struct CartView: View {
 
     private var list: some View {
         List {
+            if viewModel.isSkeletonVisible {
+                ForEach(0..<Constants.skeletonCount, id: \.self) { _ in
+                    CartLoadingCell()
+                        .cartRowStyle()
+                }
+            }
             ForEach(viewModel.sortedNfts) { nft in
                 CartCell(nft: nft) {
                     nftToRemove = nft
@@ -71,6 +70,8 @@ struct CartView: View {
             }
         }
         .listStyle(.plain)
+        .scrollDisabled(viewModel.isSkeletonVisible)
+        .animation(.easeOut, value: viewModel.isSkeletonVisible)
         .scrollContentBackground(.hidden)
         .contentMargins(
             .top,
@@ -94,7 +95,7 @@ private struct CartCell: View {
             Color.ypLightGrey
                 .overlay {
                     KFImage(nft.images.first)
-                        .placeholder { ProgressView() }
+                        .placeholder { SkeletonBlock(cornerRadius: 0) }
                         .cancelOnDisappear(true)
                         .resizable()
                         .scaledToFill()
@@ -138,11 +139,20 @@ private struct CartCell: View {
 private struct CartLoadingCell: View {
     var body: some View {
         HStack(spacing: Spacing.x5) {
-            NftLoadingPlaceholder()
+            SkeletonBlock()
                 .frame(width: Constants.imageSize, height: Constants.imageSize)
+            VStack(alignment: .leading, spacing: Spacing.x2) {
+                SkeletonLine(width: Constants.skeletonNameWidth)
+                SkeletonLine(width: Constants.skeletonRatingWidth, height: SkeletonMetrics.smallLineHeight)
+                SkeletonLine(width: Constants.skeletonLabelWidth, height: SkeletonMetrics.smallLineHeight)
+                    .padding(.top, Spacing.x3)
+                SkeletonLine(width: Constants.skeletonPriceWidth)
+            }
             Spacer(minLength: 0)
         }
         .frame(height: Constants.imageSize)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(NSLocalizedString("Nft.loading", comment: "")))
     }
 }
 
@@ -204,6 +214,11 @@ private enum Constants {
     static let buttonSize: CGFloat = 40
     static let payButtonHeight: CGFloat = 44
     static let removalAnimationDuration: TimeInterval = 0.25
+    static let skeletonCount = 3
+    static let skeletonNameWidth: CGFloat = 90
+    static let skeletonRatingWidth: CGFloat = 68
+    static let skeletonLabelWidth: CGFloat = 36
+    static let skeletonPriceWidth: CGFloat = 80
 }
 
 #if DEBUG

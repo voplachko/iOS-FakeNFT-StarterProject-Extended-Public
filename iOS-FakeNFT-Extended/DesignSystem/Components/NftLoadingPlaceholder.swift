@@ -2,12 +2,7 @@ import SwiftUI
 
 struct NftLoadingPlaceholder: View {
     var body: some View {
-        RoundedRectangle(cornerRadius: Radius.medium)
-            .fill(Color.ypLightGrey)
-            .overlay {
-                ProgressView()
-                    .tint(.ypBlack)
-            }
+        SkeletonBlock()
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text(NSLocalizedString("Nft.loading", comment: "")))
     }

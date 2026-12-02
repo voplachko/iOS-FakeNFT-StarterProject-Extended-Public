@@ -117,6 +117,59 @@ final class CurrencyViewModelTests: XCTestCase {
         XCTAssertEqual(viewModel.paymentState, .idle)
     }
 
+    func testFailedCartClearingDoesNotShowSuccess() async {
+        let orders = OrderServiceStub()
+        let service = CurrencyServiceMock(currencies: currencies, isPaymentSuccessful: true)
+        let (viewModel, store) = await makeViewModel(service: service, orders: orders)
+        await viewModel.load()
+        viewModel.select(currencies[0])
+        await orders.setShouldFail(true)
+
+        await viewModel.pay()
+
+        XCTAssertEqual(viewModel.paymentState, .failed(.cartNotCleared))
+        XCTAssertFalse(viewModel.isSuccessPresented)
+        XCTAssertTrue(viewModel.isPaymentErrorPresented)
+        XCTAssertEqual(viewModel.paymentErrorTitle, NSLocalizedString("Payment.cartNotCleared", comment: ""))
+        XCTAssertEqual(store.cartIds, ["10", "11"], "Корзина откатилась к серверной")
+    }
+
+    func testRetryAfterCartFailureClearsCartWithoutPayingAgain() async {
+        let orders = OrderServiceStub()
+        let service = CurrencyServiceMock(currencies: currencies, isPaymentSuccessful: true)
+        let (viewModel, store) = await makeViewModel(service: service, orders: orders)
+        await viewModel.load()
+        viewModel.select(currencies[0])
+        await orders.setShouldFail(true)
+        await viewModel.pay()
+        await orders.setShouldFail(false)
+        viewModel.isPaymentErrorPresented = false
+
+        await viewModel.retryPayment()
+
+        XCTAssertTrue(viewModel.isSuccessPresented)
+        XCTAssertTrue(store.cartIds.isEmpty)
+        let paid = await service.paidCurrencyIds
+        XCTAssertEqual(paid, ["1"], "Повтор не отправляет оплату второй раз")
+    }
+
+    func testRetryAfterNetworkErrorPaysAgain() async {
+        let service = CurrencyServiceMock(
+            currencies: currencies,
+            paymentError: URLError(.notConnectedToInternet)
+        )
+        let (viewModel, _) = await makeViewModel(service: service)
+        await viewModel.load()
+        viewModel.select(currencies[0])
+        await viewModel.pay()
+
+        await viewModel.retryPayment()
+
+        let paid = await service.paidCurrencyIds
+        XCTAssertEqual(paid.count, 2)
+        XCTAssertEqual(viewModel.paymentState, .failed(.network))
+    }
+
     func testCancelledPaymentIsNotAnError() async {
         let (viewModel, _) = await makeViewModel(
             service: CurrencyServiceMock(currencies: currencies, paymentError: CancellationError())

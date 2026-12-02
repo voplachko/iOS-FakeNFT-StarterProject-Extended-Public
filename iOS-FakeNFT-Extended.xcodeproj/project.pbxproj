@@ -112,6 +112,8 @@
 		F1A0B0C02E0A000600000002 /* UserStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A000600000001 /* UserStore.swift */; };
 		F1A0B0C02E0A001800000004 /* NftLoadingPlaceholder.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001800000003 /* NftLoadingPlaceholder.swift */; };
 		F1A0B0C02E0A001E00000002 /* BackButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001E00000001 /* BackButton.swift */; };
+		F1A0B0C02E0A002700000002 /* RetryAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002700000001 /* RetryAlert.swift */; };
+		F1A0B0C02E0A002800000002 /* Skeleton.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002800000001 /* Skeleton.swift */; };
 		F1A0B0C02E0A000700000002 /* RatingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A000700000001 /* RatingView.swift */; };
 		F1A0B0C02E0A000700000004 /* LoadingOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A000700000003 /* LoadingOverlay.swift */; };
 		F1A0B0C02E0A001E00000004 /* UINavigationController+SwipeBack.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001E00000003 /* UINavigationController+SwipeBack.swift */; };
@@ -247,6 +249,8 @@
 		F1A0B0C02E0A000600000001 /* UserStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserStore.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A001800000003 /* NftLoadingPlaceholder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NftLoadingPlaceholder.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A001E00000001 /* BackButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BackButton.swift"; sourceTree = "<group>"; };
+		F1A0B0C02E0A002700000001 /* RetryAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RetryAlert.swift"; sourceTree = "<group>"; };
+		F1A0B0C02E0A002800000001 /* Skeleton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Skeleton.swift"; sourceTree = "<group>"; };
 		F1A0B0C02E0A000700000001 /* RatingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatingView.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A000700000003 /* LoadingOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingOverlay.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A001E00000003 /* UINavigationController+SwipeBack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UINavigationController+SwipeBack.swift"; sourceTree = "<group>"; };
@@ -425,6 +429,8 @@
 			isa = PBXGroup;
 			children = (
 				F1A0B0C02E0A001E00000001 /* BackButton.swift */,
+				F1A0B0C02E0A002700000001 /* RetryAlert.swift */,
+				F1A0B0C02E0A002800000001 /* Skeleton.swift */,
 				F1A0B0C02E0A000700000001 /* RatingView.swift */,
 				F1A0B0C02E0A001800000003 /* NftLoadingPlaceholder.swift */,
 				F1A0B0C02E0A000700000003 /* LoadingOverlay.swift */,
@@ -848,6 +854,8 @@
 				F1A0B0C02E0A000700000004 /* LoadingOverlay.swift in Sources */,
 				F1A0B0C02E0A000700000002 /* RatingView.swift in Sources */,
 				F1A0B0C02E0A001E00000002 /* BackButton.swift in Sources */,
+				F1A0B0C02E0A002700000002 /* RetryAlert.swift in Sources */,
+				F1A0B0C02E0A002800000002 /* Skeleton.swift in Sources */,
 				F1A0B0C02E0A001800000004 /* NftLoadingPlaceholder.swift in Sources */,
 				ABC5E1A42C31F800002B4068 /* NetworkClient.swift in Sources */,
 				ABC5E1D32C320438002B4068 /* NftDetailAssembly.swift in Sources */,
