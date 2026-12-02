@@ -1,0 +1,73 @@
+import SwiftUI
+
+enum AppRoute: Hashable {
+    case collection(NftCollection)
+    case website(URL)
+    case payment
+    case user(User)
+    case userCollection(nftIds: [String])
+}
+
+@MainActor
+@Observable
+final class Router {
+    var path: [AppRoute] = []
+
+    func push(_ route: AppRoute) {
+        path.append(route)
+    }
+
+    func pop() {
+        _ = path.popLast()
+    }
+
+    func popToRoot() {
+        path.removeAll()
+    }
+}
+
+extension View {
+    func appRoutes() -> some View {
+        modifier(AppRoutesModifier())
+    }
+}
+
+// MARK: - Destinations
+
+private struct AppRoutesModifier: ViewModifier {
+    @Environment(ServicesAssembly.self) private var services
+    @Environment(UserStore.self) private var userStore
+    @Environment(Router.self) private var router
+
+    func body(content: Content) -> some View {
+        content
+            .navigationDestination(for: AppRoute.self) { route in
+                destination(for: route)
+                    .toolbar(.hidden, for: .tabBar)
+            }
+    }
+
+    @ViewBuilder
+    private func destination(for route: AppRoute) -> some View {
+        switch route {
+        case .collection(let collection):
+            CollectionView(
+                collection: collection,
+                collectionsService: services.collectionsService,
+                nftService: services.nftService
+            )
+        case .website(let url):
+            WebScreen(url: url)
+        case .payment:
+            CurrencyView(
+                currencyService: services.currencyService,
+                userStore: userStore,
+                onPaymentFinished: { router.popToRoot() }
+            )
+        case .user(let user):
+            UserCardView(user: user, usersService: services.usersService)
+        case .userCollection(let nftIds):
+            UserCollectionView(nftIds: nftIds, nftService: services.nftService)
+        }
+    }
+}

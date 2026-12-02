@@ -1,17 +1,9 @@
 import Foundation
 
-/// Вариант сортировки экрана. Хранится в @AppStorage по rawValue.
-///
-/// ```swift
-/// @AppStorage(CatalogSortOption.storageKey) private var sort = CatalogSortOption.defaultValue
-/// ```
 protocol SortOption: RawRepresentable, CaseIterable, Identifiable, Hashable
 where RawValue == String, AllCases: RandomAccessCollection {
-    /// Отдельный ключ UserDefaults для каждого экрана.
     static var storageKey: String { get }
-    /// Значение по умолчанию из ТЗ.
     static var defaultValue: Self { get }
-    /// Название пункта в диалоге сортировки.
     var title: String { get }
 }
 
@@ -94,7 +86,6 @@ enum StatisticsSortOption: String, SortOption {
 // MARK: - Применение сортировки
 
 extension Sequence where Element == NftCollection {
-    /// Название — по алфавиту, количество NFT — от большего к меньшему.
     func sorted(by option: CatalogSortOption) -> [NftCollection] {
         switch option {
         case .name:
@@ -106,7 +97,6 @@ extension Sequence where Element == NftCollection {
 }
 
 extension Sequence where Element == Nft {
-    /// Цена — от дешёвых к дорогим, рейтинг — от высокого к низкому, название — по алфавиту.
     func sorted(by option: CartSortOption) -> [Nft] {
         switch option {
         case .price: sortedByPrice()
@@ -137,7 +127,6 @@ extension Sequence where Element == Nft {
 }
 
 extension Sequence where Element == User {
-    /// Имя — по алфавиту, рейтинг — от высокого к низкому.
     func sorted(by option: StatisticsSortOption) -> [User] {
         switch option {
         case .name:

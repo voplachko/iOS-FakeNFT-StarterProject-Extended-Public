@@ -1,5 +1,10 @@
 import Foundation
 
+enum HTTPStatusCode {
+    static let success = 200 ..< 300
+    static let notFound = 404
+}
+
 enum NetworkClientError: Error {
     case httpStatusCode(Int)
     case urlRequestError(Error)
@@ -19,7 +24,6 @@ actor DefaultNetworkClient: NetworkClient {
     private let encoder: JSONEncoder
     private let formEncoder: FormURLEncoder
     private let logger: NetworkLogger
-    /// Номер запроса в логе — чтобы сопоставить REQUEST и RESPONSE при параллельной загрузке.
     private var requestCounter = 0
 
     init(
@@ -45,7 +49,12 @@ actor DefaultNetworkClient: NetworkClient {
         do {
             return try decoder.decode(T.self, from: data)
         } catch {
-            logger.logDecodingError(error, type: T.self, data: data, id: id)
+            logger.logDecodingError(
+                error,
+                type: T.self,
+                data: data,
+                id: id
+            )
             throw NetworkClientError.parsingError
         }
     }
@@ -88,7 +97,12 @@ actor DefaultNetworkClient: NetworkClient {
             (data, response) = try await session.data(for: urlRequest)
         } catch {
             if !error.isCancellation {
-                logger.logError(error, request: urlRequest, id: id, duration: clock.now - start)
+                logger.logError(
+                    error,
+                    request: urlRequest,
+                    id: id,
+                    duration: clock.now - start
+                )
             }
             throw error
         }
@@ -96,9 +110,15 @@ actor DefaultNetworkClient: NetworkClient {
         guard let response = response as? HTTPURLResponse else {
             throw NetworkClientError.urlSessionError
         }
-        logger.logResponse(response, data: data, request: urlRequest, id: id, duration: clock.now - start)
+        logger.logResponse(
+            response,
+            data: data,
+            request: urlRequest,
+            id: id,
+            duration: clock.now - start
+        )
 
-        guard 200 ..< 300 ~= response.statusCode else {
+        guard HTTPStatusCode.success ~= response.statusCode else {
             throw NetworkClientError.httpStatusCode(response.statusCode)
         }
         return (data, id)
@@ -106,7 +126,6 @@ actor DefaultNetworkClient: NetworkClient {
 }
 
 extension Error {
-    /// Отмена задачи: Swift Concurrency или URLSession. Такие ошибки не показываем пользователю.
     var isCancellation: Bool {
         if self is CancellationError { return true }
         if let urlError = self as? URLError, urlError.code == .cancelled { return true }

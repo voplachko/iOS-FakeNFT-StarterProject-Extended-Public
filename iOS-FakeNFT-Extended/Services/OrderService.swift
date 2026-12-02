@@ -2,9 +2,10 @@ import Foundation
 
 protocol OrderService: Sendable {
     func loadOrder() async throws -> Order
-    /// Полностью заменяет список NFT в заказе. Пустой массив очищает корзину.
     func updateOrder(nfts: [String]) async throws -> Order
 }
+
+// MARK: - Implementation
 
 actor OrderServiceImpl: OrderService {
     private let networkClient: NetworkClient
@@ -22,8 +23,9 @@ actor OrderServiceImpl: OrderService {
     }
 }
 
+// MARK: - Mock
+
 #if DEBUG
-/// Сервис для Preview: хранит заказ в памяти, сеть не трогает.
 actor OrderServiceMock: OrderService {
     private var order: Order
 

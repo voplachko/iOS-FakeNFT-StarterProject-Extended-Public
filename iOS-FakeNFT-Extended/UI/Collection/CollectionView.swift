@@ -1,11 +1,9 @@
 import Kingfisher
 import SwiftUI
 
-/// Экран коллекции (макет «Collection»): обложка, название, автор, описание и сетка NFT.
 struct CollectionView: View {
     @State private var viewModel: CollectionViewModel
     @State private var selectedNft: Nft?
-    @Environment(\.dismiss) private var dismiss
 
     init(
         collection: NftCollection,
@@ -41,11 +39,9 @@ struct CollectionView: View {
         }
         .background(.ypWhite)
         .toolbar(.hidden, for: .navigationBar)
-        // По макету на экране коллекции таббара нет.
-        .toolbar(.hidden, for: .tabBar)
         .navigationBarBackButtonHidden(true)
+        .toolbarRole(.editor)
         .sheet(item: $selectedNft) { nft in
-            // Экран NFT из шаблона (делает наставник).
             NftDetailBridgeView(nftId: nft.id)
                 .ignoresSafeArea()
         }
@@ -89,9 +85,7 @@ struct CollectionView: View {
                 .foregroundStyle(.ypBlack)
 
             if let url = viewModel.collection.websiteURL {
-                NavigationLink {
-                    WebScreen(url: url)
-                } label: {
+                NavigationLink(value: AppRoute.website(url)) {
                     Text(viewModel.collection.author)
                         .font(.ypRegular15)
                         .foregroundStyle(.ypBlue)
@@ -107,15 +101,13 @@ struct CollectionView: View {
         }
     }
 
-    @ViewBuilder
     private var grid: some View {
-        if viewModel.nfts.isEmpty && viewModel.isLoading {
-            ProgressView()
-                .frame(maxWidth: .infinity)
-                .padding(.top, Spacing.x6)
-        } else {
-            LazyVGrid(columns: NftGrid.columns, spacing: NftGrid.rowSpacing) {
-                ForEach(viewModel.nfts) { nft in
+        LazyVGrid(columns: NftGrid.columns, spacing: NftGrid.rowSpacing) {
+            ForEach(viewModel.slots) { slot in
+                switch slot {
+                case .loading:
+                    NftCardPlaceholder()
+                case .loaded(let nft):
                     NftCardView(nft: nft)
                         .contentShape(Rectangle())
                         .onTapGesture { selectedNft = nft }
@@ -125,20 +117,12 @@ struct CollectionView: View {
                 }
             }
         }
+        .animation(.easeOut(duration: Constants.slotAnimationDuration), value: viewModel.slots)
     }
 
     private var backButton: some View {
-        Button {
-            dismiss()
-        } label: {
-            Image(systemName: "chevron.backward")
-                .font(.ypBold17)
-                .foregroundStyle(.ypBlack)
-                .frame(width: Constants.backButtonSize, height: Constants.backButtonSize)
-                .contentShape(Rectangle())
-        }
-        .padding(.leading, Spacing.x1)
-        .accessibilityLabel(Text(NSLocalizedString("Common.back", comment: "")))
+        BackButton(size: Constants.backButtonSize)
+            .padding(.leading, Spacing.x1)
     }
 }
 
@@ -168,8 +152,9 @@ private struct CollectionCover: View {
 }
 
 private enum Constants {
-    static let coverHeight: CGFloat = 310
     static let backButtonSize: CGFloat = 24
+    static let slotAnimationDuration: TimeInterval = 0.2
+    static let coverHeight: CGFloat = 310
 }
 
 #if DEBUG

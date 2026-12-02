@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Рейтинг NFT: 5 звёзд, заполненные — жёлтые, остальные — серые.
 struct RatingView: View {
     static let maxRating = 5
 

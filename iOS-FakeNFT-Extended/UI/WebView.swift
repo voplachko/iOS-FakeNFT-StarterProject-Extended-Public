@@ -1,7 +1,6 @@
 import SwiftUI
 import WebKit
 
-/// Обёртка над WKWebView. Сообщает прогресс загрузки страницы (0...1).
 struct WebView: UIViewRepresentable {
     let url: URL
     @Binding var progress: Double
@@ -41,7 +40,6 @@ struct WebView: UIViewRepresentable {
         }
 
         func observe(_ webView: WKWebView) {
-            // KVO у WKWebView приходит на главном потоке.
             observations = [
                 webView.observe(\.estimatedProgress, options: [.initial, .new]) { [weak self] webView, _ in
                     MainActor.assumeIsolated {
@@ -63,46 +61,33 @@ struct WebView: UIViewRepresentable {
     }
 }
 
-/// Экран веб-страницы: кнопка «назад» и полоса прогресса загрузки (макет «Вебвью»).
 struct WebScreen: View {
     let url: URL
 
-    @Environment(\.dismiss) private var dismiss
     @State private var progress: Double = 0
     @State private var isLoading = true
 
     var body: some View {
-        WebView(url: url, progress: $progress, isLoading: $isLoading)
-            .ignoresSafeArea(edges: .bottom)
-            .overlay(alignment: .top) {
-                if isLoading {
-                    ProgressView(value: progress)
-                        .progressViewStyle(.linear)
-                        .tint(.ypBlue)
-                        .accessibilityLabel(Text(NSLocalizedString("Web.loading", comment: "")))
-                }
+        WebView(
+            url: url,
+            progress: $progress,
+            isLoading: $isLoading
+        )
+        .ignoresSafeArea(edges: .bottom)
+        .overlay(alignment: .top) {
+            if isLoading {
+                ProgressView(value: progress)
+                    .progressViewStyle(.linear)
+                    .tint(.ypBlue)
+                    .accessibilityLabel(Text(NSLocalizedString("Web.loading", comment: "")))
             }
-            .background(.ypWhite)
-            .toolbar(.visible, for: .navigationBar)
-            .navigationBarBackButtonHidden(true)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button {
-                        dismiss()
-                    } label: {
-                        Image(systemName: "chevron.backward")
-                            .font(.ypBold17)
-                            .foregroundStyle(.ypBlack)
-                    }
-                    .accessibilityLabel(Text(NSLocalizedString("Common.back", comment: "")))
-                }
-            }
-            .toolbar(.hidden, for: .tabBar)
+        }
+        .background(.ypWhite)
+        .toolbar(.visible, for: .navigationBar)
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 
-/// Постоянные ссылки приложения.
 enum AppLinks {
     static let userAgreement = URL(string: "https://yandex.ru/legal/practicum_termsofuse")
 }

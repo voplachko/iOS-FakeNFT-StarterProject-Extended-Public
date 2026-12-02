@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Временная заглушка экрана вкладки до реализации настоящего экрана.
 struct PlaceholderView: View {
     let title: String
 

@@ -10,7 +10,7 @@ extension View {
             title: NSLocalizedString("Sort.title", comment: ""),
             actions: Option.allCases.map { option in
                 ActionSheetAction(id: option.id, title: option.title) {
-                    withAnimation(.snappy(duration: 0.4)) {
+                    withAnimation(.snappy(duration: Constants.sortAnimationDuration)) {
                         selection.wrappedValue = option
                     }
                 }
@@ -18,13 +18,14 @@ extension View {
         )
     }
 
-    /// Кнопка сортировки в правой части тулбара + диалог. Выбор сохраняется снаружи (@AppStorage).
-    func sortable<Option: SortOption>(selection: Binding<Option>) -> some View {
-        modifier(SortableModifier(selection: selection))
+    func sortable<Option: SortOption>(
+        selection: Binding<Option>,
+        isEnabled: Bool = true
+    ) -> some View {
+        modifier(SortableModifier(selection: selection, isEnabled: isEnabled))
     }
 }
 
-/// Кнопка сортировки для тулбара.
 struct SortButton: View {
     let action: () -> Void
 
@@ -40,14 +41,17 @@ struct SortButton: View {
 
 private struct SortableModifier<Option: SortOption>: ViewModifier {
     @Binding var selection: Option
+    let isEnabled: Bool
     @State private var isPresented = false
 
     func body(content: Content) -> some View {
         content
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    SortButton {
-                        isPresented = true
+                if isEnabled {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        SortButton {
+                            isPresented = true
+                        }
                     }
                 }
             }
@@ -70,4 +74,8 @@ private struct SortPreview: View {
 
 #Preview {
     SortPreview()
+}
+
+private enum Constants {
+    static let sortAnimationDuration: TimeInterval = 0.4
 }

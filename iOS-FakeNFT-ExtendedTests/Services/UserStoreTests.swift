@@ -121,4 +121,77 @@ final class UserStoreTests: XCTestCase {
         XCTAssertNil(store.syncError)
         XCTAssertNil(store.loadError, "Ошибка сохранения не путается с ошибкой загрузки")
     }
+
+    func testToggleBeforeLoadDoesNotSendAnything() async {
+        let profiles = ProfileServiceStub()
+        let orders = OrderServiceStub()
+        let store = UserStore(profileService: profiles, orderService: orders)
+
+        XCTAssertNil(store.toggleLike("2"))
+        XCTAssertNil(store.toggleCart("12"))
+        XCTAssertFalse(store.canToggleLike("2"))
+
+        XCTAssertFalse(store.isLiked("2"))
+        XCTAssertFalse(store.isInCart("12"))
+        let sentLikes = await profiles.sentLikes
+        let sentNfts = await orders.sentNfts
+        XCTAssertTrue(sentLikes.isEmpty, "Без загруженного профиля PUT затёр бы лайки на сервере")
+        XCTAssertTrue(sentNfts.isEmpty)
+    }
+
+    func testToggleAfterFailedLoadRetriesLoadInsteadOfSending() async {
+        let orders = OrderServiceStub()
+        let store = UserStore(profileService: ProfileServiceStub(), orderService: orders)
+        await orders.setShouldFail(true)
+        await store.load()
+        XCTAssertEqual(store.loadState, .failed)
+        await orders.setShouldFail(false)
+
+        await store.toggleCart("12")?.value
+
+        XCTAssertEqual(store.loadState, .loaded)
+        XCTAssertFalse(store.isInCart("12"), "Нажатие только повторило загрузку")
+        XCTAssertEqual(store.cartIds, ["10", "11"])
+        let sent = await orders.sentNfts
+        XCTAssertTrue(sent.isEmpty)
+    }
+
+    func testFailedRetryShowsAlert() async {
+        let orders = OrderServiceStub()
+        let store = UserStore(profileService: ProfileServiceStub(), orderService: orders)
+        await orders.setShouldFail(true)
+        await store.load()
+
+        await store.toggleLike("1")?.value
+
+        XCTAssertEqual(store.loadState, .failed)
+        XCTAssertTrue(store.isSyncErrorPresented)
+    }
+
+    func testClearCartSendsEmptyOrder() async throws {
+        let orders = OrderServiceStub()
+        let store = UserStore(profileService: ProfileServiceStub(), orderService: orders)
+        await store.load()
+
+        try await store.clearCart()
+
+        XCTAssertTrue(store.cartIds.isEmpty)
+        let sent = await orders.sentNfts
+        XCTAssertEqual(sent, [[]])
+    }
+
+    func testClearCartRollsBackOnError() async {
+        let orders = OrderServiceStub()
+        let store = UserStore(profileService: ProfileServiceStub(), orderService: orders)
+        await store.load()
+        await orders.setShouldFail(true)
+
+        do {
+            try await store.clearCart()
+            XCTFail("Ожидалась ошибка")
+        } catch {}
+
+        XCTAssertEqual(store.cartIds, ["10", "11"])
+    }
 }
+

@@ -1,24 +1,7 @@
 import Foundation
 
-/// Читаемый лог сети в консоли Xcode. Печатает только в Debug-сборке.
-///
-/// ```
-/// ─────────────── REQUEST #3 ───────────────
-/// PUT v1/profile/1
-///
-/// Headers:
-///   Accept: application/json
-///   Content-Type: application/x-www-form-urlencoded
-///   X-Practicum-Mobile-Token: 431a…9f2c
-///
-/// Body (form):
-///   likes = 1
-///   name = Студентус Практикумус
-/// ──────────────────────────────────────────
-/// ```
 struct NetworkLogger: Sendable {
-    /// Длинные ответы (список NFT) обрезаются, чтобы не заливать консоль.
-    var maxBodyLength = 4_000
+    var maxBodyLength = Constants.defaultMaxBodyLength
 
     // MARK: - Печать
 
@@ -26,16 +9,51 @@ struct NetworkLogger: Sendable {
         log(formatRequest(request, id: id))
     }
 
-    func logResponse(_ response: HTTPURLResponse, data: Data, request: URLRequest, id: Int, duration: Duration) {
-        log(formatResponse(response, data: data, request: request, id: id, duration: duration))
+    func logResponse(
+        _ response: HTTPURLResponse,
+        data: Data,
+        request: URLRequest,
+        id: Int,
+        duration: Duration
+    ) {
+        let message = formatResponse(
+            response,
+            data: data,
+            request: request,
+            id: id,
+            duration: duration
+        )
+        log(message)
     }
 
-    func logError(_ error: Error, request: URLRequest, id: Int, duration: Duration) {
-        log(formatError(error, request: request, id: id, duration: duration))
+    func logError(
+        _ error: Error,
+        request: URLRequest,
+        id: Int,
+        duration: Duration
+    ) {
+        let message = formatError(
+            error,
+            request: request,
+            id: id,
+            duration: duration
+        )
+        log(message)
     }
 
-    func logDecodingError(_ error: Error, type: Any.Type, data: Data, id: Int) {
-        log(formatDecodingError(error, type: type, data: data, id: id))
+    func logDecodingError(
+        _ error: Error,
+        type: Any.Type,
+        data: Data,
+        id: Int
+    ) {
+        let message = formatDecodingError(
+            error,
+            type: type,
+            data: data,
+            id: id
+        )
+        log(message)
     }
 
     private func log(_ message: String) {
@@ -71,7 +89,7 @@ struct NetworkLogger: Sendable {
         id: Int,
         duration: Duration
     ) -> String {
-        let isSuccess = 200 ..< 300 ~= response.statusCode
+        let isSuccess = HTTPStatusCode.success ~= response.statusCode
         let status = HTTPURLResponse.localizedString(forStatusCode: response.statusCode)
         var lines = [
             requestLine(request),
@@ -81,7 +99,12 @@ struct NetworkLogger: Sendable {
         return frame(title: "RESPONSE #\(id)", lines: lines)
     }
 
-    func formatError(_ error: Error, request: URLRequest, id: Int, duration: Duration) -> String {
+    func formatError(
+        _ error: Error,
+        request: URLRequest,
+        id: Int,
+        duration: Duration
+    ) -> String {
         var lines = [requestLine(request)]
         lines.append("❌ \(error.localizedDescription)")
         if let urlError = error as? URLError {
@@ -94,7 +117,12 @@ struct NetworkLogger: Sendable {
         return frame(title: "ERROR #\(id)", lines: lines)
     }
 
-    func formatDecodingError(_ error: Error, type: Any.Type, data: Data, id: Int) -> String {
+    func formatDecodingError(
+        _ error: Error,
+        type: Any.Type,
+        data: Data,
+        id: Int
+    ) -> String {
         var lines = ["Не удалось разобрать ответ в \(type)", "❌ \(Self.describe(error))"]
         lines += section("Body", bodyLines(data))
         return frame(title: "PARSING ERROR #\(id)", lines: lines)
@@ -108,7 +136,6 @@ struct NetworkLogger: Sendable {
         "\(request.httpMethod ?? "GET") \(Self.shortPath(request.url))"
     }
 
-    /// `https://host/api/v1/nft?page=1` → `v1/nft?page=1`: хост и `/api/` одинаковые у всех запросов.
     static func shortPath(_ url: URL?) -> String {
         guard let url else { return "-" }
         var path = url.path
@@ -153,8 +180,11 @@ struct NetworkLogger: Sendable {
     }
 
     private func frame(title: String, lines: [String]) -> String {
-        let width = 44
-        let side = String(repeating: "─", count: max(3, (width - title.count - 2) / 2))
+        let sideLength = max(
+            Constants.minFrameSideLength,
+            (Constants.frameWidth - title.count - Constants.titlePadding) / 2
+        )
+        let side = String(repeating: "─", count: sideLength)
         let top = "\(side) \(title) \(side)"
         let bottom = String(repeating: "─", count: top.count)
         return ([top] + lines + [bottom]).joined(separator: "\n") + "\n"
@@ -177,11 +207,12 @@ struct NetworkLogger: Sendable {
 
     // MARK: - Утилиты
 
-    /// `431a48d1-…-c2f1` → `431a…c2f1`. Токен не попадает в логи целиком.
     static func mask(_ token: String) -> String {
         guard !token.isEmpty else { return "(пусто)" }
-        guard token.count > 8 else { return String(repeating: "•", count: token.count) }
-        return "\(token.prefix(4))…\(token.suffix(4))"
+        guard token.count > Constants.visibleTokenEdge * 2 else {
+            return String(repeating: "•", count: token.count)
+        }
+        return "\(token.prefix(Constants.visibleTokenEdge))…\(token.suffix(Constants.visibleTokenEdge))"
     }
 
     static func prettyJSON(_ data: Data) -> String? {
@@ -195,7 +226,6 @@ struct NetworkLogger: Sendable {
         return String(data: pretty, encoding: .utf8)
     }
 
-    /// Понятное описание DecodingError: какое поле и что не так.
     static func describe(_ error: Error) -> String {
         guard let decodingError = error as? DecodingError else { return error.localizedDescription }
         func path(_ context: DecodingError.Context) -> String {
@@ -215,4 +245,12 @@ struct NetworkLogger: Sendable {
             return decodingError.localizedDescription
         }
     }
+}
+
+private enum Constants {
+    static let defaultMaxBodyLength = 4_000
+    static let frameWidth = 44
+    static let minFrameSideLength = 3
+    static let titlePadding = 2
+    static let visibleTokenEdge = 4
 }

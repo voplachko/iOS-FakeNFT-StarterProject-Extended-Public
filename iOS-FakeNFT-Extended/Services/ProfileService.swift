@@ -3,7 +3,6 @@ import Foundation
 protocol ProfileService: Sendable {
     func loadProfile() async throws -> Profile
     func updateLikes(_ ids: [String]) async throws -> Profile
-    /// nil — поле не изменилось и не отправляется.
     func updateProfile(
         name: String?,
         description: String?,
@@ -11,6 +10,8 @@ protocol ProfileService: Sendable {
         avatar: String?
     ) async throws -> Profile
 }
+
+// MARK: - Implementation
 
 actor ProfileServiceImpl: ProfileService {
     private let networkClient: NetworkClient
@@ -50,8 +51,9 @@ actor ProfileServiceImpl: ProfileService {
     }
 }
 
+// MARK: - Mock
+
 #if DEBUG
-/// Сервис для Preview: хранит профиль в памяти, сеть не трогает.
 actor ProfileServiceMock: ProfileService {
     private var profile: Profile
 

@@ -1,9 +1,6 @@
 import SwiftUI
 
-/// Анимированная заставка поверх приложения. Первый кадр в точности совпадает
-/// с LaunchScreen.storyboard, поэтому переход со статичного лаунчскрина незаметен.
 struct SplashView: View {
-    /// Данные для первого экрана загружены (или загрузка завершилась ошибкой).
     let isReady: Bool
     let onFinish: () -> Void
 
@@ -26,7 +23,11 @@ struct SplashView: View {
         TimelineView(.animation(paused: phase == .launch)) { context in
             let pose = pose(at: context.date)
             Canvas { canvas, size in
-                SplashRenderer.draw(pose, in: &canvas, size: size)
+                SplashRenderer.draw(
+                    pose,
+                    in: &canvas,
+                    size: size
+                )
             }
         }
         .ignoresSafeArea()
@@ -55,7 +56,6 @@ struct SplashView: View {
             startExitIfIdle()
             return
         }
-        // Не держим пользователя дольше разумного, даже если сеть медленная.
         try? await Task.sleep(for: .seconds(SplashTimeline.maxIdle))
         startExitIfIdle()
     }
@@ -103,19 +103,30 @@ struct SplashView: View {
     }
 }
 
-/// Рисует фон с проёмом и три бруска логотипа для заданной позы.
 enum SplashRenderer {
     private typealias G = LogoGeometry
 
-    static func draw(_ pose: LogoPose, in context: inout GraphicsContext, size: CGSize) {
+    static func draw(
+        _ pose: LogoPose,
+        in context: inout GraphicsContext,
+        size: CGSize
+    ) {
         let origin = CGPoint(
             x: (size.width - G.size.width) / 2,
             y: (size.height - G.size.height) / 2
         )
         let t = G.barThickness
 
-        let left = pillarRect(x: origin.x, origin: origin, scaleY: pose.leftPillarScaleY)
-        let right = pillarRect(x: origin.x + G.size.width - t, origin: origin, scaleY: pose.rightPillarScaleY)
+        let left = pillarRect(
+            x: origin.x,
+            origin: origin,
+            scaleY: pose.leftPillarScaleY
+        )
+        let right = pillarRect(
+            x: origin.x + G.size.width - t,
+            origin: origin,
+            scaleY: pose.rightPillarScaleY
+        )
 
         let lintelWidth = G.lintelWidth * pose.lintelScaleX
         let lintelHeight = t * pose.lintelScaleY
@@ -130,7 +141,6 @@ enum SplashRenderer {
             height: lintelHeight
         )
 
-        // Проём между колоннами, открывается снизу вверх.
         let holeBottom = origin.y + G.size.height
         let holeTop = holeBottom - (holeBottom - lintel.maxY) * pose.portalReveal
         let hole = CGRect(
@@ -140,7 +150,6 @@ enum SplashRenderer {
             height: holeBottom - holeTop
         )
 
-        // Камера летит в центр проёма; масштаб растёт экспоненциально — скорость ощущается равномерной.
         let anchor = CGPoint(x: origin.x + G.size.width / 2, y: origin.y + (t + G.size.height) / 2)
         let scale = pow(maxZoom(anchor: anchor, size: size), pose.zoomProgress)
         let transform = CGAffineTransform(translationX: anchor.x, y: anchor.y)
@@ -165,7 +174,11 @@ enum SplashRenderer {
         )
     }
 
-    private static func pillarRect(x: CGFloat, origin: CGPoint, scaleY: CGFloat) -> CGRect {
+    private static func pillarRect(
+        x: CGFloat,
+        origin: CGPoint,
+        scaleY: CGFloat
+    ) -> CGRect {
         let height = G.pillarHeight * scaleY
         return CGRect(
             x: x,
@@ -175,7 +188,6 @@ enum SplashRenderer {
         )
     }
 
-    /// Масштаб, при котором открытый проём гарантированно перекрывает экран.
     private static func maxZoom(anchor: CGPoint, size: CGSize) -> CGFloat {
         let halfWidth = (G.size.width - 2 * G.barThickness) / 2
         let halfHeight = (G.size.height - G.barThickness) / 2

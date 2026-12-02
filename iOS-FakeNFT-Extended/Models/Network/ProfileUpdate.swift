@@ -1,6 +1,5 @@
 import Foundation
 
-/// Изменения профиля для PUT /api/v1/profile/1. nil — поле не меняется и не отправляется.
 struct ProfileUpdate: Sendable, Equatable {
     var name: String?
     var description: String?

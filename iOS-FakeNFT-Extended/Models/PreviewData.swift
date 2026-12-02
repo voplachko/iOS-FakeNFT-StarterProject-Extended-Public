@@ -1,6 +1,5 @@
 import Foundation
 
-// Тестовые данные для Preview и моков. В Release-сборку не попадают.
 #if DEBUG
 extension Nft {
     static let previews: [Nft] = [
@@ -67,5 +66,102 @@ extension Profile {
 
 extension Order {
     static let preview = Order(id: "1", nfts: ["1", "2", "3"])
+}
+
+extension Currency {
+    static let previews: [Currency] = [
+        Currency(
+            id: "1",
+            title: "Bitcoin",
+            name: "BTC",
+            image: "https://code.s3.yandex.net/Mobile/iOS/Currencies/Bitcoin_(BTC).png"
+        ),
+        Currency(
+            id: "2",
+            title: "Dogecoin",
+            name: "DOGE",
+            image: "https://code.s3.yandex.net/Mobile/iOS/Currencies/Dogecoin_(DOGE).png"
+        ),
+        Currency(
+            id: "3",
+            title: "Tether",
+            name: "USDT",
+            image: "https://code.s3.yandex.net/Mobile/iOS/Currencies/Tether_(USDT).png"
+        ),
+        Currency(
+            id: "4",
+            title: "Ethereum",
+            name: "ETH",
+            image: "https://code.s3.yandex.net/Mobile/iOS/Currencies/Ethereum_(ETH).png"
+        )
+    ]
+}
+
+extension User {
+    static let previews: [User] = [
+        User(
+            id: "1",
+            name: "Alex",
+            avatar: "",
+            description: "Коллекционер NFT",
+            website: "https://practicum.yandex.ru/ios-developer",
+            nfts: ["1", "2"],
+            rating: 51
+        ),
+        User(
+            id: "2",
+            name: "Bill",
+            avatar: "",
+            description: "Коллекционер NFT",
+            website: "https://practicum.yandex.ru/ios-developer",
+            nfts: ["1", "2", "3"],
+            rating: 35
+        ),
+        User(
+            id: "3",
+            name: "Alla",
+            avatar: "",
+            description: "Коллекционер NFT",
+            website: "https://practicum.yandex.ru/ios-developer",
+            nfts: ["1"],
+            rating: 71
+        ),
+        User(
+            id: "4",
+            name: "Mads",
+            avatar: "",
+            description: "Коллекционер NFT",
+            website: "https://practicum.yandex.ru/ios-developer",
+            nfts: ["1", "2"],
+            rating: 61
+        ),
+        User(
+            id: "5",
+            name: "Timothée",
+            avatar: "",
+            description: "Коллекционер NFT",
+            website: "https://practicum.yandex.ru/ios-developer",
+            nfts: ["1", "2", "3"],
+            rating: 45
+        ),
+        User(
+            id: "6",
+            name: "Lea",
+            avatar: "",
+            description: "Коллекционер NFT",
+            website: "https://practicum.yandex.ru/ios-developer",
+            nfts: ["1"],
+            rating: 23
+        ),
+        User(
+            id: "7",
+            name: "Eric",
+            avatar: "",
+            description: "Коллекционер NFT",
+            website: "https://practicum.yandex.ru/ios-developer",
+            nfts: ["1", "2"],
+            rating: 11
+        )
+    ]
 }
 #endif

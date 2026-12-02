@@ -1,13 +1,19 @@
 import Foundation
 
-protocol NftService: Sendable {
-    func loadNft(id: String) async throws -> Nft
-    /// Загружает NFT параллельно и возвращает их в порядке `ids`.
-    func loadNfts(ids: [String]) async throws -> [Nft]
+struct IndexedNft: Sendable {
+    let index: Int
+    let nft: Nft
 }
 
+protocol NftService: Sendable {
+    func loadNft(id: String) async throws -> Nft
+    func loadNfts(ids: [String]) async throws -> [Nft]
+    func nftUpdates(ids: [String]) -> AsyncThrowingStream<IndexedNft, Error>
+}
+
+// MARK: - Implementation
+
 actor NftServiceImpl: NftService {
-    /// Сколько запросов NFT выполняется одновременно.
     static let maxConcurrentRequests = 6
 
     private let networkClient: NetworkClient
@@ -28,46 +34,71 @@ actor NftServiceImpl: NftService {
     }
 
     func loadNfts(ids: [String]) async throws -> [Nft] {
-        guard !ids.isEmpty else { return [] }
+        var results = [Nft?](repeating: nil, count: ids.count)
+        for try await update in nftUpdates(ids: ids) {
+            results[update.index] = update.nft
+        }
+        return results.compactMap { $0 }
+    }
 
-        return try await withThrowingTaskGroup(of: (Int, Nft).self) { group in
-            var results = [Nft?](repeating: nil, count: ids.count)
+    nonisolated func nftUpdates(ids: [String]) -> AsyncThrowingStream<IndexedNft, Error> {
+        AsyncThrowingStream { continuation in
+            let task = Task {
+                do {
+                    try await self.loadConcurrently(ids: ids) { continuation.yield($0) }
+                    continuation.finish()
+                } catch {
+                    continuation.finish(throwing: error)
+                }
+            }
+            continuation.onTermination = { _ in task.cancel() }
+        }
+    }
+
+    private func loadConcurrently(
+        ids: [String],
+        onLoaded: @escaping @Sendable (IndexedNft) -> Void
+    ) async throws {
+        try await withThrowingTaskGroup(of: IndexedNft.self) { group in
             var nextIndex = 0
 
             func addTask(for index: Int) {
                 let id = ids[index]
                 group.addTask {
                     let nft = try await self.loadNft(id: id)
-                    return (index, nft)
+                    return IndexedNft(index: index, nft: nft)
                 }
             }
 
-            // Скользящее окно: не больше maxConcurrentRequests запросов одновременно.
             while nextIndex < min(Self.maxConcurrentRequests, ids.count) {
                 addTask(for: nextIndex)
                 nextIndex += 1
             }
-            while let (index, nft) = try await group.next() {
-                results[index] = nft
+            while let update = try await group.next() {
+                onLoaded(update)
                 if nextIndex < ids.count {
                     addTask(for: nextIndex)
                     nextIndex += 1
                 }
             }
-            return results.compactMap { $0 }
         }
     }
 }
 
+// MARK: - Mock
+
 #if DEBUG
-/// Сервис NFT для Preview.
 actor NftServiceMock: NftService {
     private let nfts: [String: Nft]
     private let error: Error?
     private let delay: Duration
     private(set) var requestedIds: [[String]] = []
 
-    init(nfts: [Nft] = Nft.previews, error: Error? = nil, delay: Duration = .zero) {
+    init(
+        nfts: [Nft] = Nft.previews,
+        error: Error? = nil,
+        delay: Duration = .zero
+    ) {
         self.nfts = Dictionary(uniqueKeysWithValues: nfts.map { ($0.id, $0) })
         self.error = error
         self.delay = delay
@@ -75,7 +106,7 @@ actor NftServiceMock: NftService {
 
     func loadNft(id: String) async throws -> Nft {
         try await simulateNetwork()
-        guard let nft = nfts[id] else { throw NetworkClientError.httpStatusCode(404) }
+        guard let nft = nfts[id] else { throw NetworkClientError.httpStatusCode(HTTPStatusCode.notFound) }
         return nft
     }
 
@@ -83,6 +114,28 @@ actor NftServiceMock: NftService {
         requestedIds.append(ids)
         try await simulateNetwork()
         return ids.compactMap { nfts[$0] }
+    }
+
+    nonisolated func nftUpdates(ids: [String]) -> AsyncThrowingStream<IndexedNft, Error> {
+        AsyncThrowingStream { continuation in
+            let task = Task {
+                do {
+                    await self.record(ids)
+                    for (index, id) in ids.enumerated() {
+                        let nft = try await self.loadNft(id: id)
+                        continuation.yield(IndexedNft(index: index, nft: nft))
+                    }
+                    continuation.finish()
+                } catch {
+                    continuation.finish(throwing: error)
+                }
+            }
+            continuation.onTermination = { _ in task.cancel() }
+        }
+    }
+
+    private func record(_ ids: [String]) {
+        requestedIds.append(ids)
     }
 
     private func simulateNetwork() async throws {

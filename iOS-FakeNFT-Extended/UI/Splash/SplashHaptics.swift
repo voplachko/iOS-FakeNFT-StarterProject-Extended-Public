@@ -1,11 +1,8 @@
 import CoreHaptics
 
-/// Проигрывает HapticScript через Core Haptics.
-/// На устройствах без Taptic Engine и в симуляторе молча ничего не делает.
 final class SplashHaptics {
     private var engine: CHHapticEngine?
 
-    /// Запускает движок заранее, чтобы первый удар не опаздывал относительно анимации.
     func prepare() {
         guard engine == nil, CHHapticEngine.capabilitiesForHardware().supportsHaptics else { return }
         do {
@@ -23,17 +20,15 @@ final class SplashHaptics {
     }
 
     func play(_ script: HapticScript) {
-        guard let engine else { return }
-        do {
-            let pattern = try CHHapticPattern(
+        guard
+            let engine,
+            let pattern = try? CHHapticPattern(
                 events: script.events.map(Self.makeEvent),
                 parameterCurves: Self.makeCurves(script)
-            )
-            let player = try engine.makePlayer(with: pattern)
-            try player.start(atTime: CHHapticTimeImmediate)
-        } catch {
-            // Вибрация — украшение: при ошибке анимация продолжается без неё.
-        }
+            ),
+            let player = try? engine.makePlayer(with: pattern)
+        else { return }
+        try? player.start(atTime: CHHapticTimeImmediate)
     }
 
     func stop() {
