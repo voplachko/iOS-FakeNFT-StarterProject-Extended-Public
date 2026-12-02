@@ -148,6 +148,15 @@ iOS-FakeNFT-Extended/
 - `success: false` → `.failed(.declined)`, алерт «Не удалось произвести оплату» (Отмена / Повторить);
 - ошибка сети → `.failed(.network)`, тот же алерт; отмена задачи ошибкой не считается.
 
+### Профиль
+
+`ProfileViewModel` грузит профиль через `ProfileService` (`GET /profile/1`) и отдаёт имя, описание, сайт, аватар
+и количество своих NFT. Количество избранных берётся из `UserStore.likedIds`: лайк в каталоге или статистике сразу
+меняет счётчик в профиле без перезагрузки. Пока `UserStore` не загружен, счётчик берётся из `profile.likes`.
+
+- `loadIfNeeded()` грузит один раз при первом показе, `load()` — для pull-to-refresh и повтора из алерта.
+- `isSkeletonVisible` — загрузка без данных; ошибка — общий `loadErrorAlert`, отмена задачи ошибкой не считается.
+
 ## Лаунчскрин и заставка
 
 - `LaunchScreen.storyboard`: логотип 75×78 pt по центру, template, цвета `ypBlack` / `ypWhite`.

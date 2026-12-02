@@ -6,12 +6,34 @@ struct StubError: Error {}
 /// Профиль, который умеет падать на PUT.
 actor ProfileServiceStub: ProfileService {
     var shouldFail = false
+    var shouldFailLoading = false
     private(set) var sentLikes: [[String]] = []
-    private var profile = Profile(id: "1", name: "", avatar: "", description: "", website: "", nfts: [], likes: ["1"])
+    private(set) var loadCount = 0
+    private var profile: Profile
+
+    init(
+        profile: Profile = Profile(
+            id: "1",
+            name: "",
+            avatar: "",
+            description: "",
+            website: "",
+            nfts: [],
+            likes: ["1"]
+        )
+    ) {
+        self.profile = profile
+    }
 
     func setShouldFail(_ value: Bool) { shouldFail = value }
 
-    func loadProfile() async throws -> Profile { profile }
+    func setShouldFailLoading(_ value: Bool) { shouldFailLoading = value }
+
+    func loadProfile() async throws -> Profile {
+        loadCount += 1
+        if shouldFailLoading { throw StubError() }
+        return profile
+    }
 
     func updateLikes(_ ids: [String]) async throws -> Profile {
         sentLikes.append(ids)

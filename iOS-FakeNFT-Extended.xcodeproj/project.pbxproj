@@ -14,6 +14,8 @@
 		F1A0B0C02E0A002400000002 /* UserCollectionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002400000001 /* UserCollectionViewModel.swift */; };
 		F1A0B0C02E0A002300000002 /* UserCardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002300000001 /* UserCardViewModel.swift */; };
 		F1A0B0C02E0A002100000002 /* StatisticsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002100000001 /* StatisticsViewModel.swift */; };
+		F1A0B0C02E0A002900000002 /* ProfileViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002900000001 /* ProfileViewModel.swift */; };
+		F1A0B0C02E0A002900000004 /* ProfileViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002900000003 /* ProfileViewModelTests.swift */; };
 		F1A0B0C02E0A001F00000002 /* PaymentSuccessView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001F00000001 /* PaymentSuccessView.swift */; };
 		F1A0B0C02E0A001D00000002 /* CurrencyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001D00000001 /* CurrencyView.swift */; };
 		F1A0B0C02E0A001C00000002 /* CurrencyViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001C00000001 /* CurrencyViewModel.swift */; };
@@ -143,6 +145,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		F1A0B0C02E0A002900000001 /* ProfileViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewModel.swift; sourceTree = "<group>"; };
+		F1A0B0C02E0A002900000003 /* ProfileViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewModelTests.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A002500000001 /* AppRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRoute.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A002400000003 /* UserCollectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserCollectionView.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A002300000003 /* UserCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserCardView.swift; sourceTree = "<group>"; };
@@ -297,6 +301,14 @@
 			path = Navigation;
 			sourceTree = "<group>";
 		};
+		F1A0B0C02E0A002900000000 /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+				F1A0B0C02E0A002900000001 /* ProfileViewModel.swift */,
+			);
+			path = Profile;
+			sourceTree = "<group>";
+		};
 		F1A0B0C02E0A002100000000 /* Statistics */ = {
 			isa = PBXGroup;
 			children = (
@@ -396,6 +408,7 @@
 				F1A0B0C02E0A001900000003 /* CartViewModelTests.swift */,
 				F1A0B0C02E0A001C00000003 /* CurrencyViewModelTests.swift */,
 				F1A0B0C02E0A002100000003 /* StatisticsViewModelTests.swift */,
+				F1A0B0C02E0A002900000003 /* ProfileViewModelTests.swift */,
 				F1A0B0C02E0A002300000005 /* UserCardViewModelTests.swift */,
 				F1A0B0C02E0A002400000005 /* UserCollectionViewModelTests.swift */,
 				F1A0B0C02E0A0010000000D1 /* CatalogViewModelTests.swift */,
@@ -608,6 +621,7 @@
 			children = (
 				F1A0B0C02E0A002500000000 /* Navigation */,
 				F1A0B0C02E0A002100000000 /* Statistics */,
+				F1A0B0C02E0A002900000000 /* Profile */,
 				F1A0B0C02E0A001C00000000 /* Currency */,
 				F1A0B0C02E0A001900000000 /* Cart */,
 				F1A0B0C02E0A001400000000 /* Collection */,
@@ -818,6 +832,7 @@
 				ABC5E1B52C31FC57002B4068 /* TabBarView.swift in Sources */,
 				F1A0B0C02E0A002500000002 /* AppRoute.swift in Sources */,
 				F1A0B0C02E0A002100000002 /* StatisticsViewModel.swift in Sources */,
+				F1A0B0C02E0A002900000002 /* ProfileViewModel.swift in Sources */,
 				F1A0B0C02E0A002300000002 /* UserCardViewModel.swift in Sources */,
 				F1A0B0C02E0A002400000002 /* UserCollectionViewModel.swift in Sources */,
 				F1A0B0C02E0A002200000002 /* StatisticsView.swift in Sources */,
@@ -921,6 +936,7 @@
 				F1A0B0C02E0A001900000004 /* CartViewModelTests.swift in Sources */,
 				F1A0B0C02E0A001C00000004 /* CurrencyViewModelTests.swift in Sources */,
 				F1A0B0C02E0A002100000004 /* StatisticsViewModelTests.swift in Sources */,
+				F1A0B0C02E0A002900000004 /* ProfileViewModelTests.swift in Sources */,
 				F1A0B0C02E0A002300000006 /* UserCardViewModelTests.swift in Sources */,
 				F1A0B0C02E0A002400000006 /* UserCollectionViewModelTests.swift in Sources */,
 				F1A0B0C02E0A001400000004 /* CollectionViewModelTests.swift in Sources */,
