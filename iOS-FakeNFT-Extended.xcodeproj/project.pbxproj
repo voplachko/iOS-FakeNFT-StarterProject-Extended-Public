@@ -15,6 +15,7 @@
 		F1A0B0C02E0A002300000002 /* UserCardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002300000001 /* UserCardViewModel.swift */; };
 		F1A0B0C02E0A002100000002 /* StatisticsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002100000001 /* StatisticsViewModel.swift */; };
 		F1A0B0C02E0A002900000002 /* ProfileViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002900000001 /* ProfileViewModel.swift */; };
+		F1A0B0C02E0A002900000006 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002900000005 /* ProfileView.swift */; };
 		F1A0B0C02E0A002900000004 /* ProfileViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002900000003 /* ProfileViewModelTests.swift */; };
 		F1A0B0C02E0A001F00000002 /* PaymentSuccessView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001F00000001 /* PaymentSuccessView.swift */; };
 		F1A0B0C02E0A001D00000002 /* CurrencyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001D00000001 /* CurrencyView.swift */; };
@@ -146,6 +147,7 @@
 
 /* Begin PBXFileReference section */
 		F1A0B0C02E0A002900000001 /* ProfileViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewModel.swift; sourceTree = "<group>"; };
+		F1A0B0C02E0A002900000005 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A002900000003 /* ProfileViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewModelTests.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A002500000001 /* AppRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRoute.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A002400000003 /* UserCollectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserCollectionView.swift; sourceTree = "<group>"; };
@@ -304,6 +306,7 @@
 		F1A0B0C02E0A002900000000 /* Profile */ = {
 			isa = PBXGroup;
 			children = (
+				F1A0B0C02E0A002900000005 /* ProfileView.swift */,
 				F1A0B0C02E0A002900000001 /* ProfileViewModel.swift */,
 			);
 			path = Profile;
@@ -833,6 +836,7 @@
 				F1A0B0C02E0A002500000002 /* AppRoute.swift in Sources */,
 				F1A0B0C02E0A002100000002 /* StatisticsViewModel.swift in Sources */,
 				F1A0B0C02E0A002900000002 /* ProfileViewModel.swift in Sources */,
+				F1A0B0C02E0A002900000006 /* ProfileView.swift in Sources */,
 				F1A0B0C02E0A002300000002 /* UserCardViewModel.swift in Sources */,
 				F1A0B0C02E0A002400000002 /* UserCollectionViewModel.swift in Sources */,
 				F1A0B0C02E0A002200000002 /* StatisticsView.swift in Sources */,

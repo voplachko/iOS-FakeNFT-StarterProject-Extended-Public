@@ -6,6 +6,8 @@ enum AppRoute: Hashable {
     case payment
     case user(User)
     case userCollection(nftIds: [String])
+    case myNfts(nftIds: [String])
+    case favorites
 }
 
 @MainActor
@@ -68,6 +70,10 @@ private struct AppRoutesModifier: ViewModifier {
             UserCardView(user: user, usersService: services.usersService)
         case .userCollection(let nftIds):
             UserCollectionView(nftIds: nftIds, nftService: services.nftService)
+        case .myNfts:
+            PlaceholderView(title: NSLocalizedString("Profile.myNftsTitle", comment: ""))
+        case .favorites:
+            PlaceholderView(title: NSLocalizedString("Profile.favoritesTitle", comment: ""))
         }
     }
 }

@@ -22,6 +22,15 @@ final class ProfileViewModel {
         profile?.website ?? ""
     }
 
+    var websiteTitle: String {
+        guard let url = websiteURL, let host = url.host() else { return website }
+        let trimmedHost = host.hasPrefix(Constants.wwwPrefix)
+            ? String(host.dropFirst(Constants.wwwPrefix.count))
+            : host
+        let path = url.path(percentEncoded: false)
+        return path == "/" ? trimmedHost : trimmedHost + path
+    }
+
     var websiteURL: URL? {
         profile?.websiteURL
     }
@@ -80,4 +89,8 @@ final class ProfileViewModel {
             self.error = error
         }
     }
+}
+
+private enum Constants {
+    static let wwwPrefix = "www."
 }

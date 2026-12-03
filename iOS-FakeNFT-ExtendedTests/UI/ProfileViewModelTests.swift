@@ -44,6 +44,23 @@ final class ProfileViewModelTests: XCTestCase {
         XCTAssertFalse(viewModel.isSkeletonVisible)
     }
 
+    func testWebsiteTitleDropsSchemeAndWww() async {
+        let withWww = Profile(
+            id: "1",
+            name: "",
+            avatar: "",
+            description: "",
+            website: "https://www.joaquinphoenix.com/",
+            nfts: [],
+            likes: []
+        )
+        let (viewModel, _) = await makeViewModel(service: ProfileServiceStub(profile: withWww))
+
+        await viewModel.load()
+
+        XCTAssertEqual(viewModel.websiteTitle, "joaquinphoenix.com")
+    }
+
     func testFavoritesCountFollowsSharedStore() async {
         let (viewModel, store) = await makeViewModel(service: ProfileServiceStub(profile: profile))
         await viewModel.load()

@@ -157,6 +157,15 @@ iOS-FakeNFT-Extended/
 - `loadIfNeeded()` грузит один раз при первом показе, `load()` — для pull-to-refresh и повтора из алерта.
 - `isSkeletonVisible` — загрузка без данных; ошибка — общий `loadErrorAlert`, отмена задачи ошибкой не считается.
 
+`ProfileView` — корень вкладки «Профиль», весь экран — `List` (работает pull-to-refresh):
+- справа в навбаре карандаш (`square.and.pencil`), открывает редактирование (до 3.4 — заглушка в шторке);
+- аватар 70 pt и имя в одну строку, ниже описание, ниже сайт синей ссылкой без схемы и `www.`
+  (`websiteTitle`) → `AppRoute.website` (WebView). Ссылка — `Button` с `router.push`, а не `NavigationLink`:
+  `NavigationLink` внутри строки `List` делает нажимаемой всю строку, даже с `.buttonStyle(.plain)`;
+- строки «Мои NFT (N)» и «Избранные NFT (N)» со стрелками → `AppRoute.myNfts(nftIds:)` и `AppRoute.favorites`
+  (до 3.5/3.6 — заглушки). Строка целиком нажимается через скрытый `NavigationLink`, как в Каталоге,
+  чтобы `List` не добавлял системную стрелку. Число меняется анимацией `numericText`.
+
 ## Лаунчскрин и заставка
 
 - `LaunchScreen.storyboard`: логотип 75×78 pt по центру, template, цвета `ypBlack` / `ypWhite`.

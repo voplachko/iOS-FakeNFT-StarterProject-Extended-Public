@@ -51,3 +51,8 @@
 "UserCard.collection" = "Коллекция NFT (%ld)";
 "UserCollection.title" = "Коллекция NFT";
 "UserCollection.empty" = "У пользователя пока нет NFT";
+"Profile.edit" = "Редактировать профиль";
+"Profile.myNfts" = "Мои NFT (%ld)";
+"Profile.favorites" = "Избранные NFT (%ld)";
+"Profile.myNftsTitle" = "Мои NFT";
+"Profile.favoritesTitle" = "Избранные NFT";

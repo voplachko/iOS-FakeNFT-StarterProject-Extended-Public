@@ -19,7 +19,7 @@ struct TabBarView: View {
     var body: some View {
         TabView(selection: tabSelection) {
             stack(router: profileRouter) {
-                PlaceholderView(title: Tab.profile.title)
+                ProfileView(profileService: servicesAssembly.profileService, userStore: userStore)
             }
             .tabItem { Tab.profile.label }
             .tag(Tab.profile)
