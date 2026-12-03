@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		F1A0B0C02E0A002500000002 /* AppRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002500000001 /* AppRoute.swift */; };
+		F1A0B0C02E0A002F00000002 /* ZoomTransition.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002F00000001 /* ZoomTransition.swift */; };
 		F1A0B0C02E0A002400000004 /* UserCollectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002400000003 /* UserCollectionView.swift */; };
 		F1A0B0C02E0A002300000004 /* UserCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002300000003 /* UserCardView.swift */; };
 		F1A0B0C02E0A002200000002 /* StatisticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002200000001 /* StatisticsView.swift */; };
@@ -173,6 +174,7 @@
 		F1A0B0C02E0A002900000005 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A002900000003 /* ProfileViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewModelTests.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A002500000001 /* AppRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRoute.swift; sourceTree = "<group>"; };
+		F1A0B0C02E0A002F00000001 /* ZoomTransition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZoomTransition.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A002400000003 /* UserCollectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserCollectionView.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A002300000003 /* UserCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserCardView.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A002200000001 /* StatisticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsView.swift; sourceTree = "<group>"; };
@@ -327,6 +329,7 @@
 			isa = PBXGroup;
 			children = (
 				F1A0B0C02E0A002500000001 /* AppRoute.swift */,
+				F1A0B0C02E0A002F00000001 /* ZoomTransition.swift */,
 			);
 			path = Navigation;
 			sourceTree = "<group>";
@@ -877,6 +880,7 @@
 				ABC5E1DD2C3204DC002B4068 /* CellsReusingUtils.swift in Sources */,
 				ABC5E1B52C31FC57002B4068 /* TabBarView.swift in Sources */,
 				F1A0B0C02E0A002500000002 /* AppRoute.swift in Sources */,
+				F1A0B0C02E0A002F00000002 /* ZoomTransition.swift in Sources */,
 				F1A0B0C02E0A002100000002 /* StatisticsViewModel.swift in Sources */,
 				F1A0B0C02E0A002900000002 /* ProfileViewModel.swift in Sources */,
 				F1A0B0C02E0A002900000016 /* FavoritesView.swift in Sources */,

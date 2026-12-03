@@ -65,6 +65,7 @@ private struct CatalogCell: View {
                         .scaledToFill()
                 }
                 .clipShape(RoundedRectangle(cornerRadius: Radius.medium))
+                .zoomTransitionSource(id: collection.id)
 
             Text(title)
                 .font(.ypBold17)

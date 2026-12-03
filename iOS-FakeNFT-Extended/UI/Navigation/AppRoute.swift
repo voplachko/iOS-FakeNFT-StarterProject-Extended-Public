@@ -41,12 +41,15 @@ private struct AppRoutesModifier: ViewModifier {
     @Environment(ServicesAssembly.self) private var services
     @Environment(UserStore.self) private var userStore
     @Environment(Router.self) private var router
+    @Namespace private var zoomNamespace
 
     func body(content: Content) -> some View {
         content
+            .environment(\.zoomNamespace, zoomNamespace)
             .navigationDestination(for: AppRoute.self) { route in
                 destination(for: route)
                     .toolbar(.hidden, for: .tabBar)
+                    .environment(\.zoomNamespace, zoomNamespace)
             }
     }
 
@@ -59,6 +62,7 @@ private struct AppRoutesModifier: ViewModifier {
                 collectionsService: services.collectionsService,
                 nftService: services.nftService
             )
+            .zoomTransition(sourceID: collection.id, in: zoomNamespace)
         case .website(let url):
             WebScreen(url: url)
         case .payment:
