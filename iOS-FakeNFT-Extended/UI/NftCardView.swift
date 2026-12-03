@@ -31,28 +31,9 @@ struct NftCardView: View {
             }
             .clipShape(RoundedRectangle(cornerRadius: Radius.medium))
             .overlay(alignment: .topTrailing) {
-                likeButton
+                LikeButton(nftId: nft.id)
             }
             .accessibilityHidden(true)
-    }
-
-    private var likeButton: some View {
-        let isLiked = userStore.isLiked(nft.id)
-        return Button {
-            userStore.toggleLike(nft.id)
-        } label: {
-            Image(.ic40Heart)
-                .renderingMode(.template)
-                .resizable()
-                .scaledToFit()
-                .foregroundStyle(isLiked ? Color.ypRed : Color.ypWhiteUniversal)
-                .frame(width: Constants.buttonSize, height: Constants.buttonSize)
-                .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .disabled(!userStore.canToggleLike(nft.id))
-        .sensoryFeedback(.selection, trigger: isLiked)
-        .accessibilityLabel(Text(NSLocalizedString(isLiked ? "Nft.unlike" : "Nft.like", comment: "")))
     }
 
     private var info: some View {

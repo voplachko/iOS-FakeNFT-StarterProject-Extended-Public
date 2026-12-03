@@ -127,4 +127,19 @@ final class NetworkModelsDecodingTests: XCTestCase {
         XCTAssertEqual(result.orderId, "1")
         XCTAssertEqual(result.id, "3")
     }
+
+    func testNftAuthorNameFromWebsite() {
+        let fromURL = Nft(
+            id: "1",
+            name: "",
+            images: [],
+            rating: 0,
+            price: 0,
+            author: "https://dreamy_hamilton.fakenfts.org/"
+        )
+        let plain = Nft(id: "2", name: "", images: [], rating: 0, price: 0, author: "John Doe")
+
+        XCTAssertEqual(fromURL.authorName, "Dreamy Hamilton")
+        XCTAssertEqual(plain.authorName, "John Doe")
+    }
 }

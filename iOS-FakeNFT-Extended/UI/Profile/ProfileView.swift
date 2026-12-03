@@ -26,7 +26,7 @@ struct ProfileView: View {
                         format: NSLocalizedString("Profile.myNfts", comment: ""),
                         viewModel.nftCount
                     ),
-                    route: .myNfts(nftIds: viewModel.profile?.nfts ?? [])
+                    route: .myNfts
                 )
                 .profileRowStyle()
                 ProfileLinkRow(
