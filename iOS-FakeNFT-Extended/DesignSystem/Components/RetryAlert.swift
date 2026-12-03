@@ -18,10 +18,38 @@ extension View {
         isPresented: Binding<Bool>,
         retry: @escaping () async -> Void
     ) -> some View {
-        retryAlert(
-            NSLocalizedString("Error.loadData", comment: ""),
-            isPresented: isPresented,
-            retry: retry
-        )
+        modifier(LoadErrorAlertModifier(isPresented: isPresented, retry: retry))
+    }
+}
+
+// MARK: - Load error
+
+private struct LoadErrorAlertModifier: ViewModifier {
+    @Binding var isPresented: Bool
+    let retry: () async -> Void
+
+    @Environment(NetworkMonitor.self) private var monitor: NetworkMonitor?
+    @State private var needsRetry = false
+
+    func body(content: Content) -> some View {
+        content
+            .retryAlert(
+                NSLocalizedString("Error.loadData", comment: ""),
+                isPresented: $isPresented
+            ) {
+                needsRetry = false
+                await retry()
+            }
+            .onChange(of: isPresented) { _, isPresented in
+                if isPresented {
+                    needsRetry = true
+                }
+            }
+            .onChange(of: monitor?.reconnectCount) {
+                guard needsRetry else { return }
+                needsRetry = false
+                isPresented = false
+                Task { await retry() }
+            }
     }
 }

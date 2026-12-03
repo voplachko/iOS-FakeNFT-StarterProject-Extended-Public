@@ -354,6 +354,28 @@
         }
       }
     },
+    "Network.offline" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет подключения к интернету"
+          }
+        }
+      }
+    },
+    "Network.restored" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подключение восстановлено"
+          }
+        }
+      }
+    },
     "Nft.addToCart" : {
       "extractionState" : "manual",
       "localizations" : {

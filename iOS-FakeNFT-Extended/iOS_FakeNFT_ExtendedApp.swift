@@ -5,6 +5,7 @@ import SwiftUI
 struct iOS_FakeNFT_ExtendedApp: App {
     @State private var servicesAssembly: ServicesAssembly
     @State private var userStore: UserStore
+    @State private var networkMonitor = NetworkMonitor()
     @State private var isSplashVisible = true
 
     init() {
@@ -27,6 +28,8 @@ struct iOS_FakeNFT_ExtendedApp: App {
                         await userStore.load()
                     }
 
+                NetworkStatusBanner()
+
                 if isSplashVisible {
                     SplashView(isReady: isInitialLoadFinished) {
                         isSplashVisible = false
@@ -36,6 +39,12 @@ struct iOS_FakeNFT_ExtendedApp: App {
             }
             .environment(servicesAssembly)
             .environment(userStore)
+            .environment(networkMonitor)
+            .task { await networkMonitor.run() }
+            .onChange(of: networkMonitor.reconnectCount) {
+                guard userStore.loadState == .failed else { return }
+                Task { await userStore.load() }
+            }
         }
     }
 
