@@ -110,4 +110,26 @@ final class FavoritesViewModelTests: XCTestCase {
         XCTAssertFalse(viewModel.isErrorPresented)
         XCTAssertEqual(viewModel.nfts.map(\.id), ["1"])
     }
+
+    // MARK: - Undo
+
+    func testUndoRemovalBringsCardBack() async {
+        let (viewModel, store, service) = await makeViewModel()
+        await viewModel.load()
+        let lilo = viewModel.nfts.first { $0.id == "1" }!
+
+        store.toggleLike("1")
+        viewModel.didRemove(lilo)
+
+        XCTAssertNotNil(viewModel.undoItem)
+        XCTAssertEqual(viewModel.nfts.map(\.id), ["2"])
+
+        await viewModel.undoRemoval()
+        await viewModel.syncWithLikes()
+
+        XCTAssertTrue(store.isLiked("1"))
+        XCTAssertEqual(Set(viewModel.nfts.map(\.id)), ["1", "2"])
+        let sent = await service.sentLikes
+        XCTAssertEqual(sent.last, ["1", "2"])
+    }
 }

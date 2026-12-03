@@ -12,6 +12,17 @@ struct CartView: View {
 
     var body: some View {
         content
+            .undoToast(item: $viewModel.undoItem) {
+                await viewModel.undoRemoval()
+            }
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if !viewModel.isEmpty, viewModel.nftCount > 0 {
+                    CartSummaryBar(
+                        count: viewModel.nftCount,
+                        total: viewModel.totalPrice
+                    )
+                }
+            }
             .background(.ypWhite)
             .navigationBarTitleDisplayMode(.inline)
             .toolbarRole(.editor)
@@ -39,14 +50,6 @@ struct CartView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
             list
-                .safeAreaInset(edge: .bottom, spacing: 0) {
-                    if viewModel.nftCount > 0 {
-                        CartSummaryBar(
-                            count: viewModel.nftCount,
-                            total: viewModel.totalPrice
-                        )
-                    }
-                }
         }
     }
 

@@ -8,6 +8,7 @@ final class FavoritesViewModel {
 
     private(set) var isLoading = false
     var error: Error?
+    var undoItem: UndoToastItem?
 
     var nfts: [Nft] {
         favoriteSlots.compactMap(\.nft)
@@ -39,6 +40,7 @@ final class FavoritesViewModel {
 
     @ObservationIgnored private let userStore: UserStore
     @ObservationIgnored private let nftService: NftService
+    @ObservationIgnored private var removedId: String?
 
     // MARK: - Init
 
@@ -69,6 +71,24 @@ final class FavoritesViewModel {
         } catch {
             handle(error)
         }
+    }
+
+    // MARK: - Undo
+
+    func didRemove(_ nft: Nft) {
+        removedId = nft.id
+        undoItem = UndoToastItem(
+            title: nft.name,
+            subtitle: NSLocalizedString("Favorites.removedTitle", comment: ""),
+            imageURL: nft.images.first,
+            badgeSymbol: "heart.slash.fill"
+        )
+    }
+
+    func undoRemoval() async {
+        guard let id = removedId else { return }
+        removedId = nil
+        await userStore.setLiked(true, for: id)
     }
 
     // MARK: - Private

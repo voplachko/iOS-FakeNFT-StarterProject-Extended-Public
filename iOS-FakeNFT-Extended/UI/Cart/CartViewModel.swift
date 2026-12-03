@@ -9,6 +9,7 @@ final class CartViewModel {
 
     private(set) var isLoading = false
     var error: Error?
+    var undoItem: UndoToastItem?
 
     var sortOption: CartSortOption {
         get {
@@ -60,6 +61,7 @@ final class CartViewModel {
 
     @ObservationIgnored private let userStore: UserStore
     @ObservationIgnored private let nftService: NftService
+    @ObservationIgnored private var removedId: String?
     @ObservationIgnored @AppStorage private var storedSortOption: CartSortOption
 
     // MARK: - Init
@@ -107,6 +109,19 @@ final class CartViewModel {
     func remove(_ nft: Nft) {
         guard userStore.isInCart(nft.id) else { return }
         userStore.toggleCart(nft.id)
+        removedId = nft.id
+        undoItem = UndoToastItem(
+            title: nft.name,
+            subtitle: NSLocalizedString("Cart.removedTitle", comment: ""),
+            imageURL: nft.images.first,
+            badgeSymbol: "cart.badge.minus"
+        )
+    }
+
+    func undoRemoval() async {
+        guard let id = removedId else { return }
+        removedId = nil
+        await userStore.setInCart(true, for: id)
     }
 
     // MARK: - Private

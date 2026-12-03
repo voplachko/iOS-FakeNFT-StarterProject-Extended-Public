@@ -5,6 +5,7 @@ struct LikeButton: View {
 
     let nftId: String
     var size: CGFloat = LikeButton.defaultSize
+    var onUnlike: (() -> Void)?
 
     @Environment(UserStore.self) private var userStore
 
@@ -12,6 +13,9 @@ struct LikeButton: View {
         let isLiked = userStore.isLiked(nftId)
         Button {
             userStore.toggleLike(nftId)
+            if isLiked {
+                onUnlike?()
+            }
         } label: {
             Image(.ic40Heart)
                 .renderingMode(.template)

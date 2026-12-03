@@ -193,5 +193,32 @@ final class UserStoreTests: XCTestCase {
 
         XCTAssertEqual(store.cartIds, ["10", "11"])
     }
-}
 
+    // MARK: - Restore
+
+    func testSetLikedWaitsForPendingRequestAndRestores() async {
+        let profiles = ProfileServiceStub()
+        let store = UserStore(profileService: profiles, orderService: OrderServiceStub())
+        await store.load()
+
+        store.toggleLike("1")
+        XCTAssertFalse(store.canToggleLike("1"), "Пока PUT идёт, обычный тап заблокирован")
+
+        await store.setLiked(true, for: "1")
+
+        XCTAssertTrue(store.isLiked("1"))
+        let sent = await profiles.sentLikes
+        XCTAssertEqual(sent, [[], ["1"]])
+    }
+
+    func testSetInCartIsNoOpWhenAlreadyInCart() async {
+        let orders = OrderServiceStub()
+        let store = UserStore(profileService: ProfileServiceStub(), orderService: orders)
+        await store.load()
+
+        await store.setInCart(true, for: "10")
+
+        let sent = await orders.sentNfts
+        XCTAssertTrue(sent.isEmpty)
+    }
+}

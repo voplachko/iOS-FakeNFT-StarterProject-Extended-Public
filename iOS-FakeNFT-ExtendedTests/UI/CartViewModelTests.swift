@@ -141,5 +141,41 @@ final class CartViewModelTests: XCTestCase {
         XCTAssertTrue(viewModel.isEmpty)
         XCTAssertEqual(store.loadState, .loaded)
     }
-}
 
+    // MARK: - Undo
+
+    func testRemovalShowsUndoAndUndoReturnsNft() async {
+        let orders = OrderServiceStub()
+        let (viewModel, store) = await makeViewModel(orders: orders)
+        await viewModel.load()
+        let lilo = viewModel.sortedNfts.first { $0.id == "10" }!
+
+        viewModel.remove(lilo)
+
+        XCTAssertEqual(viewModel.undoItem?.title, "Lilo")
+        XCTAssertEqual(viewModel.undoItem?.subtitle, NSLocalizedString("Cart.removedTitle", comment: ""))
+        XCTAssertFalse(store.isInCart("10"))
+
+        await viewModel.undoRemoval()
+        await viewModel.syncWithCart()
+
+        XCTAssertTrue(store.isInCart("10"))
+        XCTAssertEqual(Set(viewModel.sortedNfts.map(\.id)), ["10", "11"])
+        let sent = await orders.sentNfts
+        XCTAssertEqual(sent.suffix(2), [["11"], ["10", "11"]], "Удаление и возврат — два PUT по очереди")
+    }
+
+    func testUndoTwiceDoesNothingMore() async {
+        let orders = OrderServiceStub()
+        let (viewModel, _) = await makeViewModel(orders: orders)
+        await viewModel.load()
+        viewModel.remove(viewModel.sortedNfts[0])
+        await viewModel.undoRemoval()
+        let sentAfterUndo = await orders.sentNfts.count
+
+        await viewModel.undoRemoval()
+
+        let sent = await orders.sentNfts.count
+        XCTAssertEqual(sent, sentAfterUndo)
+    }
+}

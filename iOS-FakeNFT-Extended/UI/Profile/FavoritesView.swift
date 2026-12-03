@@ -15,6 +15,9 @@ struct FavoritesView: View {
             .navigationTitle(NSLocalizedString("Profile.favoritesTitle", comment: ""))
             .navigationBarTitleDisplayMode(.inline)
             .toolbarRole(.editor)
+            .undoToast(item: $viewModel.undoItem) {
+                await viewModel.undoRemoval()
+            }
             .loadErrorAlert(isPresented: $viewModel.isErrorPresented) {
                 await viewModel.load()
             }
@@ -52,7 +55,9 @@ struct FavoritesView: View {
                     }
                 }
                 ForEach(viewModel.nfts) { nft in
-                    FavoriteCell(nft: nft)
+                    FavoriteCell(nft: nft) {
+                        viewModel.didRemove(nft)
+                    }
                         .transition(.scale(scale: Constants.removalScale).combined(with: .opacity))
                 }
                 ForEach(viewModel.loadingSlots) { _ in
@@ -73,6 +78,7 @@ struct FavoritesView: View {
 
 private struct FavoriteCell: View {
     let nft: Nft
+    let onUnlike: () -> Void
 
     var body: some View {
         HStack(spacing: Spacing.x3) {
@@ -87,7 +93,11 @@ private struct FavoriteCell: View {
                 .frame(width: Constants.imageSize, height: Constants.imageSize)
                 .clipShape(RoundedRectangle(cornerRadius: Radius.medium))
                 .overlay(alignment: .topTrailing) {
-                    LikeButton(nftId: nft.id, size: Constants.heartSize)
+                    LikeButton(
+                        nftId: nft.id,
+                        size: Constants.heartSize,
+                        onUnlike: onUnlike
+                    )
                 }
 
             VStack(alignment: .leading, spacing: Spacing.x1) {

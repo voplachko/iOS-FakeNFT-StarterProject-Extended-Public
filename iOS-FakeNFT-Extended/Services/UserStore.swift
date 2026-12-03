@@ -87,6 +87,18 @@ final class UserStore {
         }
     }
 
+    func setLiked(_ liked: Bool, for id: String) async {
+        await likesSync?.value
+        guard isLiked(id) != liked else { return }
+        await toggleLike(id)?.value
+    }
+
+    func setInCart(_ inCart: Bool, for id: String) async {
+        await cartSync?.value
+        guard isInCart(id) != inCart else { return }
+        await toggleCart(id)?.value
+    }
+
     func applyProfile(_ profile: Profile) {
         self.profile = profile
     }

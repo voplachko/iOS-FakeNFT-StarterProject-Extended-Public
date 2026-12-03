@@ -1,9 +1,7 @@
 {
   "sourceLanguage" : "ru",
   "strings" : {
-    "" : {
-
-    },
+    "" : {},
     "Cart.back" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -66,6 +64,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Цена"
+          }
+        }
+      }
+    },
+    "Cart.removedTitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалено из корзины"
           }
         }
       }
@@ -308,6 +317,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "У Вас ещё нет избранных NFT"
+          }
+        }
+      }
+    },
+    "Favorites.removedTitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалено из избранного"
           }
         }
       }
@@ -781,6 +801,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Статистика"
+          }
+        }
+      }
+    },
+    "Undo.action" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отменить"
+          }
+        }
+      }
+    },
+    "Undo.done" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Возвращено"
           }
         }
       }
