@@ -4,10 +4,19 @@ import XCTest
 struct StubError: Error {}
 
 /// Профиль, который умеет падать на PUT.
+struct ProfileUpdateCall: Equatable {
+    let name: String?
+    let description: String?
+    let website: String?
+    let avatar: String?
+}
+
 actor ProfileServiceStub: ProfileService {
     var shouldFail = false
     var shouldFailLoading = false
+    var shouldFailSaving = false
     private(set) var sentLikes: [[String]] = []
+    private(set) var sentUpdates: [ProfileUpdateCall] = []
     private(set) var loadCount = 0
     private var profile: Profile
 
@@ -29,6 +38,8 @@ actor ProfileServiceStub: ProfileService {
 
     func setShouldFailLoading(_ value: Bool) { shouldFailLoading = value }
 
+    func setShouldFailSaving(_ value: Bool) { shouldFailSaving = value }
+
     func loadProfile() async throws -> Profile {
         loadCount += 1
         if shouldFailLoading { throw StubError() }
@@ -41,8 +52,29 @@ actor ProfileServiceStub: ProfileService {
         return profile
     }
 
-    func updateProfile(name: String?, description: String?, website: String?, avatar: String?) async throws -> Profile {
-        profile
+    func updateProfile(
+        name: String?,
+        description: String?,
+        website: String?,
+        avatar: String?
+    ) async throws -> Profile {
+        sentUpdates.append(ProfileUpdateCall(
+            name: name,
+            description: description,
+            website: website,
+            avatar: avatar
+        ))
+        if shouldFailSaving { throw StubError() }
+        profile = Profile(
+            id: profile.id,
+            name: name ?? profile.name,
+            avatar: avatar ?? profile.avatar,
+            description: description ?? profile.description,
+            website: website ?? profile.website,
+            nfts: profile.nfts,
+            likes: profile.likes
+        )
+        return profile
     }
 }
 

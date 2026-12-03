@@ -6,9 +6,12 @@ import Observation
 final class ProfileViewModel {
     // MARK: - State
 
-    private(set) var profile: Profile?
     private(set) var isLoading = false
     var error: Error?
+
+    var profile: Profile? {
+        userStore.profile
+    }
 
     var name: String {
         profile?.name ?? ""
@@ -61,6 +64,7 @@ final class ProfileViewModel {
 
     @ObservationIgnored private let profileService: ProfileService
     @ObservationIgnored private let userStore: UserStore
+    @ObservationIgnored private var hasLoaded = false
 
     // MARK: - Init
 
@@ -72,7 +76,7 @@ final class ProfileViewModel {
     // MARK: - Loading
 
     func loadIfNeeded() async {
-        guard profile == nil else { return }
+        guard !hasLoaded else { return }
         await load()
     }
 
@@ -83,7 +87,8 @@ final class ProfileViewModel {
         defer { isLoading = false }
 
         do {
-            profile = try await profileService.loadProfile()
+            userStore.applyProfile(try await profileService.loadProfile())
+            hasLoaded = true
         } catch {
             guard !error.isCancellation else { return }
             self.error = error

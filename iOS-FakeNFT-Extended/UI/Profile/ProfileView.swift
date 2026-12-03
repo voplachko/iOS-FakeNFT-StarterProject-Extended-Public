@@ -3,7 +3,6 @@ import SwiftUI
 
 struct ProfileView: View {
     @State private var viewModel: ProfileViewModel
-    @State private var isEditorPresented = false
     @Environment(Router.self) private var router
 
     init(profileService: ProfileService, userStore: UserStore) {
@@ -60,9 +59,6 @@ struct ProfileView: View {
         .loadErrorAlert(isPresented: $viewModel.isErrorPresented) {
             await viewModel.load()
         }
-        .sheet(isPresented: $isEditorPresented) {
-            PlaceholderView(title: NSLocalizedString("Profile.edit", comment: ""))
-        }
         .task { await viewModel.loadIfNeeded() }
     }
 
@@ -70,7 +66,8 @@ struct ProfileView: View {
 
     private var editButton: some View {
         Button {
-            isEditorPresented = true
+            guard let profile = viewModel.profile else { return }
+            router.push(.editProfile(profile))
         } label: {
             Image(systemName: "square.and.pencil")
                 .font(.system(size: Constants.editIconSize, weight: .regular))

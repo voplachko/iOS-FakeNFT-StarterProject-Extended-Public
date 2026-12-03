@@ -84,7 +84,7 @@ final class ProfileViewModelTests: XCTestCase {
     func testLoadErrorIsShownAndRetryRecovers() async {
         let service = ProfileServiceStub(profile: profile)
         await service.setShouldFailLoading(true)
-        let (viewModel, _) = await makeViewModel(service: service)
+        let (viewModel, _) = await makeViewModel(service: service, loadStore: false)
 
         await viewModel.load()
 

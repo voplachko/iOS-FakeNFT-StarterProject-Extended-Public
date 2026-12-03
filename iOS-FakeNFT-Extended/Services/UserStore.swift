@@ -11,6 +11,7 @@ final class UserStore {
         case failed
     }
 
+    private(set) var profile: Profile?
     private(set) var likedIds: Set<String> = []
     private(set) var cartIds: Set<String> = []
     private(set) var loadState: LoadState = .idle
@@ -73,9 +74,10 @@ final class UserStore {
         loadState = .loading
         loadError = nil
         do {
-            async let profile = profileService.loadProfile()
-            async let order = orderService.loadOrder()
-            let (loadedProfile, loadedOrder) = try await (profile, order)
+            async let profileRequest = profileService.loadProfile()
+            async let orderRequest = orderService.loadOrder()
+            let (loadedProfile, loadedOrder) = try await (profileRequest, orderRequest)
+            profile = loadedProfile
             likedIds = Set(loadedProfile.likes)
             cartIds = Set(loadedOrder.nfts)
             loadState = .loaded
@@ -83,6 +85,10 @@ final class UserStore {
             loadError = error
             loadState = .failed
         }
+    }
+
+    func applyProfile(_ profile: Profile) {
+        self.profile = profile
     }
 
     func refreshCart() async throws {

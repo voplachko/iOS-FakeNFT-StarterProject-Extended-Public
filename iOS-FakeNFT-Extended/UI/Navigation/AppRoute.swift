@@ -8,6 +8,7 @@ enum AppRoute: Hashable {
     case userCollection(nftIds: [String])
     case myNfts(nftIds: [String])
     case favorites
+    case editProfile(Profile)
 }
 
 @MainActor
@@ -74,6 +75,14 @@ private struct AppRoutesModifier: ViewModifier {
             PlaceholderView(title: NSLocalizedString("Profile.myNftsTitle", comment: ""))
         case .favorites:
             PlaceholderView(title: NSLocalizedString("Profile.favoritesTitle", comment: ""))
+        case .editProfile(let profile):
+            ProfileEditView(
+                profile: profile,
+                profileService: services.profileService
+            ) { saved in
+                userStore.applyProfile(saved)
+                router.pop()
+            }
         }
     }
 }
