@@ -15,6 +15,9 @@
 		F1A0B0C02E0A002300000002 /* UserCardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002300000001 /* UserCardViewModel.swift */; };
 		F1A0B0C02E0A002100000002 /* StatisticsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002100000001 /* StatisticsViewModel.swift */; };
 		F1A0B0C02E0A002900000002 /* ProfileViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002900000001 /* ProfileViewModel.swift */; };
+		F1A0B0C02E0A002900000018 /* FavoritesViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002900000017 /* FavoritesViewModelTests.swift */; };
+		F1A0B0C02E0A002900000016 /* FavoritesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002900000015 /* FavoritesView.swift */; };
+		F1A0B0C02E0A002900000014 /* FavoritesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002900000013 /* FavoritesViewModel.swift */; };
 		F1A0B0C02E0A002900000012 /* MyNftView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002900000011 /* MyNftView.swift */; };
 		F1A0B0C02E0A002900000010 /* MyNftViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A00290000000F /* MyNftViewModelTests.swift */; };
 		F1A0B0C02E0A00290000000E /* MyNftViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A00290000000D /* MyNftViewModel.swift */; };
@@ -154,6 +157,9 @@
 
 /* Begin PBXFileReference section */
 		F1A0B0C02E0A002900000001 /* ProfileViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewModel.swift; sourceTree = "<group>"; };
+		F1A0B0C02E0A002900000017 /* FavoritesViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesViewModelTests.swift; sourceTree = "<group>"; };
+		F1A0B0C02E0A002900000015 /* FavoritesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesView.swift; sourceTree = "<group>"; };
+		F1A0B0C02E0A002900000013 /* FavoritesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesViewModel.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A002900000011 /* MyNftView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyNftView.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A00290000000F /* MyNftViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyNftViewModelTests.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A00290000000D /* MyNftViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyNftViewModel.swift; sourceTree = "<group>"; };
@@ -322,6 +328,8 @@
 			children = (
 				F1A0B0C02E0A002900000005 /* ProfileView.swift */,
 				F1A0B0C02E0A002900000001 /* ProfileViewModel.swift */,
+				F1A0B0C02E0A002900000015 /* FavoritesView.swift */,
+				F1A0B0C02E0A002900000013 /* FavoritesViewModel.swift */,
 				F1A0B0C02E0A002900000011 /* MyNftView.swift */,
 				F1A0B0C02E0A00290000000D /* MyNftViewModel.swift */,
 				F1A0B0C02E0A002900000009 /* ProfileEditView.swift */,
@@ -430,6 +438,7 @@
 				F1A0B0C02E0A001C00000003 /* CurrencyViewModelTests.swift */,
 				F1A0B0C02E0A002100000003 /* StatisticsViewModelTests.swift */,
 				F1A0B0C02E0A002900000003 /* ProfileViewModelTests.swift */,
+				F1A0B0C02E0A002900000017 /* FavoritesViewModelTests.swift */,
 				F1A0B0C02E0A00290000000F /* MyNftViewModelTests.swift */,
 				F1A0B0C02E0A00290000000B /* ProfileEditViewModelTests.swift */,
 				F1A0B0C02E0A002300000005 /* UserCardViewModelTests.swift */,
@@ -857,6 +866,8 @@
 				F1A0B0C02E0A002500000002 /* AppRoute.swift in Sources */,
 				F1A0B0C02E0A002100000002 /* StatisticsViewModel.swift in Sources */,
 				F1A0B0C02E0A002900000002 /* ProfileViewModel.swift in Sources */,
+				F1A0B0C02E0A002900000016 /* FavoritesView.swift in Sources */,
+				F1A0B0C02E0A002900000014 /* FavoritesViewModel.swift in Sources */,
 				F1A0B0C02E0A002900000012 /* MyNftView.swift in Sources */,
 				F1A0B0C02E0A00290000000E /* MyNftViewModel.swift in Sources */,
 				F1A0B0C02E0A00290000000A /* ProfileEditView.swift in Sources */,
@@ -967,6 +978,7 @@
 				F1A0B0C02E0A001C00000004 /* CurrencyViewModelTests.swift in Sources */,
 				F1A0B0C02E0A002100000004 /* StatisticsViewModelTests.swift in Sources */,
 				F1A0B0C02E0A002900000004 /* ProfileViewModelTests.swift in Sources */,
+				F1A0B0C02E0A002900000018 /* FavoritesViewModelTests.swift in Sources */,
 				F1A0B0C02E0A002900000010 /* MyNftViewModelTests.swift in Sources */,
 				F1A0B0C02E0A00290000000C /* ProfileEditViewModelTests.swift in Sources */,
 				F1A0B0C02E0A002300000006 /* UserCardViewModelTests.swift in Sources */,

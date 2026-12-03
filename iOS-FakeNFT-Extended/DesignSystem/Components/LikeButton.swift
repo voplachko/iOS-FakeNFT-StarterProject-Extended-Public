@@ -1,7 +1,10 @@
 import SwiftUI
 
 struct LikeButton: View {
+    static let defaultSize: CGFloat = 40
+
     let nftId: String
+    var size: CGFloat = LikeButton.defaultSize
 
     @Environment(UserStore.self) private var userStore
 
@@ -15,7 +18,7 @@ struct LikeButton: View {
                 .resizable()
                 .scaledToFit()
                 .foregroundStyle(isLiked ? Color.ypRed : Color.ypWhiteUniversal)
-                .frame(width: Constants.size, height: Constants.size)
+                .frame(width: size, height: size)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -23,10 +26,6 @@ struct LikeButton: View {
         .sensoryFeedback(.selection, trigger: isLiked)
         .accessibilityLabel(Text(NSLocalizedString(isLiked ? "Nft.unlike" : "Nft.like", comment: "")))
     }
-}
-
-private enum Constants {
-    static let size: CGFloat = 40
 }
 
 #if DEBUG

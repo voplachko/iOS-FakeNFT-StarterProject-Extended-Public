@@ -74,7 +74,7 @@ private struct AppRoutesModifier: ViewModifier {
         case .myNfts:
             MyNftView(userStore: userStore, nftService: services.nftService)
         case .favorites:
-            PlaceholderView(title: NSLocalizedString("Profile.favoritesTitle", comment: ""))
+            FavoritesView(userStore: userStore, nftService: services.nftService)
         case .editProfile(let profile):
             ProfileEditView(
                 profile: profile,
