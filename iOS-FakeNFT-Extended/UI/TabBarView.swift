@@ -34,6 +34,7 @@ struct TabBarView: View {
                 CartView(userStore: userStore, nftService: servicesAssembly.nftService)
             }
             .tabItem { Tab.cart.label }
+            .badge(userStore.cartIds.count)
             .tag(Tab.cart)
 
             stack(router: statisticsRouter) {
@@ -92,6 +93,8 @@ struct TabBarView: View {
         let activeColor = UIColor(resource: ColorResource.ypBlue)
         let inactiveColor = UIColor(resource: ColorResource.ypBlack)
         let titleFont = UIFont.ypMedium10
+        let badgeColor = UIColor(resource: ColorResource.ypRed)
+        let badgeTextColor = UIColor(resource: ColorResource.ypWhiteUniversal)
 
         let appearance = UITabBarAppearance()
         appearance.configureWithOpaqueBackground()
@@ -103,6 +106,10 @@ struct TabBarView: View {
         itemAppearance.normal.titleTextAttributes = [.foregroundColor: inactiveColor, .font: titleFont]
         itemAppearance.selected.iconColor = activeColor
         itemAppearance.selected.titleTextAttributes = [.foregroundColor: activeColor, .font: titleFont]
+        itemAppearance.normal.badgeBackgroundColor = badgeColor
+        itemAppearance.selected.badgeBackgroundColor = badgeColor
+        itemAppearance.normal.badgeTextAttributes = [.foregroundColor: badgeTextColor]
+        itemAppearance.selected.badgeTextAttributes = [.foregroundColor: badgeTextColor]
 
         appearance.stackedLayoutAppearance = itemAppearance
         appearance.inlineLayoutAppearance = itemAppearance
