@@ -83,4 +83,31 @@ final class FavoritesViewModelTests: XCTestCase {
         XCTAssertTrue(viewModel.nfts.isEmpty)
         XCTAssertFalse(viewModel.isSkeletonVisible)
     }
+
+    func testStoreLoadErrorIsShownAndRetryRecovers() async {
+        let service = ProfileServiceStub(profile: Profile(
+            id: "1",
+            name: "",
+            avatar: "",
+            description: "",
+            website: "",
+            nfts: [],
+            likes: ["1"]
+        ))
+        await service.setShouldFailLoading(true)
+        let store = UserStore(profileService: service, orderService: OrderServiceStub())
+        await store.load()
+        let viewModel = FavoritesViewModel(userStore: store, nftService: NftServiceMock(nfts: nfts))
+
+        await viewModel.load()
+
+        XCTAssertTrue(viewModel.isErrorPresented, "Без общего хранилища — алерт, а не пустой экран")
+
+        await service.setShouldFailLoading(false)
+        viewModel.isErrorPresented = false
+        await viewModel.load()
+
+        XCTAssertFalse(viewModel.isErrorPresented)
+        XCTAssertEqual(viewModel.nfts.map(\.id), ["1"])
+    }
 }

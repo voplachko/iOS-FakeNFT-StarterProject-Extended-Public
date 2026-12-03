@@ -56,6 +56,7 @@ final class FavoritesViewModel {
         defer { isLoading = false }
 
         do {
+            try await ensureStoreLoaded()
             try await syncSlots()
         } catch {
             handle(error)
@@ -71,6 +72,14 @@ final class FavoritesViewModel {
     }
 
     // MARK: - Private
+
+    private func ensureStoreLoaded() async throws {
+        guard userStore.loadState != .loaded else { return }
+        await userStore.load()
+        if let loadError = userStore.loadError {
+            throw loadError
+        }
+    }
 
     private func syncSlots() async throws {
         let likedIds = userStore.likedIds
