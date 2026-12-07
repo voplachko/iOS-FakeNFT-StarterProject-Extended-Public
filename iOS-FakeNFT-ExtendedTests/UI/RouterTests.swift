@@ -39,4 +39,14 @@ final class RouterTests: XCTestCase {
         router.pop()
         XCTAssertTrue(router.path.isEmpty)
     }
+
+    func testOpenCatalogSelectsCatalogTab() {
+        let navigator = TabNavigator()
+        navigator.selectedTab = .cart
+
+        navigator.openCatalog()
+
+        XCTAssertEqual(navigator.selectedTab, .catalog)
+        XCTAssertEqual(navigator.catalogRequests, 1)
+    }
 }

@@ -129,6 +129,7 @@
 		F1A0B0C02E0A001E00000002 /* BackButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001E00000001 /* BackButton.swift */; };
 		F1A0B0C02E0A002700000002 /* RetryAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002700000001 /* RetryAlert.swift */; };
 		F1A0B0C02E0A002800000002 /* Skeleton.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002800000001 /* Skeleton.swift */; };
+		F1A0B0C02E0A003000000002 /* EmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A003000000001 /* EmptyStateView.swift */; };
 		F1A0B0C02E0A002E00000004 /* NetworkStatusBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002E00000003 /* NetworkStatusBanner.swift */; };
 		F1A0B0C02E0A002D00000002 /* UndoToast.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002D00000001 /* UndoToast.swift */; };
 		F1A0B0C02E0A002A00000002 /* LikeButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002A00000001 /* LikeButton.swift */; };
@@ -284,6 +285,7 @@
 		F1A0B0C02E0A001E00000001 /* BackButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BackButton.swift"; sourceTree = "<group>"; };
 		F1A0B0C02E0A002700000001 /* RetryAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RetryAlert.swift"; sourceTree = "<group>"; };
 		F1A0B0C02E0A002800000001 /* Skeleton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Skeleton.swift"; sourceTree = "<group>"; };
+		F1A0B0C02E0A003000000001 /* EmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyStateView.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A002E00000003 /* NetworkStatusBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkStatusBanner.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A002D00000001 /* UndoToast.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UndoToast.swift"; sourceTree = "<group>"; };
 		F1A0B0C02E0A002A00000001 /* LikeButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LikeButton.swift"; sourceTree = "<group>"; };
@@ -488,6 +490,7 @@
 				F1A0B0C02E0A001E00000001 /* BackButton.swift */,
 				F1A0B0C02E0A002700000001 /* RetryAlert.swift */,
 				F1A0B0C02E0A002800000001 /* Skeleton.swift */,
+				F1A0B0C02E0A003000000001 /* EmptyStateView.swift */,
 				F1A0B0C02E0A002E00000003 /* NetworkStatusBanner.swift */,
 				F1A0B0C02E0A002D00000001 /* UndoToast.swift */,
 				F1A0B0C02E0A002A00000001 /* LikeButton.swift */,
@@ -928,6 +931,7 @@
 				F1A0B0C02E0A001E00000002 /* BackButton.swift in Sources */,
 				F1A0B0C02E0A002700000002 /* RetryAlert.swift in Sources */,
 				F1A0B0C02E0A002800000002 /* Skeleton.swift in Sources */,
+				F1A0B0C02E0A003000000002 /* EmptyStateView.swift in Sources */,
 				F1A0B0C02E0A002E00000004 /* NetworkStatusBanner.swift in Sources */,
 				F1A0B0C02E0A002D00000002 /* UndoToast.swift in Sources */,
 				F1A0B0C02E0A002A00000002 /* LikeButton.swift in Sources */,

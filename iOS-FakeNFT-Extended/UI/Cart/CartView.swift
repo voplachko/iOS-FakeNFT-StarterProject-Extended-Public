@@ -44,10 +44,11 @@ struct CartView: View {
     @ViewBuilder
     private var content: some View {
         if viewModel.isEmpty {
-            Text(NSLocalizedString("Cart.empty", comment: ""))
-                .font(.ypBold17)
-                .foregroundStyle(.ypBlack)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            EmptyStateView(
+                symbol: "cart",
+                title: NSLocalizedString("Cart.empty", comment: ""),
+                message: NSLocalizedString("Cart.emptyMessage", comment: "")
+            )
         } else {
             list
         }

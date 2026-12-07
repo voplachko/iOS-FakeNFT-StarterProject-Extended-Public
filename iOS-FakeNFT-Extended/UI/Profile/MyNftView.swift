@@ -26,10 +26,11 @@ struct MyNftView: View {
     @ViewBuilder
     private var content: some View {
         if viewModel.isEmpty {
-            Text(NSLocalizedString("MyNft.empty", comment: ""))
-                .font(.ypBold17)
-                .foregroundStyle(.ypBlack)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            EmptyStateView(
+                symbol: "square.stack.3d.up",
+                title: NSLocalizedString("MyNft.empty", comment: ""),
+                message: NSLocalizedString("MyNft.emptyMessage", comment: "")
+            )
         } else {
             list
         }

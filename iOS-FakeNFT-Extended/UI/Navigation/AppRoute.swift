@@ -29,6 +29,18 @@ final class Router {
     }
 }
 
+@MainActor
+@Observable
+final class TabNavigator {
+    var selectedTab: TabBarView.Tab = .catalog
+    private(set) var catalogRequests = 0
+
+    func openCatalog() {
+        selectedTab = .catalog
+        catalogRequests += 1
+    }
+}
+
 extension View {
     func appRoutes() -> some View {
         modifier(AppRoutesModifier())

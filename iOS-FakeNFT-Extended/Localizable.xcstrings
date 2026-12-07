@@ -57,6 +57,17 @@
         }
       }
     },
+    "Cart.emptyMessage" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавляйте NFT из каталога — они появятся здесь"
+          }
+        }
+      }
+    },
     "Cart.price" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -222,6 +233,17 @@
         }
       }
     },
+    "EmptyState.toCatalog" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейти в каталог"
+          }
+        }
+      }
+    },
     "Error.cancel" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -321,6 +343,17 @@
         }
       }
     },
+    "Favorites.emptyMessage" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажмите на сердечко у NFT, чтобы сохранить его здесь"
+          }
+        }
+      }
+    },
     "Favorites.removedTitle" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -350,6 +383,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "У Вас ещё нет NFT"
+          }
+        }
+      }
+    },
+    "MyNft.emptyMessage" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Купленные NFT появятся здесь"
           }
         }
       }

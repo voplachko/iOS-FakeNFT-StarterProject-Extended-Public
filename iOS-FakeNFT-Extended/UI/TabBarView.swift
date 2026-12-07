@@ -4,7 +4,7 @@ import UIKit
 struct TabBarView: View {
     @Environment(ServicesAssembly.self) private var servicesAssembly
     @Environment(UserStore.self) private var userStore
-    @State private var selectedTab: Tab = .catalog
+    @State private var navigator = TabNavigator()
     @State private var profileRouter = Router()
     @State private var catalogRouter = Router()
     @State private var cartRouter = Router()
@@ -44,6 +44,11 @@ struct TabBarView: View {
             .tag(Tab.statistics)
         }
         .tint(.ypBlue)
+        .environment(navigator)
+        .onChange(of: navigator.catalogRequests) {
+            profileRouter.popToRoot()
+            cartRouter.popToRoot()
+        }
         .alert(
             Text(NSLocalizedString("Error.saveFailed", comment: "")),
             isPresented: Bindable(userStore).isSyncErrorPresented
@@ -58,12 +63,12 @@ struct TabBarView: View {
 
     private var tabSelection: Binding<Tab> {
         Binding {
-            selectedTab
+            navigator.selectedTab
         } set: { newTab in
-            if newTab == selectedTab {
+            if newTab == navigator.selectedTab {
                 router(for: newTab).popToRoot()
             }
-            selectedTab = newTab
+            navigator.selectedTab = newTab
         }
     }
 

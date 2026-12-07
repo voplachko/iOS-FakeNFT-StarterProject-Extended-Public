@@ -30,13 +30,12 @@ struct FavoritesView: View {
     @ViewBuilder
     private var content: some View {
         if viewModel.isEmpty {
-            Text(NSLocalizedString("Favorites.empty", comment: ""))
-                .font(.ypBold17)
-                .foregroundStyle(.ypBlack)
-                .multilineTextAlignment(.center)
-                .padding(.horizontal, Spacing.x4)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .transition(.opacity)
+            EmptyStateView(
+                symbol: "heart",
+                title: NSLocalizedString("Favorites.empty", comment: ""),
+                message: NSLocalizedString("Favorites.emptyMessage", comment: "")
+            )
+            .transition(.opacity)
         } else {
             grid
         }
