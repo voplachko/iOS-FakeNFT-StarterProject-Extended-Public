@@ -76,6 +76,7 @@ private struct CatalogCell: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(title))
         .accessibilityAddTraits(.isButton)
+        .accessibilityIdentifier("catalog.collection.\(collection.id)")
     }
 
     private var title: String {

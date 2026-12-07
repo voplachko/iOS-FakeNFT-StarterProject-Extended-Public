@@ -1,10 +1,10 @@
 included:
   - iOS-FakeNFT-Extended
   - iOS-FakeNFT-ExtendedTests
+  - iOS-FakeNFT-ExtendedUITests
 
 excluded:
   - iOS-FakeNFT-Extended/UI/NftDetails
-  - iOS-FakeNFT-ExtendedUITests
 
 opt_in_rules:
   - multiline_parameters

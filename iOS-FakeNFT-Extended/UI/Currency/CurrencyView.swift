@@ -117,6 +117,7 @@ private struct CurrencyCell: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(verbatim: "\(currency.title), \(currency.name)"))
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
+        .accessibilityIdentifier("currency.\(currency.id)")
     }
 }
 
@@ -168,6 +169,7 @@ private struct PaymentBar: View {
             }
             .buttonStyle(.plain)
             .disabled(!canPay)
+            .accessibilityIdentifier("currency.pay")
         }
         .padding(Spacing.x4)
         .background(

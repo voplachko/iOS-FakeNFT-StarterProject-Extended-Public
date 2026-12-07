@@ -48,6 +48,8 @@ struct EmptyStateView: View {
         }
         .padding(.horizontal, Spacing.x8)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("emptyState")
         .onAppear { bounce.toggle() }
     }
 }

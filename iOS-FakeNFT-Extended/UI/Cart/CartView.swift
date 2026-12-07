@@ -186,6 +186,7 @@ private struct CartSummaryBar: View {
                     .background(.ypBlack, in: RoundedRectangle(cornerRadius: Radius.large))
             }
             .buttonStyle(.plain)
+            .accessibilityIdentifier("cart.toPayment")
         }
         .padding(Spacing.x4)
         .background(

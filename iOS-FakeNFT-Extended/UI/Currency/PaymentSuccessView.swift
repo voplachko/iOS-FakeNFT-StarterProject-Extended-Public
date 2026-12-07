@@ -18,6 +18,7 @@ struct PaymentSuccessView: View {
                 .foregroundStyle(.ypBlack)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, Spacing.x8)
+                .accessibilityIdentifier("payment.success")
             Spacer()
             Button(action: onBackToCart) {
                 Text(NSLocalizedString("Payment.backToCart", comment: ""))
@@ -27,6 +28,7 @@ struct PaymentSuccessView: View {
                     .background(.ypBlack, in: RoundedRectangle(cornerRadius: Radius.large))
             }
             .buttonStyle(.plain)
+            .accessibilityIdentifier("payment.backToCart")
             .padding(.horizontal, Spacing.x4)
             .padding(.bottom, Spacing.x4)
         }

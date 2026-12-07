@@ -6,13 +6,10 @@ struct iOS_FakeNFT_ExtendedApp: App {
     @State private var servicesAssembly: ServicesAssembly
     @State private var userStore: UserStore
     @State private var networkMonitor = NetworkMonitor()
-    @State private var isSplashVisible = true
+    @State private var isSplashVisible = !Self.skipsSplash
 
     init() {
-        let assembly = ServicesAssembly(
-            networkClient: DefaultNetworkClient(),
-            nftStorage: NftStorageImpl()
-        )
+        let assembly = Self.makeServicesAssembly()
         _servicesAssembly = State(initialValue: assembly)
         _userStore = State(initialValue: UserStore(
             profileService: assembly.profileService,
@@ -47,6 +44,26 @@ struct iOS_FakeNFT_ExtendedApp: App {
                 Task { await userStore.load() }
             }
         }
+    }
+
+    private static func makeServicesAssembly() -> ServicesAssembly {
+        #if DEBUG
+        if LaunchArguments.isUITesting {
+            return .uiTesting()
+        }
+        #endif
+        return ServicesAssembly(
+            networkClient: DefaultNetworkClient(),
+            nftStorage: NftStorageImpl()
+        )
+    }
+
+    private static var skipsSplash: Bool {
+        #if DEBUG
+        LaunchArguments.isUITesting
+        #else
+        false
+        #endif
     }
 
     private var isInitialLoadFinished: Bool {

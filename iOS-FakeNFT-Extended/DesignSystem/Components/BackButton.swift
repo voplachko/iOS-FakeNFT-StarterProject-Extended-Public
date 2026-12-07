@@ -16,6 +16,7 @@ struct BackButton: View {
                 .contentShape(Rectangle())
         }
         .accessibilityLabel(Text(NSLocalizedString("Common.back", comment: "")))
+        .accessibilityIdentifier("nav.back")
     }
 }
 

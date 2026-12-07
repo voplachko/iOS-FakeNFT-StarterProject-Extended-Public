@@ -70,6 +70,7 @@ struct NftCardView: View {
         .disabled(!userStore.canToggleCart(nft.id))
         .sensoryFeedback(.impact(weight: .light), trigger: isInCart)
         .accessibilityLabel(Text(NSLocalizedString(isInCart ? "Nft.removeFromCart" : "Nft.addToCart", comment: "")))
+        .accessibilityIdentifier("nft.cart.\(nft.id)")
     }
 }
 
