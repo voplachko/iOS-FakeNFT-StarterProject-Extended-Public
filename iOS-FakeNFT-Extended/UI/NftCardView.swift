@@ -19,6 +19,11 @@ struct NftCardView: View {
             }
         }
         .accessibilityElement(children: .contain)
+        .contextMenu {
+            menuItems
+        } preview: {
+            NftContextPreview(nft: nft)
+        }
     }
 
     // MARK: - Части
@@ -85,11 +90,83 @@ struct NftCardView: View {
 }
 
 extension NftCardView {
+    @ViewBuilder
+    private var menuItems: some View {
+        let isInCart = userStore.isInCart(nft.id)
+        let isLiked = userStore.isLiked(nft.id)
+
+        Button {
+            toggleCart()
+        } label: {
+            Label(
+                NSLocalizedString(isInCart ? "Nft.removeFromCart" : "Nft.addToCart", comment: ""),
+                systemImage: isInCart ? "cart.badge.minus" : "cart.badge.plus"
+            )
+        }
+        .disabled(!userStore.canToggleCart(nft.id))
+
+        Button {
+            userStore.toggleLike(nft.id)
+        } label: {
+            Label(
+                NSLocalizedString(isLiked ? "Nft.unlike" : "Nft.like", comment: ""),
+                systemImage: isLiked ? "heart.slash" : "heart"
+            )
+        }
+        .disabled(!userStore.canToggleLike(nft.id))
+
+        if let url = nft.images.first {
+            ShareLink(
+                item: url,
+                subject: Text(nft.name),
+                message: Text(String(
+                    format: NSLocalizedString("Nft.shareMessage", comment: ""),
+                    nft.name,
+                    nft.price.ethFormatted()
+                ))
+            ) {
+                Label(NSLocalizedString("Nft.share", comment: ""), systemImage: "square.and.arrow.up")
+            }
+        }
+    }
+
     private func toggleCart() {
         let wasInCart = userStore.isInCart(nft.id)
         userStore.toggleCart(nft.id)
         guard !wasInCart, userStore.isInCart(nft.id), !reduceMotion else { return }
         cartFlight?.launch(imageURL: nft.images.first, from: imageFrame)
+    }
+}
+
+private struct NftContextPreview: View {
+    let nft: Nft
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Spacing.x3) {
+            Color.ypLightGrey
+                .overlay {
+                    KFImage(nft.images.first)
+                        .downsampled(to: ImageLoading.TargetSize.preview)
+                        .resizable()
+                        .scaledToFill()
+                }
+                .frame(width: Constants.previewSize, height: Constants.previewSize)
+                .clipShape(RoundedRectangle(cornerRadius: Radius.medium))
+
+            VStack(alignment: .leading, spacing: Spacing.x1) {
+                Text(nft.name)
+                    .ypFont(.bold17)
+                    .foregroundStyle(.ypBlack)
+                    .lineLimit(2)
+                RatingView(rating: nft.rating)
+                Text(nft.price.ethFormatted())
+                    .ypFont(.regular15)
+                    .foregroundStyle(.ypBlack)
+            }
+        }
+        .padding(Spacing.x4)
+        .frame(width: Constants.previewSize + Spacing.x8)
+        .background(.ypWhite)
     }
 }
 
@@ -108,6 +185,7 @@ private struct CartIcon: View {
 
 private enum Constants {
     static let buttonSize: CGFloat = 40
+    static let previewSize: CGFloat = 280
     static let skeletonRatingWidth: CGFloat = 68
     static let skeletonNameWidth: CGFloat = 60
     static let skeletonPriceWidth: CGFloat = 44

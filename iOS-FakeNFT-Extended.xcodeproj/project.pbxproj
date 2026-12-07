@@ -77,6 +77,7 @@
 		ABC5E1702C31F5AF002B4068 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = ABC5E16F2C31F5AF002B4068 /* Assets.xcassets */; };
 		ABC5E1732C31F5AF002B4068 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = ABC5E1722C31F5AF002B4068 /* Preview Assets.xcassets */; };
 		ABC5E1872C31F5B0002B4068 /* PurchaseFlowUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC5E1862C31F5B0002B4068 /* PurchaseFlowUITests.swift */; };
+		F1A0B0C02E0A003800000004 /* AccessibilityAuditUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A003800000003 /* AccessibilityAuditUITests.swift */; };
 		F1A0B0C02E0A003700000002 /* LocalizationUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A003700000001 /* LocalizationUITests.swift */; };
 		F1A0B0C02E0A00350000000A /* OnboardingUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A003500000009 /* OnboardingUITests.swift */; };
 		F1A0B0C02E0A001200000002 /* ActionSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001200000001 /* ActionSheet.swift */; };
@@ -113,6 +114,7 @@
 		ABC5E1E62C320585002B4068 /* LinePageControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC5E1E52C320585002B4068 /* LinePageControl.swift */; };
 		ABC5E1E82C320610002B4068 /* NftDetailBridgeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC5E1E72C320610002B4068 /* NftDetailBridgeView.swift */; };
 		F1A0B0C02E0A002C00000002 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002C00000001 /* Localizable.xcstrings */; };
+		F1A0B0C02E0A003800000002 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A003800000001 /* PrivacyInfo.xcprivacy */; };
 		F1A0B0C02E0A000C00000002 /* NftCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A000C00000001 /* NftCardView.swift */; };
 		F1A0B0C02E0A000100000002 /* PlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A000100000001 /* PlaceholderView.swift */; };
 		F1A0B0C02E0A000200000002 /* NftCollection.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A000200000001 /* NftCollection.swift */; };
@@ -249,6 +251,7 @@
 		ABC5E1782C31F5B0002B4068 /* iOS-FakeNFT-ExtendedTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "iOS-FakeNFT-ExtendedTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		ABC5E1822C31F5B0002B4068 /* iOS-FakeNFT-ExtendedUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "iOS-FakeNFT-ExtendedUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		ABC5E1862C31F5B0002B4068 /* PurchaseFlowUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseFlowUITests.swift; sourceTree = "<group>"; };
+		F1A0B0C02E0A003800000003 /* AccessibilityAuditUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessibilityAuditUITests.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A003700000001 /* LocalizationUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizationUITests.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A003500000009 /* OnboardingUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingUITests.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A001200000001 /* ActionSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionSheet.swift; sourceTree = "<group>"; };
@@ -283,6 +286,7 @@
 		ABC5E1E52C320585002B4068 /* LinePageControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinePageControl.swift; sourceTree = "<group>"; };
 		ABC5E1E72C320610002B4068 /* NftDetailBridgeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NftDetailBridgeView.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A002C00000001 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		F1A0B0C02E0A003800000001 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		F1A0B0C02E0A000C00000001 /* NftCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NftCardView.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A000100000001 /* PlaceholderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceholderView.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A000200000001 /* NftCollection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NftCollection.swift; sourceTree = "<group>"; };
@@ -571,6 +575,7 @@
 			children = (
 				ABC5E16B2C31F5AF002B4068 /* iOS_FakeNFT_ExtendedApp.swift */,
 				F1A0B0C02E0A002C00000001 /* Localizable.xcstrings */,
+				F1A0B0C02E0A003800000001 /* PrivacyInfo.xcprivacy */,
 				ABC5E1952C31F64A002B4068 /* DesignSystem */,
 				ABC5E19A2C31F687002B4068 /* Foundation */,
 				ABC5E19E2C31F6C1002B4068 /* Models */,
@@ -608,6 +613,7 @@
 			isa = PBXGroup;
 			children = (
 				ABC5E1862C31F5B0002B4068 /* PurchaseFlowUITests.swift */,
+				F1A0B0C02E0A003800000003 /* AccessibilityAuditUITests.swift */,
 				F1A0B0C02E0A003700000001 /* LocalizationUITests.swift */,
 				F1A0B0C02E0A003500000009 /* OnboardingUITests.swift */,
 			);
@@ -898,6 +904,7 @@
 			files = (
 				ABC5E1732C31F5AF002B4068 /* Preview Assets.xcassets in Resources */,
 				F1A0B0C02E0A002C00000002 /* Localizable.xcstrings in Resources */,
+				F1A0B0C02E0A003800000002 /* PrivacyInfo.xcprivacy in Resources */,
 				ABC5E1702C31F5AF002B4068 /* Assets.xcassets in Resources */,
 				F1A0B0C02E0A000A00000002 /* LaunchScreen.storyboard in Resources */,
 			);
@@ -1079,6 +1086,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				ABC5E1872C31F5B0002B4068 /* PurchaseFlowUITests.swift in Sources */,
+				F1A0B0C02E0A003800000004 /* AccessibilityAuditUITests.swift in Sources */,
 				F1A0B0C02E0A003700000002 /* LocalizationUITests.swift in Sources */,
 				F1A0B0C02E0A00350000000A /* OnboardingUITests.swift in Sources */,
 			);
@@ -1234,8 +1242,9 @@
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UIRequiresFullScreen = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1264,8 +1273,9 @@
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UIRequiresFullScreen = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

@@ -787,6 +787,42 @@
         }
       }
     },
+    "Nft.share" : {
+      "comment" : "NFT context menu: share action",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поделиться"
+          }
+        }
+      }
+    },
+    "Nft.shareMessage" : {
+      "comment" : "Text shared with an NFT image. %1$@ — NFT name, %2$@ — formatted price",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ — %2$@ on FakeNFT"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ — %2$@ на FakeNFT"
+          }
+        }
+      }
+    },
     "Nft.unlike" : {
       "comment" : "NFT card: heart button when the NFT is liked (VoiceOver label)",
       "extractionState" : "manual",

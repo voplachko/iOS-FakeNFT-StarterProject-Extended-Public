@@ -13,6 +13,7 @@ enum ImageLoading {
         static let nftGrid: CGFloat = 120
         static let nftGridLarge: CGFloat = 180
         static let cover: CGFloat = 430
+        static let preview: CGFloat = 280
 
         static func nftGrid(for dynamicTypeSize: DynamicTypeSize) -> CGFloat {
             dynamicTypeSize.isAccessibilitySize ? nftGridLarge : nftGrid
