@@ -38,7 +38,7 @@ struct CatalogView: View {
         }
         .searchable(
             text: $viewModel.searchText,
-            placement: .navigationBarDrawer(displayMode: .automatic),
+            placement: .navigationBarDrawer(displayMode: .always),
             prompt: Text(NSLocalizedString("Catalog.searchPrompt", comment: ""))
         )
         .autocorrectionDisabled()
@@ -52,6 +52,8 @@ struct CatalogView: View {
         .refreshable { await viewModel.load() }
         .sortable(selection: $viewModel.sortOption)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Color.ypWhite, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
         .prefetchImages(
             viewModel.sortedCollections.compactMap(\.coverURL),
             maxPointSize: ImageLoading.TargetSize.cover
