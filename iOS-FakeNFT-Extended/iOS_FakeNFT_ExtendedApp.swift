@@ -7,6 +7,7 @@ struct iOS_FakeNFT_ExtendedApp: App {
     @State private var userStore: UserStore
     @State private var networkMonitor = NetworkMonitor()
     @State private var cartFlight = CartFlightCoordinator()
+    @State private var reviewPrompter = ReviewPrompter(isEnabled: !Self.isUITesting)
     @State private var isSplashVisible = !Self.skipsSplash
     @State private var isOnboardingVisible = Self.needsOnboarding
     @State private var isOnboardingExiting = false
@@ -54,6 +55,7 @@ struct iOS_FakeNFT_ExtendedApp: App {
             .environment(userStore)
             .environment(networkMonitor)
             .environment(cartFlight)
+            .environment(reviewPrompter)
             .dynamicTypeSize(...DynamicTypeSize.accessibility3)
             .task { await networkMonitor.run() }
             .onChange(of: networkMonitor.reconnectCount) {
@@ -93,6 +95,14 @@ struct iOS_FakeNFT_ExtendedApp: App {
         }
         #endif
         return !UserDefaults.standard.bool(forKey: OnboardingStorage.completedKey)
+    }
+
+    private static var isUITesting: Bool {
+        #if DEBUG
+        LaunchArguments.isUITesting
+        #else
+        false
+        #endif
     }
 
     private static var skipsSplash: Bool {

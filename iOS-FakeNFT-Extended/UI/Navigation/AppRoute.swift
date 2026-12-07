@@ -53,6 +53,7 @@ private struct AppRoutesModifier: ViewModifier {
     @Environment(ServicesAssembly.self) private var services
     @Environment(UserStore.self) private var userStore
     @Environment(Router.self) private var router
+    @Environment(ReviewPrompter.self) private var reviewPrompter: ReviewPrompter?
     @Namespace private var zoomNamespace
 
     func body(content: Content) -> some View {
@@ -81,7 +82,10 @@ private struct AppRoutesModifier: ViewModifier {
             CurrencyView(
                 currencyService: services.currencyService,
                 userStore: userStore,
-                onPaymentFinished: { router.popToRoot() }
+                onPaymentFinished: {
+                    router.popToRoot()
+                    Task { await reviewPrompter?.purchaseCompleted() }
+                }
             )
         case .user(let user):
             UserCardView(user: user, usersService: services.usersService)

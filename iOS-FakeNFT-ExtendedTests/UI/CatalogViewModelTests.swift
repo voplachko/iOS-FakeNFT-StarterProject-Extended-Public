@@ -78,4 +78,42 @@ final class CatalogViewModelTests: XCTestCase {
         XCTAssertTrue(URLError(.cancelled).isCancellation)
         XCTAssertFalse(URLError(.notConnectedToInternet).isCancellation)
     }
+
+    // MARK: - Search
+
+    func testSearchIgnoresCaseDiacriticsAndSpaces() async {
+        let accented = collections + [
+            NftCollection(id: "4", name: "Café Noir", cover: "", nfts: [], description: "", author: "")
+        ]
+        let viewModel = CatalogViewModel(service: CollectionsServiceMock(collections: accented), defaults: defaults)
+        await viewModel.load()
+
+        viewModel.searchText = "  PEA "
+        XCTAssertEqual(viewModel.sortedCollections.map(\.id), ["1"])
+
+        viewModel.searchText = "cafe"
+        XCTAssertEqual(viewModel.sortedCollections.map(\.id), ["4"])
+    }
+
+    func testSearchKeepsSortOrder() async {
+        let viewModel = CatalogViewModel(service: CollectionsServiceMock(collections: collections), defaults: defaults)
+        await viewModel.load()
+
+        viewModel.searchText = "e"
+
+        XCTAssertEqual(viewModel.sortedCollections.map(\.id), ["2", "3", "1"], "Blue, Green, Peach — по количеству NFT")
+    }
+
+    func testEmptySearchShowsEverythingAndNoMatchShowsEmptyState() async {
+        let viewModel = CatalogViewModel(service: CollectionsServiceMock(collections: collections), defaults: defaults)
+        await viewModel.load()
+
+        viewModel.searchText = "   "
+        XCTAssertEqual(viewModel.sortedCollections.count, 3)
+        XCTAssertFalse(viewModel.isSearchEmpty)
+
+        viewModel.searchText = "zzz"
+        XCTAssertTrue(viewModel.sortedCollections.isEmpty)
+        XCTAssertTrue(viewModel.isSearchEmpty)
+    }
 }

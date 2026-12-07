@@ -1,9 +1,12 @@
+import StoreKit
 import SwiftUI
 import UIKit
 
 struct TabBarView: View {
     @Environment(ServicesAssembly.self) private var servicesAssembly
     @Environment(UserStore.self) private var userStore
+    @Environment(ReviewPrompter.self) private var reviewPrompter
+    @Environment(\.requestReview) private var requestReview
     @State private var navigator = TabNavigator()
     @State private var profileRouter = Router()
     @State private var catalogRouter = Router()
@@ -56,6 +59,18 @@ struct TabBarView: View {
             Button(NSLocalizedString("Common.ok", comment: ""), role: .cancel) {}
         } message: {
             Text(NSLocalizedString("Error.saveFailedMessage", comment: ""))
+        }
+        .alert(
+            Text(NSLocalizedString("Review.title", comment: "")),
+            isPresented: Bindable(reviewPrompter).isPresented
+        ) {
+            Button(NSLocalizedString("Review.later", comment: ""), role: .cancel) {}
+            Button(NSLocalizedString("Review.rate", comment: "")) {
+                requestReview()
+            }
+            .keyboardShortcut(.defaultAction)
+        } message: {
+            Text(NSLocalizedString("Review.message", comment: ""))
         }
     }
 
@@ -165,4 +180,5 @@ extension TabBarView {
     TabBarView()
         .environment(ServicesAssembly(networkClient: DefaultNetworkClient(), nftStorage: NftStorageImpl()))
         .environment(UserStore.preview())
+        .environment(ReviewPrompter(isEnabled: false))
 }

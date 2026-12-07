@@ -17,7 +17,7 @@ struct CatalogView: View {
                 }
             } else {
                 ForEach(viewModel.sortedCollections) { collection in
-                    CatalogCell(collection: collection)
+                    CatalogCell(collection: collection, query: viewModel.searchQuery)
                         .background {
                             NavigationLink(value: AppRoute.collection(collection)) { EmptyView() }
                                 .opacity(0)
@@ -29,6 +29,19 @@ struct CatalogView: View {
         .listStyle(.plain)
         .scrollDisabled(isSkeletonVisible)
         .animation(.easeOut, value: isSkeletonVisible)
+        .animation(.snappy, value: viewModel.sortedCollections.map(\.id))
+        .overlay {
+            if viewModel.isSearchEmpty {
+                ContentUnavailableView.search(text: viewModel.searchQuery)
+                    .background(.ypWhite)
+            }
+        }
+        .searchable(
+            text: $viewModel.searchText,
+            placement: .navigationBarDrawer(displayMode: .automatic),
+            prompt: Text(NSLocalizedString("Catalog.searchPrompt", comment: ""))
+        )
+        .autocorrectionDisabled()
         .scrollContentBackground(.hidden)
         .contentMargins(
             .top,
@@ -56,6 +69,7 @@ struct CatalogView: View {
 
 private struct CatalogCell: View {
     let collection: NftCollection
+    let query: String
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.x1) {
@@ -72,7 +86,7 @@ private struct CatalogCell: View {
                 .clipShape(RoundedRectangle(cornerRadius: Radius.medium))
                 .zoomTransitionSource(id: collection.id)
 
-            Text(title)
+            Text(SearchMatching.highlighted(title, query: query, color: .ypBlue))
                 .ypFont(.bold17)
                 .foregroundStyle(.ypBlack)
                 .lineLimit(2)

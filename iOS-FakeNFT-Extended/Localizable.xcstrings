@@ -193,6 +193,24 @@
         }
       }
     },
+    "Catalog.searchPrompt" : {
+      "comment" : "Catalog: search field placeholder",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search collections"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск коллекций"
+          }
+        }
+      }
+    },
     "Collection.author" : {
       "comment" : "Collection screen: label before the author name link",
       "extractionState" : "manual",
@@ -1431,6 +1449,78 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Рейтинг %1$ld из %2$ld"
+          }
+        }
+      }
+    },
+    "Review.later" : {
+      "comment" : "Rate app alert: dismiss button",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not now"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не сейчас"
+          }
+        }
+      }
+    },
+    "Review.message" : {
+      "comment" : "Rate app alert: message",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rate the app — it only takes a moment and helps us a lot"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оцените приложение — это займёт пару секунд и очень нам поможет"
+          }
+        }
+      }
+    },
+    "Review.rate" : {
+      "comment" : "Rate app alert: button that opens the system rating dialog",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rate"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оценить"
+          }
+        }
+      }
+    },
+    "Review.title" : {
+      "comment" : "Rate app alert: title, shown after the second purchase",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enjoying FakeNFT?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нравится FakeNFT?"
           }
         }
       }
