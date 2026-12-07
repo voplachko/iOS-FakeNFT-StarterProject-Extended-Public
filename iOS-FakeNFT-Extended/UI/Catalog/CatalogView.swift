@@ -39,6 +39,10 @@ struct CatalogView: View {
         .refreshable { await viewModel.load() }
         .sortable(selection: $viewModel.sortOption)
         .navigationBarTitleDisplayMode(.inline)
+        .prefetchImages(
+            viewModel.sortedCollections.compactMap(\.coverURL),
+            maxPointSize: ImageLoading.TargetSize.cover
+        )
         .loadErrorAlert(isPresented: $viewModel.isErrorPresented) {
             await viewModel.load()
         }
@@ -59,6 +63,7 @@ private struct CatalogCell: View {
                 .frame(height: Constants.coverHeight)
                 .overlay {
                     KFImage(collection.coverURL)
+                        .downsampled(to: ImageLoading.TargetSize.cover)
                         .placeholder { SkeletonBlock(cornerRadius: 0) }
                         .cancelOnDisappear(true)
                         .resizable()

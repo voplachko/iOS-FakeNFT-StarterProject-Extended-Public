@@ -15,6 +15,10 @@ struct MyNftView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbarRole(.editor)
             .sortable(selection: $viewModel.sortOption, isEnabled: !viewModel.isEmpty)
+            .prefetchImages(
+                viewModel.sortedNfts.compactMap(\.images.first),
+                maxPointSize: ImageLoading.TargetSize.nftRow
+            )
             .loadErrorAlert(isPresented: $viewModel.isErrorPresented) {
                 await viewModel.load()
             }
@@ -84,6 +88,7 @@ private struct MyNftCell: View {
             Color.ypLightGrey
                 .overlay {
                     KFImage(nft.images.first)
+                        .downsampled(to: ImageLoading.TargetSize.nftRow)
                         .placeholder { SkeletonBlock(cornerRadius: 0) }
                         .cancelOnDisappear(true)
                         .resizable()

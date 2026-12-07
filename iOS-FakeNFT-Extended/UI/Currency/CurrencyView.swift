@@ -85,6 +85,7 @@ private struct CurrencyCell: View {
                 Color.ypBlackUniversal
                     .overlay {
                         KFImage(currency.imageURL)
+                            .downsampled(to: ImageLoading.TargetSize.currencyIcon)
                             .resizable()
                             .scaledToFit()
                     }

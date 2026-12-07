@@ -41,6 +41,7 @@ struct UserCardView: View {
     private var header: some View {
         HStack(spacing: Spacing.x4) {
             KFImage(viewModel.user.avatarURL)
+                .downsampled(to: ImageLoading.TargetSize.avatar)
                 .placeholder {
                     Image(systemName: "person.crop.circle.fill")
                         .resizable()

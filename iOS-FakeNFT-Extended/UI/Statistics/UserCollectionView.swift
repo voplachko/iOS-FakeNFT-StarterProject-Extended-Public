@@ -19,6 +19,10 @@ struct UserCollectionView: View {
                 NftDetailBridgeView(nftId: nft.id)
                     .ignoresSafeArea()
             }
+            .prefetchImages(
+                viewModel.slots.compactMap { $0.nft?.images.first },
+                maxPointSize: ImageLoading.TargetSize.nftGrid(for: dynamicTypeSize)
+            )
             .loadErrorAlert(isPresented: $viewModel.isErrorPresented) {
                 await viewModel.load()
             }

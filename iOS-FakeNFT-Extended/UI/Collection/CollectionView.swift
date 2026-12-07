@@ -46,6 +46,10 @@ struct CollectionView: View {
             NftDetailBridgeView(nftId: nft.id)
                 .ignoresSafeArea()
         }
+        .prefetchImages(
+            viewModel.nfts.compactMap(\.images.first),
+            maxPointSize: ImageLoading.TargetSize.nftGrid(for: dynamicTypeSize)
+        )
         .loadErrorAlert(isPresented: $viewModel.isErrorPresented) {
             await viewModel.load()
         }
@@ -130,6 +134,7 @@ private struct CollectionCover: View {
             Color.ypLightGrey
                 .overlay {
                     KFImage(url)
+                        .downsampled(to: ImageLoading.TargetSize.cover)
                         .placeholder { SkeletonBlock(cornerRadius: 0) }
                         .resizable()
                         .scaledToFill()

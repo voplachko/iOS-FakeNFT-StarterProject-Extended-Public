@@ -275,6 +275,7 @@ private struct ToastThumbnail: View {
         Color.ypLightGrey
             .overlay {
                 KFImage(url)
+                    .downsampled(to: ImageLoading.TargetSize.thumbnail)
                     .resizable()
                     .scaledToFill()
             }

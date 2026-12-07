@@ -204,6 +204,7 @@ struct ProfileEditView: View {
     private var avatarImage: some View {
         if let url = viewModel.avatarURL {
             KFImage(url)
+                .downsampled(to: ImageLoading.TargetSize.avatar)
                 .placeholder { AvatarPlaceholder() }
                 .resizable()
                 .scaledToFill()

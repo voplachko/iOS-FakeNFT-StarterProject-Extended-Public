@@ -146,4 +146,15 @@ final class NetworkModelsDecodingTests: XCTestCase {
         XCTAssertEqual(fromURL.authorName, "Dreamy Hamilton")
         XCTAssertEqual(plain.authorName, "John Doe")
     }
+
+    func testDuplicateNftIdsAreRemovedKeepingOrder() throws {
+        let json = """
+        {
+            "name": "orci maecenas", "cover": "", "description": "", "author": "Shawn Hardin",
+            "nfts": ["1fda", "db19", "db19", "1fda", "77aa"], "id": "014a"
+        }
+        """
+        let collection = try decode(NftCollection.self, json)
+        XCTAssertEqual(collection.nfts, ["1fda", "db19", "77aa"])
+    }
 }

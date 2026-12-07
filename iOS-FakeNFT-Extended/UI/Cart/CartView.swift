@@ -99,6 +99,7 @@ private struct CartCell: View {
             Color.ypLightGrey
                 .overlay {
                     KFImage(nft.images.first)
+                        .downsampled(to: ImageLoading.TargetSize.nftRow)
                         .placeholder { SkeletonBlock(cornerRadius: 0) }
                         .cancelOnDisappear(true)
                         .resizable()

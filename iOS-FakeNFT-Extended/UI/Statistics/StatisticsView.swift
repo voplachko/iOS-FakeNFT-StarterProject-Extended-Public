@@ -42,6 +42,10 @@ struct StatisticsView: View {
         .toolbarRole(.editor)
         .sortable(selection: $viewModel.sortOption)
         .refreshable { await viewModel.reload() }
+        .prefetchImages(
+            viewModel.users.compactMap(\.avatarURL),
+            maxPointSize: ImageLoading.TargetSize.smallAvatar
+        )
         .loadErrorAlert(isPresented: $viewModel.isErrorPresented) {
             await viewModel.retry()
         }
@@ -119,6 +123,7 @@ private struct Avatar: View {
 
     var body: some View {
         KFImage(url)
+            .downsampled(to: ImageLoading.TargetSize.smallAvatar)
             .placeholder {
                 Image(systemName: "person.crop.circle.fill")
                     .resizable()

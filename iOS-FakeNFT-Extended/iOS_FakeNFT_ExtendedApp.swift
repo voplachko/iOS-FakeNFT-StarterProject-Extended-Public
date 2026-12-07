@@ -9,6 +9,7 @@ struct iOS_FakeNFT_ExtendedApp: App {
     @State private var isSplashVisible = !Self.skipsSplash
 
     init() {
+        ImageLoading.configureCache()
         let assembly = Self.makeServicesAssembly()
         _servicesAssembly = State(initialValue: assembly)
         _userStore = State(initialValue: UserStore(

@@ -19,6 +19,10 @@ struct FavoritesView: View {
             .undoToast(item: $viewModel.undoItem) {
                 await viewModel.undoRemoval()
             }
+            .prefetchImages(
+                viewModel.nfts.compactMap(\.images.first),
+                maxPointSize: ImageLoading.TargetSize.favorite
+            )
             .loadErrorAlert(isPresented: $viewModel.isErrorPresented) {
                 await viewModel.load()
             }
@@ -85,6 +89,7 @@ private struct FavoriteCell: View {
             Color.ypLightGrey
                 .overlay {
                     KFImage(nft.images.first)
+                        .downsampled(to: ImageLoading.TargetSize.favorite)
                         .placeholder { SkeletonBlock(cornerRadius: 0) }
                         .cancelOnDisappear(true)
                         .resizable()

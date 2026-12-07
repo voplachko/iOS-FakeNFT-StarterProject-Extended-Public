@@ -25,7 +25,7 @@ extension User {
         avatar = try container.decodeIfPresent(String.self, forKey: .avatar) ?? ""
         description = try container.decodeIfPresent(String.self, forKey: .description) ?? ""
         website = try container.decodeIfPresent(String.self, forKey: .website) ?? ""
-        nfts = try container.decodeIfPresent([String].self, forKey: .nfts) ?? []
+        nfts = try container.decodeUniqueIds(forKey: .nfts)
 
         if let value = try? container.decode(Int.self, forKey: .rating) {
             rating = value

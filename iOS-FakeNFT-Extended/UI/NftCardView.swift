@@ -5,6 +5,7 @@ struct NftCardView: View {
     let nft: Nft
 
     @Environment(UserStore.self) private var userStore
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.x2) {
@@ -24,6 +25,7 @@ struct NftCardView: View {
             .aspectRatio(1, contentMode: .fit)
             .overlay {
                 KFImage(nft.images.first)
+                    .downsampled(to: ImageLoading.TargetSize.nftGrid(for: dynamicTypeSize))
                     .placeholder { SkeletonBlock(cornerRadius: 0) }
                     .cancelOnDisappear(true)
                     .resizable()
