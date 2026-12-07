@@ -46,9 +46,14 @@ final class ServicesAssembly {
 #if DEBUG
 enum LaunchArguments {
     static let uiTesting = "-ui-testing"
+    static let showOnboarding = "-show-onboarding"
 
     static var isUITesting: Bool {
         ProcessInfo.processInfo.arguments.contains(uiTesting)
+    }
+
+    static var showsOnboarding: Bool {
+        ProcessInfo.processInfo.arguments.contains(showOnboarding)
     }
 }
 

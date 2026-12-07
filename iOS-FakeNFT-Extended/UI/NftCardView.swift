@@ -6,6 +6,9 @@ struct NftCardView: View {
 
     @Environment(UserStore.self) private var userStore
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(CartFlightCoordinator.self) private var cartFlight: CartFlightCoordinator?
+    @State private var imageFrame: CGRect = .zero
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.x2) {
@@ -32,6 +35,11 @@ struct NftCardView: View {
                     .scaledToFill()
             }
             .clipShape(RoundedRectangle(cornerRadius: Radius.medium))
+            .onGeometryChange(for: CGRect.self) { proxy in
+                proxy.frame(in: .global)
+            } action: { frame in
+                imageFrame = frame
+            }
             .overlay(alignment: .topTrailing) {
                 LikeButton(nftId: nft.id)
             }
@@ -62,7 +70,7 @@ struct NftCardView: View {
     private var cartButton: some View {
         let isInCart = userStore.isInCart(nft.id)
         return Button {
-            userStore.toggleCart(nft.id)
+            toggleCart()
         } label: {
             CartIcon(isInCart: isInCart)
                 .frame(width: Constants.buttonSize, height: Constants.buttonSize)
@@ -73,6 +81,15 @@ struct NftCardView: View {
         .sensoryFeedback(.impact(weight: .light), trigger: isInCart)
         .accessibilityLabel(Text(NSLocalizedString(isInCart ? "Nft.removeFromCart" : "Nft.addToCart", comment: "")))
         .accessibilityIdentifier("nft.cart.\(nft.id)")
+    }
+}
+
+extension NftCardView {
+    private func toggleCart() {
+        let wasInCart = userStore.isInCart(nft.id)
+        userStore.toggleCart(nft.id)
+        guard !wasInCart, userStore.isInCart(nft.id), !reduceMotion else { return }
+        cartFlight?.launch(imageURL: nft.images.first, from: imageFrame)
     }
 }
 

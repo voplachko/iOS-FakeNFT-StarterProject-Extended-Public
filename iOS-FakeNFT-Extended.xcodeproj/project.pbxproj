@@ -16,6 +16,10 @@
 		F1A0B0C02E0A002300000002 /* UserCardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002300000001 /* UserCardViewModel.swift */; };
 		F1A0B0C02E0A002100000002 /* StatisticsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002100000001 /* StatisticsViewModel.swift */; };
 		F1A0B0C02E0A002900000002 /* ProfileViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002900000001 /* ProfileViewModel.swift */; };
+		F1A0B0C02E0A003500000006 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A003500000005 /* OnboardingView.swift */; };
+		F1A0B0C02E0A00350000000C /* OnboardingPageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A00350000000B /* OnboardingPageView.swift */; };
+		F1A0B0C02E0A003500000004 /* OnboardingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A003500000003 /* OnboardingViewModel.swift */; };
+		F1A0B0C02E0A003500000002 /* OnboardingPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A003500000001 /* OnboardingPage.swift */; };
 		F1A0B0C02E0A002900000018 /* FavoritesViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002900000017 /* FavoritesViewModelTests.swift */; };
 		F1A0B0C02E0A002900000016 /* FavoritesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002900000015 /* FavoritesView.swift */; };
 		F1A0B0C02E0A002900000014 /* FavoritesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002900000013 /* FavoritesViewModel.swift */; };
@@ -27,11 +31,13 @@
 		F1A0B0C02E0A002900000008 /* ProfileEditViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002900000007 /* ProfileEditViewModel.swift */; };
 		F1A0B0C02E0A002900000006 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002900000005 /* ProfileView.swift */; };
 		F1A0B0C02E0A002900000004 /* ProfileViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002900000003 /* ProfileViewModelTests.swift */; };
+		F1A0B0C02E0A003500000008 /* OnboardingViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A003500000007 /* OnboardingViewModelTests.swift */; };
 		F1A0B0C02E0A001F00000002 /* PaymentSuccessView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001F00000001 /* PaymentSuccessView.swift */; };
 		F1A0B0C02E0A001D00000002 /* CurrencyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001D00000001 /* CurrencyView.swift */; };
 		F1A0B0C02E0A001C00000002 /* CurrencyViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001C00000001 /* CurrencyViewModel.swift */; };
 		F1A0B0C02E0A001B00000002 /* CartDeleteConfirmation.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001B00000001 /* CartDeleteConfirmation.swift */; };
 		F1A0B0C02E0A001A00000002 /* CartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001A00000001 /* CartView.swift */; };
+		F1A0B0C02E0A003600000002 /* CartFlight.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A003600000001 /* CartFlight.swift */; };
 		F1A0B0C02E0A001900000002 /* CartViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001900000001 /* CartViewModel.swift */; };
 		F1A0B0C02E0A001500000002 /* CollectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001500000001 /* CollectionView.swift */; };
 		F1A0B0C02E0A001400000002 /* CollectionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001400000001 /* CollectionViewModel.swift */; };
@@ -41,6 +47,7 @@
 		F1A0B0C02E0A002100000004 /* StatisticsViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002100000003 /* StatisticsViewModelTests.swift */; };
 		F1A0B0C02E0A001C00000004 /* CurrencyViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001C00000003 /* CurrencyViewModelTests.swift */; };
 		F1A0B0C02E0A001900000004 /* CartViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001900000003 /* CartViewModelTests.swift */; };
+		F1A0B0C02E0A003600000004 /* CartFlightCoordinatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A003600000003 /* CartFlightCoordinatorTests.swift */; };
 		F1A0B0C02E0A002500000004 /* RouterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A002500000003 /* RouterTests.swift */; };
 		F1A0B0C02E0A0010000000D2 /* CatalogViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A0010000000D1 /* CatalogViewModelTests.swift */; };
 		F1A0B0C02E0A0010000000C2 /* SplashTimelineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A0010000000C1 /* SplashTimelineTests.swift */; };
@@ -70,6 +77,7 @@
 		ABC5E1702C31F5AF002B4068 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = ABC5E16F2C31F5AF002B4068 /* Assets.xcassets */; };
 		ABC5E1732C31F5AF002B4068 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = ABC5E1722C31F5AF002B4068 /* Preview Assets.xcassets */; };
 		ABC5E1872C31F5B0002B4068 /* PurchaseFlowUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC5E1862C31F5B0002B4068 /* PurchaseFlowUITests.swift */; };
+		F1A0B0C02E0A00350000000A /* OnboardingUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A003500000009 /* OnboardingUITests.swift */; };
 		F1A0B0C02E0A001200000002 /* ActionSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001200000001 /* ActionSheet.swift */; };
 		F1A0B0C02E0A000B00000004 /* SortDialog.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A000B00000003 /* SortDialog.swift */; };
 		ABC5E1972C31F656002B4068 /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC5E1962C31F656002B4068 /* Colors.swift */; };
@@ -168,6 +176,10 @@
 
 /* Begin PBXFileReference section */
 		F1A0B0C02E0A002900000001 /* ProfileViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewModel.swift; sourceTree = "<group>"; };
+		F1A0B0C02E0A003500000005 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		F1A0B0C02E0A00350000000B /* OnboardingPageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingPageView.swift; sourceTree = "<group>"; };
+		F1A0B0C02E0A003500000003 /* OnboardingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingViewModel.swift; sourceTree = "<group>"; };
+		F1A0B0C02E0A003500000001 /* OnboardingPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingPage.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A002900000017 /* FavoritesViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesViewModelTests.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A002900000015 /* FavoritesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesView.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A002900000013 /* FavoritesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesViewModel.swift; sourceTree = "<group>"; };
@@ -179,6 +191,7 @@
 		F1A0B0C02E0A002900000007 /* ProfileEditViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileEditViewModel.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A002900000005 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A002900000003 /* ProfileViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewModelTests.swift; sourceTree = "<group>"; };
+		F1A0B0C02E0A003500000007 /* OnboardingViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingViewModelTests.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A002500000001 /* AppRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRoute.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A002F00000001 /* ZoomTransition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZoomTransition.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A002400000003 /* UserCollectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserCollectionView.swift; sourceTree = "<group>"; };
@@ -192,6 +205,7 @@
 		F1A0B0C02E0A001C00000001 /* CurrencyViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrencyViewModel.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A001B00000001 /* CartDeleteConfirmation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartDeleteConfirmation.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A001A00000001 /* CartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartView.swift; sourceTree = "<group>"; };
+		F1A0B0C02E0A003600000001 /* CartFlight.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartFlight.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A001900000001 /* CartViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartViewModel.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A001500000001 /* CollectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CollectionView.swift"; sourceTree = "<group>"; };
 		F1A0B0C02E0A001400000001 /* CollectionViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionViewModel.swift; sourceTree = "<group>"; };
@@ -201,6 +215,7 @@
 		F1A0B0C02E0A002100000003 /* StatisticsViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsViewModelTests.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A001C00000003 /* CurrencyViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrencyViewModelTests.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A001900000003 /* CartViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartViewModelTests.swift; sourceTree = "<group>"; };
+		F1A0B0C02E0A003600000003 /* CartFlightCoordinatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartFlightCoordinatorTests.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A002500000003 /* RouterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouterTests.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A0010000000D1 /* CatalogViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogViewModelTests.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A0010000000C1 /* SplashTimelineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashTimelineTests.swift; sourceTree = "<group>"; };
@@ -233,6 +248,7 @@
 		ABC5E1782C31F5B0002B4068 /* iOS-FakeNFT-ExtendedTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "iOS-FakeNFT-ExtendedTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		ABC5E1822C31F5B0002B4068 /* iOS-FakeNFT-ExtendedUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "iOS-FakeNFT-ExtendedUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		ABC5E1862C31F5B0002B4068 /* PurchaseFlowUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseFlowUITests.swift; sourceTree = "<group>"; };
+		F1A0B0C02E0A003500000009 /* OnboardingUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingUITests.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A001200000001 /* ActionSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionSheet.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A000B00000003 /* SortDialog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SortDialog.swift; sourceTree = "<group>"; };
 		ABC5E1962C31F656002B4068 /* Colors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Colors.swift; sourceTree = "<group>"; };
@@ -346,6 +362,17 @@
 			path = Navigation;
 			sourceTree = "<group>";
 		};
+		F1A0B0C02E0A003500000000 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				F1A0B0C02E0A003500000001 /* OnboardingPage.swift */,
+				F1A0B0C02E0A003500000003 /* OnboardingViewModel.swift */,
+				F1A0B0C02E0A003500000005 /* OnboardingView.swift */,
+				F1A0B0C02E0A00350000000B /* OnboardingPageView.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
 		F1A0B0C02E0A002900000000 /* Profile */ = {
 			isa = PBXGroup;
 			children = (
@@ -389,6 +416,7 @@
 			children = (
 				F1A0B0C02E0A001B00000001 /* CartDeleteConfirmation.swift */,
 				F1A0B0C02E0A001A00000001 /* CartView.swift */,
+				F1A0B0C02E0A003600000001 /* CartFlight.swift */,
 				F1A0B0C02E0A001900000001 /* CartViewModel.swift */,
 			);
 			path = Cart;
@@ -460,9 +488,11 @@
 			children = (
 				F1A0B0C02E0A0010000000C1 /* SplashTimelineTests.swift */,
 				F1A0B0C02E0A001900000003 /* CartViewModelTests.swift */,
+				F1A0B0C02E0A003600000003 /* CartFlightCoordinatorTests.swift */,
 				F1A0B0C02E0A001C00000003 /* CurrencyViewModelTests.swift */,
 				F1A0B0C02E0A002100000003 /* StatisticsViewModelTests.swift */,
 				F1A0B0C02E0A002900000003 /* ProfileViewModelTests.swift */,
+				F1A0B0C02E0A003500000007 /* OnboardingViewModelTests.swift */,
 				F1A0B0C02E0A002900000017 /* FavoritesViewModelTests.swift */,
 				F1A0B0C02E0A00290000000F /* MyNftViewModelTests.swift */,
 				F1A0B0C02E0A00290000000B /* ProfileEditViewModelTests.swift */,
@@ -576,6 +606,7 @@
 			isa = PBXGroup;
 			children = (
 				ABC5E1862C31F5B0002B4068 /* PurchaseFlowUITests.swift */,
+				F1A0B0C02E0A003500000009 /* OnboardingUITests.swift */,
 			);
 			path = "iOS-FakeNFT-ExtendedUITests";
 			sourceTree = "<group>";
@@ -688,6 +719,7 @@
 				F1A0B0C02E0A002500000000 /* Navigation */,
 				F1A0B0C02E0A002100000000 /* Statistics */,
 				F1A0B0C02E0A002900000000 /* Profile */,
+				F1A0B0C02E0A003500000000 /* Onboarding */,
 				F1A0B0C02E0A001C00000000 /* Currency */,
 				F1A0B0C02E0A001900000000 /* Cart */,
 				F1A0B0C02E0A001400000000 /* Collection */,
@@ -901,6 +933,10 @@
 				F1A0B0C02E0A002F00000002 /* ZoomTransition.swift in Sources */,
 				F1A0B0C02E0A002100000002 /* StatisticsViewModel.swift in Sources */,
 				F1A0B0C02E0A002900000002 /* ProfileViewModel.swift in Sources */,
+				F1A0B0C02E0A003500000006 /* OnboardingView.swift in Sources */,
+				F1A0B0C02E0A00350000000C /* OnboardingPageView.swift in Sources */,
+				F1A0B0C02E0A003500000004 /* OnboardingViewModel.swift in Sources */,
+				F1A0B0C02E0A003500000002 /* OnboardingPage.swift in Sources */,
 				F1A0B0C02E0A002900000016 /* FavoritesView.swift in Sources */,
 				F1A0B0C02E0A002900000014 /* FavoritesViewModel.swift in Sources */,
 				F1A0B0C02E0A002900000012 /* MyNftView.swift in Sources */,
@@ -918,6 +954,7 @@
 				F1A0B0C02E0A001F00000002 /* PaymentSuccessView.swift in Sources */,
 				F1A0B0C02E0A001900000002 /* CartViewModel.swift in Sources */,
 				F1A0B0C02E0A001A00000002 /* CartView.swift in Sources */,
+				F1A0B0C02E0A003600000002 /* CartFlight.swift in Sources */,
 				F1A0B0C02E0A001B00000002 /* CartDeleteConfirmation.swift in Sources */,
 				F1A0B0C02E0A001400000002 /* CollectionViewModel.swift in Sources */,
 				F1A0B0C02E0A001500000002 /* CollectionView.swift in Sources */,
@@ -1020,9 +1057,11 @@
 				F1A0B0C02E0A0010000000D2 /* CatalogViewModelTests.swift in Sources */,
 				F1A0B0C02E0A002500000004 /* RouterTests.swift in Sources */,
 				F1A0B0C02E0A001900000004 /* CartViewModelTests.swift in Sources */,
+				F1A0B0C02E0A003600000004 /* CartFlightCoordinatorTests.swift in Sources */,
 				F1A0B0C02E0A001C00000004 /* CurrencyViewModelTests.swift in Sources */,
 				F1A0B0C02E0A002100000004 /* StatisticsViewModelTests.swift in Sources */,
 				F1A0B0C02E0A002900000004 /* ProfileViewModelTests.swift in Sources */,
+				F1A0B0C02E0A003500000008 /* OnboardingViewModelTests.swift in Sources */,
 				F1A0B0C02E0A002900000018 /* FavoritesViewModelTests.swift in Sources */,
 				F1A0B0C02E0A002900000010 /* MyNftViewModelTests.swift in Sources */,
 				F1A0B0C02E0A00290000000C /* ProfileEditViewModelTests.swift in Sources */,
@@ -1037,6 +1076,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				ABC5E1872C31F5B0002B4068 /* PurchaseFlowUITests.swift in Sources */,
+				F1A0B0C02E0A00350000000A /* OnboardingUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -54,6 +54,7 @@ jobs:
             -destination "id=${{ steps.simulator.outputs.udid }}" \
             -only-testing:iOS-FakeNFT-ExtendedTests \
             -only-testing:iOS-FakeNFT-ExtendedUITests/PurchaseFlowUITests \
+            -only-testing:iOS-FakeNFT-ExtendedUITests/OnboardingUITests \
             -resultBundlePath TestResults.xcresult \
             -skipPackagePluginValidation \
             CODE_SIGNING_ALLOWED=NO \

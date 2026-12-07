@@ -3,6 +3,7 @@ import UIKit
 
 enum YPFont {
     case bold34
+    case bold32
     case bold22
     case bold17
     case regular17
@@ -13,6 +14,7 @@ enum YPFont {
     var size: CGFloat {
         switch self {
         case .bold34: 34
+        case .bold32: 32
         case .bold22: 22
         case .bold17, .regular17: 17
         case .regular15: 15
@@ -23,7 +25,7 @@ enum YPFont {
 
     var weight: Font.Weight {
         switch self {
-        case .bold34, .bold22, .bold17: .bold
+        case .bold34, .bold32, .bold22, .bold17: .bold
         case .regular17, .regular15, .regular13: .regular
         case .medium10: .medium
         }
@@ -31,7 +33,7 @@ enum YPFont {
 
     var textStyle: Font.TextStyle {
         switch self {
-        case .bold34: .largeTitle
+        case .bold34, .bold32: .largeTitle
         case .bold22: .title2
         case .bold17: .headline
         case .regular17: .body
