@@ -66,6 +66,15 @@ struct NetworkLogger: Sendable {
         #endif
     }
 
+    func logRetry(
+        _ request: URLRequest,
+        retry: Int,
+        of maxRetries: Int,
+        delay: Duration
+    ) {
+        debug("↻ RETRY \(retry)/\(maxRetries) in \(milliseconds(delay)) · \(requestLine(request))")
+    }
+
     private func debug(_ message: String) {
         #if DEBUG
         AppLog.network.debug("\(message, privacy: .public)")

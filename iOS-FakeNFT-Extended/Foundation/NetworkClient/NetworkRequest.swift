@@ -12,10 +12,12 @@ protocol NetworkRequest: Sendable {
     var httpMethod: HttpMethod { get }
     var dto: Encodable? { get }
     var formFields: [String: FormValue]? { get }
+    var isRetryable: Bool { get }
 }
 
 extension NetworkRequest {
     var httpMethod: HttpMethod { .get }
     var dto: Encodable? { nil }
     var formFields: [String: FormValue]? { nil }
+    var isRetryable: Bool { httpMethod == .get }
 }

@@ -56,6 +56,7 @@
 		F1A0B0C02E0A001000000052 /* PriceFormattingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001000000051 /* PriceFormattingTests.swift */; };
 		F1A0B0C02E0A001300000004 /* NetworkLoggerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001300000003 /* NetworkLoggerTests.swift */; };
 		F1A0B0C02E0A001000000042 /* FormURLEncoderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001000000041 /* FormURLEncoderTests.swift */; };
+		F1A0B0C02E0A003400000004 /* NetworkClientRetryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A003400000003 /* NetworkClientRetryTests.swift */; };
 		F1A0B0C02E0A001800000006 /* NftSlotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001800000005 /* NftSlotTests.swift */; };
 		F1A0B0C02E0A001000000032 /* NetworkModelsDecodingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001000000031 /* NetworkModelsDecodingTests.swift */; };
 		F1A0B0C02E0A001000000022 /* ServiceStubs.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001000000021 /* ServiceStubs.swift */; };
@@ -115,6 +116,7 @@
 		F1A0B0C02E0A003300000002 /* Array+Uniqued.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A003300000001 /* Array+Uniqued.swift */; };
 		F1A0B0C02E0A001300000002 /* NetworkLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001300000001 /* NetworkLogger.swift */; };
 		F1A0B0C02E0A000300000002 /* FormURLEncoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A000300000001 /* FormURLEncoder.swift */; };
+		F1A0B0C02E0A003400000002 /* RetryPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A003400000001 /* RetryPolicy.swift */; };
 		F1A0B0C02E0A000300000004 /* ProfileUpdate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A000300000003 /* ProfileUpdate.swift */; };
 		F1A0B0C02E0A000400000002 /* ProfileService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A000400000001 /* ProfileService.swift */; };
 		F1A0B0C02E0A000400000004 /* ProfileRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A000400000003 /* ProfileRequests.swift */; };
@@ -214,6 +216,7 @@
 		F1A0B0C02E0A001000000051 /* PriceFormattingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PriceFormattingTests.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A001300000003 /* NetworkLoggerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkLoggerTests.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A001000000041 /* FormURLEncoderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormURLEncoderTests.swift; sourceTree = "<group>"; };
+		F1A0B0C02E0A003400000003 /* NetworkClientRetryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkClientRetryTests.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A001800000005 /* NftSlotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NftSlotTests.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A001000000031 /* NetworkModelsDecodingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkModelsDecodingTests.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A001000000021 /* ServiceStubs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServiceStubs.swift; sourceTree = "<group>"; };
@@ -274,6 +277,7 @@
 		F1A0B0C02E0A003300000001 /* Array+Uniqued.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Array+Uniqued.swift"; sourceTree = "<group>"; };
 		F1A0B0C02E0A001300000001 /* NetworkLogger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkLogger.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A000300000001 /* FormURLEncoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormURLEncoder.swift; sourceTree = "<group>"; };
+		F1A0B0C02E0A003400000001 /* RetryPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RetryPolicy.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A000300000003 /* ProfileUpdate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileUpdate.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A000400000001 /* ProfileService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileService.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A000400000003 /* ProfileRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileRequests.swift; sourceTree = "<group>"; };
@@ -421,6 +425,7 @@
 			isa = PBXGroup;
 			children = (
 				F1A0B0C02E0A001000000041 /* FormURLEncoderTests.swift */,
+				F1A0B0C02E0A003400000003 /* NetworkClientRetryTests.swift */,
 				F1A0B0C02E0A001300000003 /* NetworkLoggerTests.swift */,
 			);
 			path = Network;
@@ -640,6 +645,7 @@
 				ABC5E1A32C31F800002B4068 /* NetworkClient.swift */,
 				ABC5E1A52C31F815002B4068 /* NetworkRequest.swift */,
 				F1A0B0C02E0A000300000001 /* FormURLEncoder.swift */,
+				F1A0B0C02E0A003400000001 /* RetryPolicy.swift */,
 				F1A0B0C02E0A001300000001 /* NetworkLogger.swift */,
 			);
 			path = NetworkClient;
@@ -926,6 +932,7 @@
 				ABC5E1E42C32055B002B4068 /* ErrorView.swift in Sources */,
 				ABC5E1A62C31F815002B4068 /* NetworkRequest.swift in Sources */,
 				F1A0B0C02E0A000300000002 /* FormURLEncoder.swift in Sources */,
+				F1A0B0C02E0A003400000002 /* RetryPolicy.swift in Sources */,
 				F1A0B0C02E0A001300000002 /* NetworkLogger.swift in Sources */,
 				ABC5E1D52C320446002B4068 /* NftDetailInput.swift in Sources */,
 				ABC5E16E2C31F5AF002B4068 /* ContentView.swift in Sources */,
@@ -997,6 +1004,7 @@
 				F1A0B0C02E0A001000000032 /* NetworkModelsDecodingTests.swift in Sources */,
 				F1A0B0C02E0A001800000006 /* NftSlotTests.swift in Sources */,
 				F1A0B0C02E0A001000000042 /* FormURLEncoderTests.swift in Sources */,
+				F1A0B0C02E0A003400000004 /* NetworkClientRetryTests.swift in Sources */,
 				F1A0B0C02E0A001300000004 /* NetworkLoggerTests.swift in Sources */,
 				F1A0B0C02E0A001000000052 /* PriceFormattingTests.swift in Sources */,
 				F1A0B0C02E0A001000000062 /* SortOptionsTests.swift in Sources */,
