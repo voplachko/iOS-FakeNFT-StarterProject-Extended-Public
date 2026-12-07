@@ -3,6 +3,7 @@ import SwiftUI
 
 struct CurrencyView: View {
     @State private var viewModel: CurrencyViewModel
+    @State private var isSuccessCoverPresented = false
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     private let onPaymentFinished: () -> Void
 
@@ -53,10 +54,15 @@ struct CurrencyView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbarRole(.editor)
         .sensoryFeedback(.selection, trigger: viewModel.selectedCurrencyId)
-        .fullScreenCover(isPresented: $viewModel.isSuccessPresented, onDismiss: onPaymentFinished) {
-            PaymentSuccessView {
-                viewModel.isSuccessPresented = false
+        .onChange(of: viewModel.isSuccessPresented) { _, isPresented in
+            guard isPresented else { return }
+            withoutAnimation {
+                isSuccessCoverPresented = true
             }
+        }
+        .fullScreenCover(isPresented: $isSuccessCoverPresented) {
+            PaymentSuccessView(onBackToCart: finishPayment)
+                .presentationBackground(.clear)
         }
         .loadErrorAlert(isPresented: $viewModel.isLoadErrorPresented) {
             await viewModel.load()
@@ -65,6 +71,20 @@ struct CurrencyView: View {
             await viewModel.retryPayment()
         }
         .task { await viewModel.loadIfNeeded() }
+    }
+
+    private func finishPayment() {
+        withoutAnimation {
+            isSuccessCoverPresented = false
+            viewModel.isSuccessPresented = false
+            onPaymentFinished()
+        }
+    }
+
+    private func withoutAnimation(_ changes: () -> Void) {
+        var transaction = Transaction()
+        transaction.disablesAnimations = true
+        withTransaction(transaction, changes)
     }
 
     private var isSkeletonVisible: Bool {

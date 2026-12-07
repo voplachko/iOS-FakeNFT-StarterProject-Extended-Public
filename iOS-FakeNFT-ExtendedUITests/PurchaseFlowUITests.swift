@@ -32,7 +32,11 @@ final class PurchaseFlowUITests: XCTestCase {
             element("payment.success").waitForExistence(timeout: Timeout.loading),
             "Показан экран успешной оплаты"
         )
-        element("payment.backToCart").tap()
+        let backToCart = element("payment.backToCart")
+        let isReady = NSPredicate(format: "isEnabled == true AND isHittable == true")
+        expectation(for: isReady, evaluatedWith: backToCart)
+        waitForExpectations(timeout: Timeout.interaction)
+        backToCart.tap()
 
         XCTAssertTrue(
             element("emptyState").waitForExistence(timeout: Timeout.interaction),
