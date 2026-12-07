@@ -55,6 +55,7 @@ jobs:
             -only-testing:iOS-FakeNFT-ExtendedTests \
             -only-testing:iOS-FakeNFT-ExtendedUITests/PurchaseFlowUITests \
             -only-testing:iOS-FakeNFT-ExtendedUITests/OnboardingUITests \
+            -only-testing:iOS-FakeNFT-ExtendedUITests/LocalizationUITests \
             -resultBundlePath TestResults.xcresult \
             -skipPackagePluginValidation \
             CODE_SIGNING_ALLOWED=NO \

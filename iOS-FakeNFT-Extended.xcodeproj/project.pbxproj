@@ -77,6 +77,7 @@
 		ABC5E1702C31F5AF002B4068 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = ABC5E16F2C31F5AF002B4068 /* Assets.xcassets */; };
 		ABC5E1732C31F5AF002B4068 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = ABC5E1722C31F5AF002B4068 /* Preview Assets.xcassets */; };
 		ABC5E1872C31F5B0002B4068 /* PurchaseFlowUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC5E1862C31F5B0002B4068 /* PurchaseFlowUITests.swift */; };
+		F1A0B0C02E0A003700000002 /* LocalizationUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A003700000001 /* LocalizationUITests.swift */; };
 		F1A0B0C02E0A00350000000A /* OnboardingUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A003500000009 /* OnboardingUITests.swift */; };
 		F1A0B0C02E0A001200000002 /* ActionSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A001200000001 /* ActionSheet.swift */; };
 		F1A0B0C02E0A000B00000004 /* SortDialog.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A0B0C02E0A000B00000003 /* SortDialog.swift */; };
@@ -248,6 +249,7 @@
 		ABC5E1782C31F5B0002B4068 /* iOS-FakeNFT-ExtendedTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "iOS-FakeNFT-ExtendedTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		ABC5E1822C31F5B0002B4068 /* iOS-FakeNFT-ExtendedUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "iOS-FakeNFT-ExtendedUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		ABC5E1862C31F5B0002B4068 /* PurchaseFlowUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseFlowUITests.swift; sourceTree = "<group>"; };
+		F1A0B0C02E0A003700000001 /* LocalizationUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizationUITests.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A003500000009 /* OnboardingUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingUITests.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A001200000001 /* ActionSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionSheet.swift; sourceTree = "<group>"; };
 		F1A0B0C02E0A000B00000003 /* SortDialog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SortDialog.swift; sourceTree = "<group>"; };
@@ -606,6 +608,7 @@
 			isa = PBXGroup;
 			children = (
 				ABC5E1862C31F5B0002B4068 /* PurchaseFlowUITests.swift */,
+				F1A0B0C02E0A003700000001 /* LocalizationUITests.swift */,
 				F1A0B0C02E0A003500000009 /* OnboardingUITests.swift */,
 			);
 			path = "iOS-FakeNFT-ExtendedUITests";
@@ -1076,6 +1079,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				ABC5E1872C31F5B0002B4068 /* PurchaseFlowUITests.swift in Sources */,
+				F1A0B0C02E0A003700000002 /* LocalizationUITests.swift in Sources */,
 				F1A0B0C02E0A00350000000A /* OnboardingUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1226,6 +1230,7 @@
 				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = FakeNFT;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
@@ -1255,6 +1260,7 @@
 				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = FakeNFT;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;

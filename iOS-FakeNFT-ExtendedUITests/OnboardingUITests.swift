@@ -6,7 +6,7 @@ final class OnboardingUITests: XCTestCase {
     override func setUpWithError() throws {
         continueAfterFailure = false
         app = XCUIApplication()
-        app.launchArguments = ["-ui-testing", "-show-onboarding"]
+        app.launchArguments = ["-ui-testing", "-show-onboarding", "-AppleLanguages", "(ru)", "-AppleLocale", "ru_RU"]
         app.launch()
     }
 

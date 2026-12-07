@@ -271,14 +271,14 @@ private struct ProfileEditField: View {
 
             HStack(alignment: .center, spacing: Spacing.x2) {
                 TextField(
-                    "",
                     text: $text,
                     axis: isMultiline ? .vertical : .horizontal
-                )
+                ) {
+                    Text(title)
+                }
                 .ypFont(.regular17)
                 .foregroundStyle(.ypBlack)
                 .tint(.ypBlue)
-                .accessibilityLabel(Text(title))
 
                 if isFocused && !isMultiline && !text.isEmpty {
                     clearButton
