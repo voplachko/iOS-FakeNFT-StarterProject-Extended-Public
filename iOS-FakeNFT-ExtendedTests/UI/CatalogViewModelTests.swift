@@ -46,7 +46,6 @@ final class CatalogViewModelTests: XCTestCase {
         viewModel.sortOption = .name
 
         XCTAssertEqual(viewModel.sortedCollections.map(\.name), ["Blue", "Green", "Peach"])
-        // «Перезапуск»: новая ViewModel читает выбор из того же хранилища.
         let restored = CatalogViewModel(service: CollectionsServiceMock(), defaults: defaults)
         XCTAssertEqual(restored.sortOption, .name)
     }

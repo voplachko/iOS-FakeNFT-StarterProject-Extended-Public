@@ -3,7 +3,6 @@ import XCTest
 
 struct StubError: Error {}
 
-/// Профиль, который умеет падать на PUT.
 struct ProfileUpdateCall: Equatable {
     let name: String?
     let description: String?

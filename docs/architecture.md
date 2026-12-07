@@ -356,6 +356,28 @@ iOS-FakeNFT-Extended/
 `iOS-FakeNFT-ExtendedTests/` повторяет структуру приложения (`Models`, `Network`, `Foundation`, `Services`, `UI`);
 общие заглушки — в `TestDoubles/`.
 
+## CI и линтер
+
+На каждый PR и пуш в `main`, `develop`, `feature/fakenft` запускается GitHub Actions (`.github/workflows/ci.yml`),
+две задачи параллельно:
+- **SwiftLint** — Docker-образ `ghcr.io/realm/swiftlint:0.65.1` на Ubuntu, `--strict` (любое предупреждение
+  валит проверку), замечания появляются прямо в диффе PR.
+- **Build & Unit Tests** — `macos-26` с Xcode 26, сборка и юнит-тесты на первом доступном симуляторе iPhone
+  с самой новой iOS. UI-тесты шаблона не запускаются (`-only-testing`). Если тесты упали, к запуску
+  прикладывается `TestResults.xcresult` — его можно открыть в Xcode.
+
+Для сборки на CI в репозитории лежит общая схема `iOS-FakeNFT-Extended` (`xcshareddata/xcschemes`): раньше схема
+была только локальной (`xcuserdata` в `.gitignore`).
+
+Правила `.swiftlint.yml`:
+- стандартные правила SwiftLint + длина строки 120 (ссылки не считаются), тело функции до 60 строк;
+- правила ревьюера как пользовательские: без комментариев кроме `// MARK:`, функция с 3+ параметрами —
+  каждый параметр на своей строке, без GCD (`DispatchQueue` и т.п.);
+- исключения: код шаблона наставника (`UI/NftDetails`, UI-тесты); короткие имена в формулах заставки
+  (`t`, `p`, `dt`) и токены отступов `x1…x12`.
+
+Локально: `brew install swiftlint`, затем `swiftlint` в корне репозитория.
+
 ## Токен
 
 `RequestConstants.token` в репозитории пустой. Локально токен вставляется в `RequestConstants.swift`,

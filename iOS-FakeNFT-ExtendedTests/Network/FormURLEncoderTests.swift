@@ -1,7 +1,6 @@
 import XCTest
 @testable import iOS_FakeNFT_Extended
 
-/// Проверка сборки тела x-www-form-urlencoded.
 final class FormURLEncoderTests: XCTestCase {
     func testArrayAsRepeatedKeys() {
         let encoder = FormURLEncoder(arrayEncoding: .repeatedKeys)
@@ -21,7 +20,8 @@ final class FormURLEncoderTests: XCTestCase {
         let query = FormURLEncoder().query(["name": .string("Студент Практикум & co=1+2")])
         XCTAssertEqual(
             query,
-            "name=%D0%A1%D1%82%D1%83%D0%B4%D0%B5%D0%BD%D1%82%20%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D1%83%D0%BC%20%26%20co%3D1%2B2"
+            "name=%D0%A1%D1%82%D1%83%D0%B4%D0%B5%D0%BD%D1%82%20"
+                + "%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D1%83%D0%BC%20%26%20co%3D1%2B2"
         )
     }
 

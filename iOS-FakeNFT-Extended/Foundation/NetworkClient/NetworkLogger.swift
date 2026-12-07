@@ -93,7 +93,8 @@ struct NetworkLogger: Sendable {
         let status = HTTPURLResponse.localizedString(forStatusCode: response.statusCode)
         var lines = [
             requestLine(request),
-            "Status: \(isSuccess ? "✅" : "❌") \(response.statusCode) \(status) · \(milliseconds(duration)) · \(byteCount(data.count))"
+            "Status: \(isSuccess ? "✅" : "❌") \(response.statusCode) \(status)"
+                + " · \(milliseconds(duration)) · \(byteCount(data.count))"
         ]
         lines += section("Body", data.isEmpty ? ["(пусто)"] : bodyLines(data))
         return frame(title: "RESPONSE #\(id)", lines: lines)
@@ -109,7 +110,8 @@ struct NetworkLogger: Sendable {
         lines.append("❌ \(error.localizedDescription)")
         if let urlError = error as? URLError {
             lines.append("URLError code: \(urlError.code.rawValue)")
-            if urlError.code == .notConnectedToInternet || urlError.code == .cannotFindHost || urlError.code == .timedOut {
+            let offlineCodes: [URLError.Code] = [.notConnectedToInternet, .cannotFindHost, .timedOut]
+            if offlineCodes.contains(urlError.code) {
                 lines.append("Подсказка: сервер доступен только через VPN")
             }
         }
@@ -170,7 +172,7 @@ struct NetworkLogger: Sendable {
     }
 
     private func bodyLines(_ data: Data) -> [String] {
-        truncate(Self.prettyJSON(data) ?? String(decoding: data, as: UTF8.self))
+        truncate(Self.prettyJSON(data) ?? String(bytes: data, encoding: .utf8) ?? "<\(data.count) bytes>")
             .components(separatedBy: "\n")
     }
 

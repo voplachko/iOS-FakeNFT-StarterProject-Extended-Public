@@ -9,7 +9,11 @@ private actor OverlappingUsersService: UsersService {
         self.pages = pages
     }
 
-    func loadUsers(page: Int, size: Int, sortBy: SortQuery?) async throws -> [User] {
+    func loadUsers(
+        page: Int,
+        size: Int,
+        sortBy: SortQuery?
+    ) async throws -> [User] {
         requestedPages.append(page)
         return page < pages.count ? pages[page] : []
     }

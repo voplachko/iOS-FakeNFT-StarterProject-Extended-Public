@@ -49,7 +49,12 @@ final class UsersServiceTests: XCTestCase {
     }
 
     func testLoadUserById() async throws {
-        let json = #"{"name": "Alex", "avatar": "", "description": "", "website": "", "nfts": [], "rating": "51", "id": "a"}"#
+        let json = """
+        {
+            "name": "Alex", "avatar": "", "description": "", "website": "",
+            "nfts": [], "rating": "51", "id": "a"
+        }
+        """
         let client = RoutingNetworkClientStub(routes: ["/api/v1/users/a": json])
 
         let user = try await UsersServiceImpl(networkClient: client).loadUser(id: "a")

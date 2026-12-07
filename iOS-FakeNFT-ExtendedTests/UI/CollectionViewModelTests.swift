@@ -110,4 +110,3 @@ final class CollectionViewModelTests: XCTestCase {
         XCTAssertTrue(viewModel.isErrorPresented)
     }
 }
-

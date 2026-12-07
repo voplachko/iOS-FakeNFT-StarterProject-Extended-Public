@@ -1,7 +1,6 @@
 import XCTest
 @testable import iOS_FakeNFT_Extended
 
-/// Проверка декодирования сетевых моделей на JSON из API.html.
 final class NetworkModelsDecodingTests: XCTestCase {
     private let decoder = JSONDecoder()
 
@@ -89,7 +88,12 @@ final class NetworkModelsDecodingTests: XCTestCase {
 
     func testCurrencyDecoding() throws {
         let json = """
-        [{"title": "Bitcoin", "name": "BTC", "image": "https://code.s3.yandex.net/Mobile/iOS/Currencies/Bitcoin_(BTC).png", "id": "1"}]
+        [{
+            "title": "Bitcoin",
+            "name": "BTC",
+            "image": "https://code.s3.yandex.net/Mobile/iOS/Currencies/Bitcoin_(BTC).png",
+            "id": "1"
+        }]
         """
         let currencies = try decode([Currency].self, json)
         XCTAssertEqual(currencies[0].title, "Bitcoin")

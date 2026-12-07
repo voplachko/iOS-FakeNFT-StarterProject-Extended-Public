@@ -37,7 +37,8 @@ extension NftCollection {
             name: "Peach",
             cover: "https://code.s3.yandex.net/Mobile/iOS/NFT/Обложки_коллекций/Peach.png",
             nfts: ["1", "2", "3"],
-            description: "Персиковый — как облака над закатным солнцем в океане. В этой коллекции совмещены трогательная нежность и живая игривость сказочных зефирных зверей.",
+            description: "Персиковый — как облака над закатным солнцем в океане. "
+                + "В этой коллекции совмещены трогательная нежность и живая игривость сказочных зефирных зверей.",
             author: "John Doe",
             website: "https://practicum.yandex.ru/ios-developer"
         ),

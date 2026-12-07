@@ -7,7 +7,10 @@ final class NetworkLoggerTests: XCTestCase {
 
     func testShortPath() {
         XCTAssertEqual(NetworkLogger.shortPath(URL(string: "https://host.net/api/v1/profile/1")), "v1/profile/1")
-        XCTAssertEqual(NetworkLogger.shortPath(URL(string: "https://host.net/api/v1/nft?page=1&size=10")), "v1/nft?page=1&size=10")
+        XCTAssertEqual(
+            NetworkLogger.shortPath(URL(string: "https://host.net/api/v1/nft?page=1&size=10")),
+            "v1/nft?page=1&size=10"
+        )
         XCTAssertEqual(NetworkLogger.shortPath(URL(string: "https://host.net/other")), "other")
     }
 
@@ -47,7 +50,13 @@ final class NetworkLoggerTests: XCTestCase {
         let response = try XCTUnwrap(HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil, headerFields: nil))
         let data = Data(#"{"name":"Имя","likes":["1"]}"#.utf8)
 
-        let text = logger.formatResponse(response, data: data, request: URLRequest(url: url), id: 3, duration: .milliseconds(352))
+        let text = logger.formatResponse(
+            response,
+            data: data,
+            request: URLRequest(url: url),
+            id: 3,
+            duration: .milliseconds(352)
+        )
 
         XCTAssertTrue(text.contains("RESPONSE #3"))
         XCTAssertTrue(text.contains("✅ 200"))
@@ -65,12 +74,23 @@ final class NetworkLoggerTests: XCTestCase {
     func testLongBodyIsTruncated() throws {
         let response = try XCTUnwrap(HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil, headerFields: nil))
         let short = NetworkLogger(maxBodyLength: 10)
-        let text = short.formatResponse(response, data: Data(String(repeating: "a", count: 50).utf8), request: URLRequest(url: url), id: 1, duration: .zero)
+        let text = short.formatResponse(
+            response,
+            data: Data(String(repeating: "a", count: 50).utf8),
+            request: URLRequest(url: url),
+            id: 1,
+            duration: .zero
+        )
         XCTAssertTrue(text.contains("ещё 40 символов"))
     }
 
     func testOfflineErrorHintsAboutVPN() {
-        let text = logger.formatError(URLError(.notConnectedToInternet), request: URLRequest(url: url), id: 2, duration: .zero)
+        let text = logger.formatError(
+            URLError(.notConnectedToInternet),
+            request: URLRequest(url: url),
+            id: 2,
+            duration: .zero
+        )
         XCTAssertTrue(text.contains("ERROR #2"))
         XCTAssertTrue(text.contains("VPN"))
     }
