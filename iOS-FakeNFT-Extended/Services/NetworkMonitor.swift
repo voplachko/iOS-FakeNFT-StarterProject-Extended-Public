@@ -22,6 +22,7 @@ final class NetworkMonitor {
 
     private func apply(_ connected: Bool) {
         guard connected != isConnected else { return }
+        AppLog.connectivity.notice("Connection \(connected ? "restored" : "lost", privacy: .public)")
         isConnected = connected
         if connected {
             reconnectCount += 1

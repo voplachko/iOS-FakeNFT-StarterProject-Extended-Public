@@ -1,4 +1,5 @@
 import Foundation
+import os
 
 struct NetworkLogger: Sendable {
     var maxBodyLength = Constants.defaultMaxBodyLength
@@ -6,7 +7,7 @@ struct NetworkLogger: Sendable {
     // MARK: - Печать
 
     func logRequest(_ request: URLRequest, id: Int) {
-        log(formatRequest(request, id: id))
+        debug(formatRequest(request, id: id))
     }
 
     func logResponse(
@@ -23,7 +24,7 @@ struct NetworkLogger: Sendable {
             id: id,
             duration: duration
         )
-        log(message)
+        debug(message)
     }
 
     func logError(
@@ -32,13 +33,18 @@ struct NetworkLogger: Sendable {
         id: Int,
         duration: Duration
     ) {
+        #if DEBUG
         let message = formatError(
             error,
             request: request,
             id: id,
             duration: duration
         )
-        log(message)
+        AppLog.network.error("\(message, privacy: .public)")
+        #else
+        let path = Self.shortPath(request.url)
+        AppLog.network.error("#\(id) \(path) failed: \(error.localizedDescription)")
+        #endif
     }
 
     func logDecodingError(
@@ -47,18 +53,22 @@ struct NetworkLogger: Sendable {
         data: Data,
         id: Int
     ) {
+        #if DEBUG
         let message = formatDecodingError(
             error,
             type: type,
             data: data,
             id: id
         )
-        log(message)
+        AppLog.network.error("\(message, privacy: .public)")
+        #else
+        AppLog.network.error("#\(id) decoding \(String(describing: type)) failed: \(Self.describe(error))")
+        #endif
     }
 
-    private func log(_ message: String) {
+    private func debug(_ message: String) {
         #if DEBUG
-        print(message)
+        AppLog.network.debug("\(message, privacy: .public)")
         #endif
     }
 

@@ -82,6 +82,7 @@ final class UserStore {
             cartIds = Set(loadedOrder.nfts)
             loadState = .loaded
         } catch {
+            AppLog.store.error("Initial load failed: \(error.localizedDescription, privacy: .public)")
             loadError = error
             loadState = .failed
         }
@@ -197,6 +198,8 @@ final class UserStore {
                     to: wasMember
                 )
                 if !error.isCancellation {
+                    let reason = error.localizedDescription
+                    AppLog.store.error("Sync failed, change rolled back: \(reason, privacy: .public)")
                     syncError = error
                 }
             }
