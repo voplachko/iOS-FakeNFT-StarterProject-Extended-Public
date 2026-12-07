@@ -40,6 +40,7 @@ struct iOS_FakeNFT_ExtendedApp: App {
             .environment(servicesAssembly)
             .environment(userStore)
             .environment(networkMonitor)
+            .dynamicTypeSize(...DynamicTypeSize.accessibility3)
             .task { await networkMonitor.run() }
             .onChange(of: networkMonitor.reconnectCount) {
                 guard userStore.loadState == .failed else { return }

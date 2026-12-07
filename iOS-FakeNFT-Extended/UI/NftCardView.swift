@@ -40,12 +40,12 @@ struct NftCardView: View {
         HStack(alignment: .center, spacing: 0) {
             VStack(alignment: .leading, spacing: Spacing.x1) {
                 Text(nft.name)
-                    .font(.ypBold17)
+                    .ypFont(.bold17)
                     .foregroundStyle(.ypBlack)
                     .lineLimit(1)
                     .truncationMode(.tail)
                 Text(nft.price.ethFormatted())
-                    .font(.ypMedium10)
+                    .ypFont(.medium10)
                     .foregroundStyle(.ypBlack)
                     .lineLimit(1)
             }
@@ -103,9 +103,9 @@ struct NftCardPlaceholder: View {
                 HStack(spacing: 0) {
                     VStack(alignment: .leading, spacing: Spacing.x1) {
                         Text(verbatim: " ")
-                            .font(.ypBold17)
+                            .ypFont(.bold17)
                         Text(verbatim: " ")
-                            .font(.ypMedium10)
+                            .ypFont(.medium10)
                     }
                     Spacer(minLength: 0)
                     Color.clear
@@ -127,14 +127,18 @@ struct NftCardPlaceholder: View {
 enum NftGrid {
     static let columnSpacing: CGFloat = 9
     static let rowSpacing: CGFloat = Spacing.x7
-    static let columns = Array(
-        repeating: GridItem(
-            .flexible(),
-            spacing: columnSpacing,
-            alignment: .top
-        ),
-        count: 3
-    )
+    static let columns = columns(for: .large)
+
+    static func columns(for dynamicTypeSize: DynamicTypeSize) -> [GridItem] {
+        Array(
+            repeating: GridItem(
+                .flexible(),
+                spacing: columnSpacing,
+                alignment: .top
+            ),
+            count: dynamicTypeSize.isAccessibilitySize ? 2 : 3
+        )
+    }
 }
 
 #if DEBUG

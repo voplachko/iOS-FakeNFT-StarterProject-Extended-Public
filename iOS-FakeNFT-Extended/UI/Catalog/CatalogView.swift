@@ -68,9 +68,9 @@ private struct CatalogCell: View {
                 .zoomTransitionSource(id: collection.id)
 
             Text(title)
-                .font(.ypBold17)
+                .ypFont(.bold17)
                 .foregroundStyle(.ypBlack)
-                .lineLimit(1)
+                .lineLimit(2)
         }
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)

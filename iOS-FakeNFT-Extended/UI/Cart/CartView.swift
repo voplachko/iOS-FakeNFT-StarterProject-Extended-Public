@@ -110,16 +110,16 @@ private struct CartCell: View {
 
             VStack(alignment: .leading, spacing: Spacing.x1) {
                 Text(nft.name)
-                    .font(.ypBold17)
+                    .ypFont(.bold17)
                     .foregroundStyle(.ypBlack)
                     .lineLimit(1)
                 RatingView(rating: nft.rating)
                 Text(NSLocalizedString("Cart.price", comment: ""))
-                    .font(.ypRegular13)
+                    .ypFont(.regular13)
                     .foregroundStyle(.ypBlack)
                     .padding(.top, Spacing.x3)
                 Text(nft.price.ethFormatted())
-                    .font(.ypBold17)
+                    .ypFont(.bold17)
                     .foregroundStyle(.ypBlack)
             }
             .accessibilityElement(children: .combine)
@@ -170,17 +170,17 @@ private struct CartSummaryBar: View {
         HStack(spacing: Spacing.x6) {
             VStack(alignment: .leading, spacing: Spacing.x0_5) {
                 Text(String(format: NSLocalizedString("Cart.count", comment: ""), count))
-                    .font(.ypRegular15)
+                    .ypFont(.regular15)
                     .foregroundStyle(.ypBlack)
                 Text(total.ethFormatted())
-                    .font(.ypBold17)
+                    .ypFont(.bold17)
                     .foregroundStyle(.ypGreen)
             }
             .accessibilityElement(children: .combine)
 
             NavigationLink(value: AppRoute.payment) {
                 Text(NSLocalizedString("Cart.toPayment", comment: ""))
-                    .font(.ypBold17)
+                    .ypFont(.bold17)
                     .foregroundStyle(.ypWhite)
                     .frame(maxWidth: .infinity, minHeight: Constants.payButtonHeight)
                     .background(.ypBlack, in: RoundedRectangle(cornerRadius: Radius.large))

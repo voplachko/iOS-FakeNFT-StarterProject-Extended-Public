@@ -19,13 +19,13 @@ struct EmptyStateView: View {
                 .accessibilityHidden(true)
 
             Text(title)
-                .font(.ypBold17)
+                .ypFont(.bold17)
                 .foregroundStyle(.ypBlack)
                 .multilineTextAlignment(.center)
                 .padding(.top, Spacing.x6)
 
             Text(message)
-                .font(.ypRegular15)
+                .ypFont(.regular15)
                 .foregroundStyle(.ypGrey)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
@@ -36,7 +36,7 @@ struct EmptyStateView: View {
                     navigator.openCatalog()
                 } label: {
                     Text(NSLocalizedString("EmptyState.toCatalog", comment: ""))
-                        .font(.ypBold17)
+                        .ypFont(.bold17)
                         .foregroundStyle(.ypWhite)
                         .padding(.horizontal, Spacing.x8)
                         .frame(minHeight: Constants.buttonHeight)

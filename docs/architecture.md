@@ -27,7 +27,16 @@ iOS-FakeNFT-Extended/
   позволяет писать `.foregroundStyle(.ypBlack)`. Автогенерация Swift-расширений ассетов выключена
   (`ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO`), иначе конфликт имён; `ColorResource`
   и `ImageResource` генерируются.
-- Шрифты — `Font.yp…`, для UIKit — `UIFont.yp…`.
+- Шрифты — `.ypFont(.bold17)` и т.д. (`YPFont`, `DesignSystem/Tokens/Fonts.swift`): размер из Figma масштабируется
+  Dynamic Type через `@ScaledMetric(relativeTo:)` с ближайшим системным стилем (Bold 34 → `largeTitle`,
+  Bold 22 → `title2`, Bold 17 → `headline`, Regular 17 → `body`, Regular 15 → `subheadline`,
+  Regular 13 → `footnote`, Medium 10 → `caption2`). На стандартном размере совпадает с макетом, при смене
+  размера в настройках обновляется сразу. Для UIKit — `UIFont.ypMedium10` (подписи таббара, у системного
+  таббара свой просмотр крупного текста по долгому нажатию).
+- Dynamic Type ограничен сверху `accessibility3` (`.dynamicTypeSize(...)` в корне): дальше вёрстка из макета
+  не помещается. На размерах accessibility: сетки NFT — 2 колонки вместо 3, Избранные и валюты — 1 колонка
+  вместо 2, в «Моих NFT» цена уходит под название; строки и карточки без фиксированной высоты (`minHeight`),
+  названия коллекций — до 2 строк, плашки переносят текст.
 - Отступы — `Spacing.xN` по сетке 4 pt (`x1` = 4, `x2` = 8 …). Значения не из сетки — именованная константа
   рядом с экраном.
 - Радиусы — `Radius.small` (8), `.medium` (12, изображения NFT и обложки), `.large` (16, кнопки, плашки).

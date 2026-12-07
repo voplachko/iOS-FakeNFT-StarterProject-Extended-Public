@@ -235,11 +235,11 @@ private struct UndoToast: View {
 
             VStack(alignment: .leading, spacing: Spacing.x0_5) {
                 Text(item.title)
-                    .font(.ypBold17)
+                    .ypFont(.bold17)
                     .foregroundStyle(.ypWhite)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(item.subtitle)
-                    .font(.ypRegular13)
+                    .ypFont(.regular13)
                     .foregroundStyle(.ypGrey)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -331,16 +331,16 @@ private struct UndoPill: View {
         if isConfirmed {
             HStack(spacing: Spacing.x1) {
                 Image(systemName: "checkmark")
-                    .font(.ypBold17)
+                    .ypFont(.bold17)
                     .symbolEffect(.bounce, options: .nonRepeating, value: isConfirmed)
                 Text(NSLocalizedString("Undo.done", comment: ""))
-                    .font(.ypBold17)
+                    .ypFont(.bold17)
             }
             .foregroundStyle(.ypWhiteUniversal)
             .transition(.blurReplace)
         } else {
             Text(NSLocalizedString("Undo.action", comment: ""))
-                .font(.ypBold17)
+                .ypFont(.bold17)
                 .foregroundStyle(.ypWhiteUniversal)
                 .transition(.blurReplace)
         }

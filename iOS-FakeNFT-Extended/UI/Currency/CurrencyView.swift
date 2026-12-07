@@ -3,6 +3,7 @@ import SwiftUI
 
 struct CurrencyView: View {
     @State private var viewModel: CurrencyViewModel
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     private let onPaymentFinished: () -> Void
 
     init(
@@ -19,7 +20,7 @@ struct CurrencyView: View {
 
     var body: some View {
         ScrollView {
-            LazyVGrid(columns: Constants.columns, spacing: Constants.gridSpacing) {
+            LazyVGrid(columns: Constants.columns(for: dynamicTypeSize), spacing: Constants.gridSpacing) {
                 if isSkeletonVisible {
                     ForEach(0..<Constants.skeletonCount, id: \.self) { _ in
                         CurrencySkeletonCell()
@@ -92,10 +93,10 @@ private struct CurrencyCell: View {
 
                 VStack(alignment: .leading, spacing: 0) {
                     Text(currency.title)
-                        .font(.ypRegular13)
+                        .ypFont(.regular13)
                         .foregroundStyle(.ypBlack)
                     Text(currency.name)
-                        .font(.ypRegular13)
+                        .ypFont(.regular13)
                         .foregroundStyle(.ypGreen)
                 }
                 .lineLimit(1)
@@ -139,12 +140,12 @@ private struct PaymentBar: View {
         VStack(alignment: .leading, spacing: Spacing.x4) {
             VStack(alignment: .leading, spacing: 0) {
                 Text(NSLocalizedString("Currency.agreementPrefix", comment: ""))
-                    .font(.ypRegular13)
+                    .ypFont(.regular13)
                     .foregroundStyle(.ypBlack)
                 if let url = AppLinks.userAgreement {
                     NavigationLink(value: AppRoute.website(url)) {
                         Text(NSLocalizedString("Currency.agreementLink", comment: ""))
-                            .font(.ypRegular13)
+                            .ypFont(.regular13)
                             .foregroundStyle(.ypBlue)
                     }
                 }
@@ -153,7 +154,7 @@ private struct PaymentBar: View {
             Button(action: onPay) {
                 ZStack {
                     Text(NSLocalizedString("Currency.pay", comment: ""))
-                        .font(.ypBold17)
+                        .ypFont(.bold17)
                         .foregroundStyle(.ypWhite)
                         .opacity(isPaying ? 0 : 1)
                     if isPaying {
@@ -181,10 +182,12 @@ private struct PaymentBar: View {
 
 private enum Constants {
     static let gridSpacing: CGFloat = 7
-    static let columns = Array(
-        repeating: GridItem(.flexible(), spacing: gridSpacing),
-        count: 2
-    )
+    static func columns(for dynamicTypeSize: DynamicTypeSize) -> [GridItem] {
+        Array(
+            repeating: GridItem(.flexible(), spacing: gridSpacing),
+            count: dynamicTypeSize.isAccessibilitySize ? 1 : 2
+        )
+    }
     static let cellHeight: CGFloat = 46
     static let iconSize: CGFloat = 36
     static let iconCornerRadius: CGFloat = 6

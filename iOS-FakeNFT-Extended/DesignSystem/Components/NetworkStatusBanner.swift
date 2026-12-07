@@ -25,6 +25,7 @@ struct NetworkStatusBanner: View {
             Spacer()
         }
         .padding(.top, Spacing.x1)
+        .padding(.horizontal, Spacing.x4)
         .animation(reduceMotion ? .easeOut : Constants.appearance, value: monitor.isConnected)
         .animation(reduceMotion ? .easeOut : Constants.appearance, value: isRestoredVisible)
         .sensoryFeedback(.warning, trigger: monitor.isConnected) { _, isConnected in !isConnected }
@@ -65,13 +66,14 @@ private struct StatusPill: View {
     var body: some View {
         HStack(spacing: Spacing.x2) {
             Image(systemName: symbol)
-                .font(.ypBold17)
+                .ypFont(.bold17)
                 .foregroundStyle(symbolColor)
                 .symbolEffect(.bounce, options: .nonRepeating, value: symbol)
             Text(text)
-                .font(.ypRegular15)
+                .ypFont(.regular15)
                 .foregroundStyle(.ypWhite)
-                .fixedSize()
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.horizontal, Spacing.x4)
         .padding(.vertical, Constants.verticalPadding)

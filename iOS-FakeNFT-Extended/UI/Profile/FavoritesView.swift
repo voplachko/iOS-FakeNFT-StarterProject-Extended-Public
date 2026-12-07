@@ -4,6 +4,7 @@ import SwiftUI
 struct FavoritesView: View {
     @State private var viewModel: FavoritesViewModel
     @Environment(UserStore.self) private var userStore
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     init(userStore: UserStore, nftService: NftService) {
         _viewModel = State(initialValue: FavoritesViewModel(userStore: userStore, nftService: nftService))
@@ -44,7 +45,7 @@ struct FavoritesView: View {
     private var grid: some View {
         ScrollView {
             LazyVGrid(
-                columns: Constants.columns,
+                columns: Constants.columns(for: dynamicTypeSize),
                 alignment: .leading,
                 spacing: Constants.rowSpacing
             ) {
@@ -101,19 +102,19 @@ private struct FavoriteCell: View {
 
             VStack(alignment: .leading, spacing: Spacing.x1) {
                 Text(nft.name)
-                    .font(.ypBold17)
+                    .ypFont(.bold17)
                     .foregroundStyle(.ypBlack)
                     .lineLimit(1)
                 RatingView(rating: nft.rating)
                 Text(nft.price.ethFormatted())
-                    .font(.ypRegular15)
+                    .ypFont(.regular15)
                     .foregroundStyle(.ypBlack)
                     .lineLimit(1)
                     .padding(.top, Spacing.x0_5)
             }
             .accessibilityElement(children: .combine)
         }
-        .frame(height: Constants.imageSize)
+        .frame(minHeight: Constants.imageSize)
     }
 }
 
@@ -135,14 +136,16 @@ private struct FavoriteLoadingCell: View {
 }
 
 private enum Constants {
-    static let columns = Array(
-        repeating: GridItem(
-            .flexible(),
-            spacing: columnSpacing,
-            alignment: .leading
-        ),
-        count: 2
-    )
+    static func columns(for dynamicTypeSize: DynamicTypeSize) -> [GridItem] {
+        Array(
+            repeating: GridItem(
+                .flexible(),
+                spacing: columnSpacing,
+                alignment: .leading
+            ),
+            count: dynamicTypeSize.isAccessibilitySize ? 1 : 2
+        )
+    }
     static let columnSpacing: CGFloat = 7
     static let rowSpacing: CGFloat = Spacing.x5
     static let imageSize: CGFloat = 80

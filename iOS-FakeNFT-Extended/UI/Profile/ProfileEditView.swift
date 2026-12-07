@@ -149,7 +149,7 @@ struct ProfileEditView: View {
             isExitAlertPresented = true
         } label: {
             Image(systemName: "chevron.backward")
-                .font(.ypBold17)
+                .ypFont(.bold17)
                 .foregroundStyle(.ypBlack)
         }
         .disabled(viewModel.isSaving)
@@ -162,7 +162,7 @@ struct ProfileEditView: View {
         } label: {
             ZStack {
                 Text(NSLocalizedString("ProfileEdit.save", comment: ""))
-                    .font(.ypBold17)
+                    .ypFont(.bold17)
                     .foregroundStyle(.ypWhite)
                     .opacity(viewModel.isSaving ? 0 : 1)
                 if viewModel.isSaving {
@@ -264,7 +264,7 @@ private struct ProfileEditField: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.x2) {
             Text(title)
-                .font(.ypBold22)
+                .ypFont(.bold22)
                 .foregroundStyle(.ypBlack)
                 .accessibilityHidden(true)
 
@@ -274,7 +274,7 @@ private struct ProfileEditField: View {
                     text: $text,
                     axis: isMultiline ? .vertical : .horizontal
                 )
-                .font(.ypRegular17)
+                .ypFont(.regular17)
                 .foregroundStyle(.ypBlack)
                 .tint(.ypBlue)
                 .accessibilityLabel(Text(title))

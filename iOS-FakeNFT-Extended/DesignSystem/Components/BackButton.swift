@@ -10,7 +10,7 @@ struct BackButton: View {
             dismiss()
         } label: {
             Image(systemName: "chevron.backward")
-                .font(.ypBold17)
+                .ypFont(.bold17)
                 .foregroundStyle(.ypBlack)
                 .frame(width: size, height: size)
                 .contentShape(Rectangle())

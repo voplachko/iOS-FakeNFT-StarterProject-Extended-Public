@@ -82,7 +82,7 @@ struct ProfileView: View {
             header
             if !viewModel.description.isEmpty {
                 Text(viewModel.description)
-                    .font(.ypRegular13)
+                    .ypFont(.regular13)
                     .foregroundStyle(.ypBlack)
                     .lineSpacing(Constants.descriptionLineSpacing)
                     .fixedSize(horizontal: false, vertical: true)
@@ -93,7 +93,7 @@ struct ProfileView: View {
                     router.push(.website(url))
                 } label: {
                     Text(viewModel.websiteTitle)
-                        .font(.ypRegular15)
+                        .ypFont(.regular15)
                         .foregroundStyle(.ypBlue)
                         .lineLimit(1)
                 }
@@ -119,7 +119,7 @@ struct ProfileView: View {
                 .accessibilityHidden(true)
 
             Text(viewModel.name)
-                .font(.ypBold22)
+                .ypFont(.bold22)
                 .foregroundStyle(.ypBlack)
                 .lineLimit(2)
                 .accessibilityAddTraits(.isHeader)
@@ -136,12 +136,12 @@ private struct ProfileLinkRow: View {
     var body: some View {
         HStack {
             Text(title)
-                .font(.ypBold17)
+                .ypFont(.bold17)
                 .foregroundStyle(.ypBlack)
                 .contentTransition(.numericText())
             Spacer()
             Image(systemName: "chevron.forward")
-                .font(.ypBold17)
+                .ypFont(.bold17)
                 .foregroundStyle(.ypBlack)
                 .accessibilityHidden(true)
         }

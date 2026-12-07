@@ -5,7 +5,7 @@ struct PlaceholderView: View {
 
     var body: some View {
         Text(title)
-            .font(.ypBold22)
+            .ypFont(.bold22)
             .foregroundStyle(.ypBlack)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(.ypWhite)

@@ -3,6 +3,7 @@ import SwiftUI
 struct UserCollectionView: View {
     @State private var viewModel: UserCollectionViewModel
     @State private var selectedNft: Nft?
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     init(nftIds: [String], nftService: NftService) {
         _viewModel = State(initialValue: UserCollectionViewModel(nftIds: nftIds, nftService: nftService))
@@ -30,7 +31,7 @@ struct UserCollectionView: View {
     private var content: some View {
         if viewModel.isEmpty {
             Text(NSLocalizedString("UserCollection.empty", comment: ""))
-                .font(.ypBold17)
+                .ypFont(.bold17)
                 .foregroundStyle(.ypBlack)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
@@ -45,7 +46,7 @@ struct UserCollectionView: View {
     }
 
     private var grid: some View {
-        LazyVGrid(columns: NftGrid.columns, spacing: NftGrid.rowSpacing) {
+        LazyVGrid(columns: NftGrid.columns(for: dynamicTypeSize), spacing: NftGrid.rowSpacing) {
             ForEach(viewModel.slots) { slot in
                 switch slot {
                 case .loading:

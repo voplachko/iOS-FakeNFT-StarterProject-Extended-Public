@@ -39,7 +39,7 @@ extension View {
 #Preview {
     List(1...20, id: \.self) { index in
         Text("Строка \(index)")
-            .font(.ypRegular17)
+            .ypFont(.regular17)
     }
     .loadingOverlay(true)
 }

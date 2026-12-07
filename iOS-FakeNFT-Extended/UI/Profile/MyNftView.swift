@@ -71,6 +71,14 @@ struct MyNftView: View {
 private struct MyNftCell: View {
     let nft: Nft
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private var infoLayout: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.x2))
+            : AnyLayout(HStackLayout(spacing: Spacing.x3))
+    }
+
     var body: some View {
         HStack(spacing: Spacing.x5) {
             Color.ypLightGrey
@@ -87,15 +95,15 @@ private struct MyNftCell: View {
                     LikeButton(nftId: nft.id)
                 }
 
-            HStack(spacing: Spacing.x3) {
+            infoLayout {
                 VStack(alignment: .leading, spacing: Spacing.x1) {
                     Text(nft.name)
-                        .font(.ypBold17)
+                        .ypFont(.bold17)
                         .foregroundStyle(.ypBlack)
                         .lineLimit(1)
                     RatingView(rating: nft.rating)
                     Text(String(format: NSLocalizedString("MyNft.author", comment: ""), nft.authorName))
-                        .font(.ypRegular13)
+                        .ypFont(.regular13)
                         .foregroundStyle(.ypBlack)
                         .lineLimit(1)
                         .padding(.top, Spacing.x0_5)
@@ -104,10 +112,10 @@ private struct MyNftCell: View {
 
                 VStack(alignment: .leading, spacing: Spacing.x0_5) {
                     Text(NSLocalizedString("Cart.price", comment: ""))
-                        .font(.ypRegular13)
+                        .ypFont(.regular13)
                         .foregroundStyle(.ypBlack)
                     Text(nft.price.ethFormatted())
-                        .font(.ypBold17)
+                        .ypFont(.bold17)
                         .foregroundStyle(.ypBlack)
                         .lineLimit(1)
                         .fixedSize()
@@ -116,7 +124,7 @@ private struct MyNftCell: View {
             }
             .accessibilityElement(children: .combine)
         }
-        .frame(height: Constants.imageSize)
+        .frame(minHeight: Constants.imageSize)
     }
 }
 

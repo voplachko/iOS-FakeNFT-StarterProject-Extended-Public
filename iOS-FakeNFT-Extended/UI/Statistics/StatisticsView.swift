@@ -69,23 +69,24 @@ private struct StatisticsRow: View {
     var body: some View {
         HStack(spacing: Spacing.x2) {
             Text(String(place))
-                .font(.ypRegular15)
+                .ypFont(.regular15)
                 .foregroundStyle(.ypBlack)
                 .frame(minWidth: Constants.placeWidth, alignment: .leading)
 
             HStack(spacing: Spacing.x2) {
                 Avatar(url: user.avatarURL)
                 Text(user.name)
-                    .font(.ypBold22)
+                    .ypFont(.bold22)
                     .foregroundStyle(.ypBlack)
                     .lineLimit(1)
                 Spacer(minLength: Spacing.x2)
                 Text(String(user.nfts.count))
-                    .font(.ypBold22)
+                    .ypFont(.bold22)
                     .foregroundStyle(.ypBlack)
             }
             .padding(.horizontal, Spacing.x4)
-            .frame(height: Constants.cardHeight)
+            .padding(.vertical, Spacing.x3)
+            .frame(minHeight: Constants.cardHeight)
             .background(.ypLightGrey, in: RoundedRectangle(cornerRadius: Radius.medium))
         }
         .contentShape(Rectangle())

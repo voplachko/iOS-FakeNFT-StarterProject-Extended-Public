@@ -66,7 +66,7 @@ private struct SortPreview: View {
     var body: some View {
         NavigationStack {
             Text(sort.title)
-                .font(.ypRegular17)
+                .ypFont(.regular17)
                 .sortable(selection: $sort)
         }
     }

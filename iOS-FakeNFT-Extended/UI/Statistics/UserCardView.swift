@@ -14,7 +14,7 @@ struct UserCardView: View {
                 header
                 if !viewModel.user.description.isEmpty {
                     Text(viewModel.user.description)
-                        .font(.ypRegular13)
+                        .ypFont(.regular13)
                         .foregroundStyle(.ypBlack)
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(.top, Spacing.x5)
@@ -53,7 +53,7 @@ struct UserCardView: View {
                 .accessibilityHidden(true)
 
             Text(viewModel.user.name)
-                .font(.ypBold22)
+                .ypFont(.bold22)
                 .foregroundStyle(.ypBlack)
                 .lineLimit(2)
                 .accessibilityAddTraits(.isHeader)
@@ -63,7 +63,7 @@ struct UserCardView: View {
     private func websiteButton(url: URL) -> some View {
         NavigationLink(value: AppRoute.website(url)) {
             Text(NSLocalizedString("UserCard.website", comment: ""))
-                .font(.ypRegular15)
+                .ypFont(.regular15)
                 .foregroundStyle(.ypBlack)
                 .frame(maxWidth: .infinity, minHeight: Constants.websiteButtonHeight)
                 .overlay {
@@ -79,11 +79,11 @@ struct UserCardView: View {
         NavigationLink(value: AppRoute.userCollection(nftIds: viewModel.user.nfts)) {
             HStack {
                 Text(collectionTitle)
-                    .font(.ypBold17)
+                    .ypFont(.bold17)
                     .foregroundStyle(.ypBlack)
                 Spacer()
                 Image(systemName: "chevron.forward")
-                    .font(.ypBold17)
+                    .ypFont(.bold17)
                     .foregroundStyle(.ypBlack)
                     .accessibilityHidden(true)
             }

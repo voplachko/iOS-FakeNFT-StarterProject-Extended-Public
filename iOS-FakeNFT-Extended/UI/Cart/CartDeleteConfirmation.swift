@@ -58,7 +58,7 @@ private struct CartDeleteConfirmationView: View {
                 VStack(spacing: Spacing.x3) {
                     image
                     Text(NSLocalizedString("Cart.deleteConfirmation", comment: ""))
-                        .font(.ypRegular13)
+                        .ypFont(.regular13)
                         .foregroundStyle(.ypBlack)
                         .multilineTextAlignment(.center)
                         .frame(maxWidth: Constants.textWidth)
@@ -108,7 +108,7 @@ private struct CartDeleteConfirmationView: View {
     ) -> some View {
         Button(action: action) {
             Text(title)
-                .font(.ypRegular17)
+                .ypFont(.regular17)
                 .foregroundStyle(color)
                 .frame(width: Constants.buttonWidth, height: Constants.buttonHeight)
                 .background(.ypBlack, in: RoundedRectangle(cornerRadius: Radius.medium))

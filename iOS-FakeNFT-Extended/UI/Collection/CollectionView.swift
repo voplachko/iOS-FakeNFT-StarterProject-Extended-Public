@@ -4,6 +4,7 @@ import SwiftUI
 struct CollectionView: View {
     @State private var viewModel: CollectionViewModel
     @State private var selectedNft: Nft?
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     init(
         collection: NftCollection,
@@ -56,7 +57,7 @@ struct CollectionView: View {
     private var info: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text(viewModel.collection.name)
-                .font(.ypBold22)
+                .ypFont(.bold22)
                 .foregroundStyle(.ypBlack)
                 .accessibilityAddTraits(.isHeader)
 
@@ -64,7 +65,7 @@ struct CollectionView: View {
                 .padding(.top, Spacing.x2)
 
             Text(viewModel.collection.description)
-                .font(.ypRegular13)
+                .ypFont(.regular13)
                 .foregroundStyle(.ypBlack)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, Spacing.x1)
@@ -75,20 +76,20 @@ struct CollectionView: View {
     private var author: some View {
         HStack(alignment: .firstTextBaseline, spacing: Spacing.x1) {
             Text(NSLocalizedString("Collection.author", comment: ""))
-                .font(.ypRegular13)
+                .ypFont(.regular13)
                 .foregroundStyle(.ypBlack)
 
             if let url = viewModel.collection.websiteURL {
                 NavigationLink(value: AppRoute.website(url)) {
                     Text(viewModel.collection.author)
-                        .font(.ypRegular15)
+                        .ypFont(.regular15)
                         .foregroundStyle(.ypBlue)
                         .lineLimit(1)
                 }
                 .accessibilityHint(Text(NSLocalizedString("Collection.authorHint", comment: "")))
             } else {
                 Text(viewModel.collection.author)
-                    .font(.ypRegular15)
+                    .ypFont(.regular15)
                     .foregroundStyle(.ypBlack)
                     .lineLimit(1)
             }
@@ -96,7 +97,7 @@ struct CollectionView: View {
     }
 
     private var grid: some View {
-        LazyVGrid(columns: NftGrid.columns, spacing: NftGrid.rowSpacing) {
+        LazyVGrid(columns: NftGrid.columns(for: dynamicTypeSize), spacing: NftGrid.rowSpacing) {
             ForEach(viewModel.slots) { slot in
                 switch slot {
                 case .loading:
