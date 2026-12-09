@@ -9,22 +9,39 @@ struct CatalogView: View {
     }
 
     var body: some View {
-        List(viewModel.sortedCollections) { collection in
-            CatalogCell(collection: collection)
-                .background {
-                    NavigationLink(value: AppRoute.collection(collection)) { EmptyView() }
-                        .opacity(0)
+        List {
+            if isSkeletonVisible {
+                ForEach(0..<Constants.skeletonCount, id: \.self) { _ in
+                    CatalogSkeletonCell()
+                        .catalogRowStyle()
                 }
-                .listRowInsets(EdgeInsets(
-                    top: 0,
-                    leading: Spacing.x4,
-                    bottom: Constants.rowSpacing,
-                    trailing: Spacing.x4
-                ))
-                .listRowSeparator(.hidden)
-                .listRowBackground(Color.ypWhite)
+            } else {
+                ForEach(viewModel.sortedCollections) { collection in
+                    CatalogCell(collection: collection, query: viewModel.searchQuery)
+                        .background {
+                            NavigationLink(value: AppRoute.collection(collection)) { EmptyView() }
+                                .opacity(0)
+                        }
+                        .catalogRowStyle()
+                }
+            }
         }
         .listStyle(.plain)
+        .scrollDisabled(isSkeletonVisible)
+        .animation(.easeOut, value: isSkeletonVisible)
+        .animation(.snappy, value: viewModel.sortedCollections.map(\.id))
+        .overlay {
+            if viewModel.isSearchEmpty {
+                ContentUnavailableView.search(text: viewModel.searchQuery)
+                    .background(.ypWhite)
+            }
+        }
+        .searchable(
+            text: $viewModel.searchText,
+            placement: .navigationBarDrawer(displayMode: .always),
+            prompt: Text(NSLocalizedString("Catalog.searchPrompt", comment: ""))
+        )
+        .autocorrectionDisabled()
         .scrollContentBackground(.hidden)
         .contentMargins(
             .top,
@@ -33,24 +50,28 @@ struct CatalogView: View {
         )
         .background(.ypWhite)
         .refreshable { await viewModel.load() }
-        .loadingOverlay(viewModel.isLoading && viewModel.collections.isEmpty)
         .sortable(selection: $viewModel.sortOption)
         .navigationBarTitleDisplayMode(.inline)
-        .alert(
-            Text(NSLocalizedString("Error.loadData", comment: "")),
-            isPresented: $viewModel.isErrorPresented
-        ) {
-            Button(NSLocalizedString("Error.cancel", comment: ""), role: .cancel) {}
-            Button(NSLocalizedString("Error.repeat", comment: "")) {
-                Task { await viewModel.load() }
-            }
+        .toolbarBackground(Color.ypWhite, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
+        .prefetchImages(
+            viewModel.sortedCollections.compactMap(\.coverURL),
+            maxPointSize: ImageLoading.TargetSize.cover
+        )
+        .loadErrorAlert(isPresented: $viewModel.isErrorPresented) {
+            await viewModel.load()
         }
         .task { await viewModel.loadIfNeeded() }
+    }
+
+    private var isSkeletonVisible: Bool {
+        viewModel.isLoading && viewModel.collections.isEmpty
     }
 }
 
 private struct CatalogCell: View {
     let collection: NftCollection
+    let query: String
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.x1) {
@@ -58,22 +79,25 @@ private struct CatalogCell: View {
                 .frame(height: Constants.coverHeight)
                 .overlay {
                     KFImage(collection.coverURL)
-                        .placeholder { ProgressView() }
+                        .downsampled(to: ImageLoading.TargetSize.cover)
+                        .placeholder { SkeletonBlock(cornerRadius: 0) }
                         .cancelOnDisappear(true)
                         .resizable()
                         .scaledToFill()
                 }
                 .clipShape(RoundedRectangle(cornerRadius: Radius.medium))
+                .zoomTransitionSource(id: collection.id)
 
-            Text(title)
-                .font(.ypBold17)
+            Text(SearchMatching.highlighted(title, query: query, color: .ypBlue))
+                .ypFont(.bold17)
                 .foregroundStyle(.ypBlack)
-                .lineLimit(1)
+                .lineLimit(2)
         }
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(title))
         .accessibilityAddTraits(.isButton)
+        .accessibilityIdentifier("catalog.collection.\(collection.id)")
     }
 
     private var title: String {
@@ -85,9 +109,40 @@ private struct CatalogCell: View {
     }
 }
 
+private struct CatalogSkeletonCell: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: Spacing.x1) {
+            SkeletonBlock()
+                .frame(height: Constants.coverHeight)
+            SkeletonLine(width: Constants.skeletonTitleWidth)
+                .frame(height: Constants.titleHeight)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(NSLocalizedString("Common.loading", comment: "")))
+    }
+}
+
+// MARK: - Style
+
+private extension View {
+    func catalogRowStyle() -> some View {
+        listRowInsets(EdgeInsets(
+            top: 0,
+            leading: Spacing.x4,
+            bottom: Constants.rowSpacing,
+            trailing: Spacing.x4
+        ))
+        .listRowSeparator(.hidden)
+        .listRowBackground(Color.ypWhite)
+    }
+}
+
 private enum Constants {
     static let coverHeight: CGFloat = 140
     static let rowSpacing: CGFloat = 21
+    static let titleHeight: CGFloat = 22
+    static let skeletonTitleWidth: CGFloat = 180
+    static let skeletonCount = 4
 }
 
 #if DEBUG

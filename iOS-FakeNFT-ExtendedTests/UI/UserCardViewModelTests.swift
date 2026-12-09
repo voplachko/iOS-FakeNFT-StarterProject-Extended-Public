@@ -3,7 +3,11 @@ import XCTest
 
 @MainActor
 final class UserCardViewModelTests: XCTestCase {
-    private func user(_ id: String, name: String, nfts: [String] = []) -> User {
+    private func user(
+        _ id: String,
+        name: String,
+        nfts: [String] = []
+    ) -> User {
         User(id: id, name: name, avatar: "", description: "", website: "", nfts: nfts, rating: 1)
     }
 

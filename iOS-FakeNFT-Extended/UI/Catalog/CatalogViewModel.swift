@@ -10,6 +10,7 @@ final class CatalogViewModel {
     private(set) var collections: [NftCollection] = []
     private(set) var isLoading = false
     var error: Error?
+    var searchText = ""
 
     var sortOption: CatalogSortOption {
         get {
@@ -24,7 +25,17 @@ final class CatalogViewModel {
     }
 
     var sortedCollections: [NftCollection] {
-        collections.sorted(by: sortOption)
+        collections
+            .filter { $0.name.matches(searchQuery) }
+            .sorted(by: sortOption)
+    }
+
+    var searchQuery: String {
+        searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    var isSearchEmpty: Bool {
+        !searchQuery.isEmpty && !collections.isEmpty && sortedCollections.isEmpty
     }
 
     var isErrorPresented: Bool {

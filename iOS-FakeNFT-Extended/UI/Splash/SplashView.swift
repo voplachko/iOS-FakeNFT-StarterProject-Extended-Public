@@ -201,7 +201,7 @@ enum SplashRenderer {
     ZStack {
         Color.ypBlue.ignoresSafeArea()
         Text("Приложение")
-            .font(.ypBold22)
+            .ypFont(.bold22)
             .foregroundStyle(.ypWhiteUniversal)
         SplashView(isReady: true) {}
     }

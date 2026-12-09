@@ -131,7 +131,11 @@ private func progress(_ t: TimeInterval, in range: ClosedRange<TimeInterval>) ->
     return CGFloat(min(max((t - range.lowerBound) / (range.upperBound - range.lowerBound), 0), 1))
 }
 
-private func lerp(_ a: CGFloat, _ b: CGFloat, _ p: CGFloat) -> CGFloat {
+private func lerp(
+    _ a: CGFloat,
+    _ b: CGFloat,
+    _ p: CGFloat
+) -> CGFloat {
     a + (b - a) * p
 }
 

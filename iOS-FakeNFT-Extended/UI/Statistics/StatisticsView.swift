@@ -10,6 +10,9 @@ struct StatisticsView: View {
 
     var body: some View {
         List {
+            if isSkeletonVisible {
+                skeletonRows(count: Constants.skeletonCount)
+            }
             ForEach(viewModel.users) { user in
                 StatisticsRow(place: viewModel.place(of: user), user: user)
                     .background {
@@ -22,13 +25,12 @@ struct StatisticsView: View {
                     }
             }
             if viewModel.isLoadingNextPage {
-                ProgressView()
-                    .tint(.ypBlack)
-                    .frame(maxWidth: .infinity)
-                    .statisticsRowStyle()
+                skeletonRows(count: Constants.nextPageSkeletonCount)
             }
         }
         .listStyle(.plain)
+        .scrollDisabled(isSkeletonVisible)
+        .animation(.easeOut, value: isSkeletonVisible)
         .scrollContentBackground(.hidden)
         .contentMargins(
             .top,
@@ -39,24 +41,26 @@ struct StatisticsView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbarRole(.editor)
         .sortable(selection: $viewModel.sortOption)
-        .loadingOverlay(viewModel.isLoading && viewModel.users.isEmpty)
         .refreshable { await viewModel.reload() }
-        .alert(
-            Text(NSLocalizedString("Error.loadData", comment: "")),
-            isPresented: $viewModel.isErrorPresented
-        ) {
-            Button(NSLocalizedString("Error.cancel", comment: ""), role: .cancel) {}
-            Button(NSLocalizedString("Error.repeat", comment: "")) {
-                Task {
-                    if viewModel.users.isEmpty {
-                        await viewModel.reload()
-                    } else {
-                        await viewModel.loadNextPage()
-                    }
-                }
-            }
+        .prefetchImages(
+            viewModel.users.compactMap(\.avatarURL),
+            maxPointSize: ImageLoading.TargetSize.smallAvatar
+        )
+        .loadErrorAlert(isPresented: $viewModel.isErrorPresented) {
+            await viewModel.retry()
         }
         .task(id: viewModel.sortOption) { await viewModel.loadFirstPageIfNeeded() }
+    }
+
+    private var isSkeletonVisible: Bool {
+        viewModel.isLoading && viewModel.users.isEmpty
+    }
+
+    private func skeletonRows(count: Int) -> some View {
+        ForEach(0..<count, id: \.self) { _ in
+            StatisticsSkeletonRow()
+                .statisticsRowStyle()
+        }
     }
 }
 
@@ -69,23 +73,24 @@ private struct StatisticsRow: View {
     var body: some View {
         HStack(spacing: Spacing.x2) {
             Text(String(place))
-                .font(.ypRegular15)
+                .ypFont(.regular15)
                 .foregroundStyle(.ypBlack)
                 .frame(minWidth: Constants.placeWidth, alignment: .leading)
 
             HStack(spacing: Spacing.x2) {
                 Avatar(url: user.avatarURL)
                 Text(user.name)
-                    .font(.ypBold22)
+                    .ypFont(.bold22)
                     .foregroundStyle(.ypBlack)
                     .lineLimit(1)
                 Spacer(minLength: Spacing.x2)
                 Text(String(user.nfts.count))
-                    .font(.ypBold22)
+                    .ypFont(.bold22)
                     .foregroundStyle(.ypBlack)
             }
             .padding(.horizontal, Spacing.x4)
-            .frame(height: Constants.cardHeight)
+            .padding(.vertical, Spacing.x3)
+            .frame(minHeight: Constants.cardHeight)
             .background(.ypLightGrey, in: RoundedRectangle(cornerRadius: Radius.medium))
         }
         .contentShape(Rectangle())
@@ -100,11 +105,25 @@ private struct StatisticsRow: View {
     }
 }
 
+private struct StatisticsSkeletonRow: View {
+    var body: some View {
+        HStack(spacing: Spacing.x2) {
+            SkeletonLine(width: Constants.skeletonPlaceWidth)
+                .frame(minWidth: Constants.placeWidth, alignment: .leading)
+            SkeletonBlock()
+                .frame(height: Constants.cardHeight)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(NSLocalizedString("Common.loading", comment: "")))
+    }
+}
+
 private struct Avatar: View {
     let url: URL?
 
     var body: some View {
         KFImage(url)
+            .downsampled(to: ImageLoading.TargetSize.smallAvatar)
             .placeholder {
                 Image(systemName: "person.crop.circle.fill")
                     .resizable()
@@ -136,6 +155,9 @@ private enum Constants {
     static let placeWidth: CGFloat = 27
     static let cardHeight: CGFloat = 80
     static let avatarSize: CGFloat = 28
+    static let skeletonPlaceWidth: CGFloat = 16
+    static let skeletonCount = 8
+    static let nextPageSkeletonCount = 2
 }
 
 #if DEBUG

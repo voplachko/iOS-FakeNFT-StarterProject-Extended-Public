@@ -4,7 +4,13 @@ import XCTest
 final class SplashTimelineTests: XCTestCase {
     private typealias T = SplashTimeline
 
-    private func assertPose(_ pose: LogoPose, equals expected: LogoPose, accuracy: CGFloat = 0.001, file: StaticString = #filePath, line: UInt = #line) {
+    private func assertPose(
+        _ pose: LogoPose,
+        equals expected: LogoPose,
+        accuracy: CGFloat = 0.001,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) {
         let pairs: [(CGFloat, CGFloat)] = [
             (pose.leftPillarScaleY, expected.leftPillarScaleY),
             (pose.rightPillarScaleY, expected.rightPillarScaleY),
@@ -70,7 +76,6 @@ final class SplashTimelineTests: XCTestCase {
         XCTAssertEqual(curveValue(HapticScript.exit.intensityCurve, at: T.zoomEnd), 1, accuracy: 0.001)
     }
 
-    /// Линейная интерполяция — так же, как CHHapticParameterCurve.
     private func curveValue(_ points: [HapticScript.CurvePoint], at time: TimeInterval) -> Float {
         guard let next = points.firstIndex(where: { $0.time >= time }) else { return points.last?.value ?? 1 }
         guard next > 0 else { return points[next].value }

@@ -12,19 +12,23 @@ struct CartView: View {
 
     var body: some View {
         content
+            .undoToast(item: $viewModel.undoItem) {
+                await viewModel.undoRemoval()
+            }
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if !viewModel.isEmpty, viewModel.nftCount > 0 {
+                    CartSummaryBar(
+                        count: viewModel.nftCount,
+                        total: viewModel.totalPrice
+                    )
+                }
+            }
             .background(.ypWhite)
             .navigationBarTitleDisplayMode(.inline)
             .toolbarRole(.editor)
             .sortable(selection: $viewModel.sortOption, isEnabled: !viewModel.isEmpty)
-            .loadingOverlay(viewModel.isLoaderVisible)
-            .alert(
-                Text(NSLocalizedString("Error.loadData", comment: "")),
-                isPresented: $viewModel.isErrorPresented
-            ) {
-                Button(NSLocalizedString("Error.cancel", comment: ""), role: .cancel) {}
-                Button(NSLocalizedString("Error.repeat", comment: "")) {
-                    Task { await viewModel.load() }
-                }
+            .loadErrorAlert(isPresented: $viewModel.isErrorPresented) {
+                await viewModel.load()
             }
             .cartDeleteConfirmation(item: $nftToRemove) { nft in
                 withAnimation(.easeOut(duration: Constants.removalAnimationDuration)) {
@@ -40,25 +44,24 @@ struct CartView: View {
     @ViewBuilder
     private var content: some View {
         if viewModel.isEmpty {
-            Text(NSLocalizedString("Cart.empty", comment: ""))
-                .font(.ypBold17)
-                .foregroundStyle(.ypBlack)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            EmptyStateView(
+                symbol: "cart",
+                title: NSLocalizedString("Cart.empty", comment: ""),
+                message: NSLocalizedString("Cart.emptyMessage", comment: "")
+            )
         } else {
             list
-                .safeAreaInset(edge: .bottom, spacing: 0) {
-                    if viewModel.nftCount > 0 {
-                        CartSummaryBar(
-                            count: viewModel.nftCount,
-                            total: viewModel.totalPrice
-                        )
-                    }
-                }
         }
     }
 
     private var list: some View {
         List {
+            if viewModel.isSkeletonVisible {
+                ForEach(0..<Constants.skeletonCount, id: \.self) { _ in
+                    CartLoadingCell()
+                        .cartRowStyle()
+                }
+            }
             ForEach(viewModel.sortedNfts) { nft in
                 CartCell(nft: nft) {
                     nftToRemove = nft
@@ -71,6 +74,8 @@ struct CartView: View {
             }
         }
         .listStyle(.plain)
+        .scrollDisabled(viewModel.isSkeletonVisible)
+        .animation(.easeOut, value: viewModel.isSkeletonVisible)
         .scrollContentBackground(.hidden)
         .contentMargins(
             .top,
@@ -94,7 +99,8 @@ private struct CartCell: View {
             Color.ypLightGrey
                 .overlay {
                     KFImage(nft.images.first)
-                        .placeholder { ProgressView() }
+                        .downsampled(to: ImageLoading.TargetSize.nftRow)
+                        .placeholder { SkeletonBlock(cornerRadius: 0) }
                         .cancelOnDisappear(true)
                         .resizable()
                         .scaledToFill()
@@ -105,16 +111,16 @@ private struct CartCell: View {
 
             VStack(alignment: .leading, spacing: Spacing.x1) {
                 Text(nft.name)
-                    .font(.ypBold17)
+                    .ypFont(.bold17)
                     .foregroundStyle(.ypBlack)
                     .lineLimit(1)
                 RatingView(rating: nft.rating)
                 Text(NSLocalizedString("Cart.price", comment: ""))
-                    .font(.ypRegular13)
+                    .ypFont(.regular13)
                     .foregroundStyle(.ypBlack)
                     .padding(.top, Spacing.x3)
                 Text(nft.price.ethFormatted())
-                    .font(.ypBold17)
+                    .ypFont(.bold17)
                     .foregroundStyle(.ypBlack)
             }
             .accessibilityElement(children: .combine)
@@ -138,11 +144,20 @@ private struct CartCell: View {
 private struct CartLoadingCell: View {
     var body: some View {
         HStack(spacing: Spacing.x5) {
-            NftLoadingPlaceholder()
+            SkeletonBlock()
                 .frame(width: Constants.imageSize, height: Constants.imageSize)
+            VStack(alignment: .leading, spacing: Spacing.x2) {
+                SkeletonLine(width: Constants.skeletonNameWidth)
+                SkeletonLine(width: Constants.skeletonRatingWidth, height: SkeletonMetrics.smallLineHeight)
+                SkeletonLine(width: Constants.skeletonLabelWidth, height: SkeletonMetrics.smallLineHeight)
+                    .padding(.top, Spacing.x3)
+                SkeletonLine(width: Constants.skeletonPriceWidth)
+            }
             Spacer(minLength: 0)
         }
         .frame(height: Constants.imageSize)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(NSLocalizedString("Nft.loading", comment: "")))
     }
 }
 
@@ -156,22 +171,23 @@ private struct CartSummaryBar: View {
         HStack(spacing: Spacing.x6) {
             VStack(alignment: .leading, spacing: Spacing.x0_5) {
                 Text(String(format: NSLocalizedString("Cart.count", comment: ""), count))
-                    .font(.ypRegular15)
+                    .ypFont(.regular15)
                     .foregroundStyle(.ypBlack)
                 Text(total.ethFormatted())
-                    .font(.ypBold17)
+                    .ypFont(.bold17)
                     .foregroundStyle(.ypGreen)
             }
             .accessibilityElement(children: .combine)
 
             NavigationLink(value: AppRoute.payment) {
                 Text(NSLocalizedString("Cart.toPayment", comment: ""))
-                    .font(.ypBold17)
+                    .ypFont(.bold17)
                     .foregroundStyle(.ypWhite)
                     .frame(maxWidth: .infinity, minHeight: Constants.payButtonHeight)
                     .background(.ypBlack, in: RoundedRectangle(cornerRadius: Radius.large))
             }
             .buttonStyle(.plain)
+            .accessibilityIdentifier("cart.toPayment")
         }
         .padding(Spacing.x4)
         .background(
@@ -204,6 +220,11 @@ private enum Constants {
     static let buttonSize: CGFloat = 40
     static let payButtonHeight: CGFloat = 44
     static let removalAnimationDuration: TimeInterval = 0.25
+    static let skeletonCount = 3
+    static let skeletonNameWidth: CGFloat = 90
+    static let skeletonRatingWidth: CGFloat = 68
+    static let skeletonLabelWidth: CGFloat = 36
+    static let skeletonPriceWidth: CGFloat = 80
 }
 
 #if DEBUG

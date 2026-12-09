@@ -3,11 +3,18 @@ import XCTest
 
 final class NftServiceTests: XCTestCase {
     private func nftJSON(_ id: String) -> String {
-        #"{"name": "N\#(id)", "images": ["https://example.com/\#(id).png"], "rating": 3, "price": 1.5, "author": "1", "id": "\#(id)"}"#
+        #"""
+        {
+            "name": "N\#(id)", "images": ["https://example.com/\#(id).png"],
+            "rating": 3, "price": 1.5, "author": "1", "id": "\#(id)"
+        }
+        """#
     }
 
     private func makeClient(ids: [String]) -> RoutingNetworkClientStub {
-        RoutingNetworkClientStub(routes: Dictionary(uniqueKeysWithValues: ids.map { ("/api/v1/nft/\($0)", nftJSON($0)) }))
+        RoutingNetworkClientStub(routes: Dictionary(
+            uniqueKeysWithValues: ids.map { ("/api/v1/nft/\($0)", nftJSON($0)) }
+        ))
     }
 
     func testLoadNftsKeepsOriginalOrder() async throws {
@@ -65,4 +72,3 @@ final class NftServiceTests: XCTestCase {
         }
     }
 }
-

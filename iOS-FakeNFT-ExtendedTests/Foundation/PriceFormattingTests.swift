@@ -2,7 +2,6 @@ import XCTest
 @testable import iOS_FakeNFT_Extended
 
 final class PriceFormattingTests: XCTestCase {
-    /// Форматтер ставит неразрывный пробел — приводим к обычному для сравнения.
     private func normalized(_ string: String) -> String {
         string.replacingOccurrences(of: "\u{00A0}", with: " ")
             .replacingOccurrences(of: "\u{202F}", with: " ")

@@ -1,10 +1,13 @@
+import StoreKit
 import SwiftUI
 import UIKit
 
 struct TabBarView: View {
     @Environment(ServicesAssembly.self) private var servicesAssembly
     @Environment(UserStore.self) private var userStore
-    @State private var selectedTab: Tab = .catalog
+    @Environment(ReviewPrompter.self) private var reviewPrompter
+    @Environment(\.requestReview) private var requestReview
+    @State private var navigator = TabNavigator()
     @State private var profileRouter = Router()
     @State private var catalogRouter = Router()
     @State private var cartRouter = Router()
@@ -19,7 +22,7 @@ struct TabBarView: View {
     var body: some View {
         TabView(selection: tabSelection) {
             stack(router: profileRouter) {
-                PlaceholderView(title: Tab.profile.title)
+                ProfileView(profileService: servicesAssembly.profileService, userStore: userStore)
             }
             .tabItem { Tab.profile.label }
             .tag(Tab.profile)
@@ -34,6 +37,7 @@ struct TabBarView: View {
                 CartView(userStore: userStore, nftService: servicesAssembly.nftService)
             }
             .tabItem { Tab.cart.label }
+            .badge(userStore.cartIds.count)
             .tag(Tab.cart)
 
             stack(router: statisticsRouter) {
@@ -43,6 +47,11 @@ struct TabBarView: View {
             .tag(Tab.statistics)
         }
         .tint(.ypBlue)
+        .environment(navigator)
+        .onChange(of: navigator.catalogRequests) {
+            profileRouter.popToRoot()
+            cartRouter.popToRoot()
+        }
         .alert(
             Text(NSLocalizedString("Error.saveFailed", comment: "")),
             isPresented: Bindable(userStore).isSyncErrorPresented
@@ -51,18 +60,30 @@ struct TabBarView: View {
         } message: {
             Text(NSLocalizedString("Error.saveFailedMessage", comment: ""))
         }
+        .alert(
+            Text(NSLocalizedString("Review.title", comment: "")),
+            isPresented: Bindable(reviewPrompter).isPresented
+        ) {
+            Button(NSLocalizedString("Review.later", comment: ""), role: .cancel) {}
+            Button(NSLocalizedString("Review.rate", comment: "")) {
+                requestReview()
+            }
+            .keyboardShortcut(.defaultAction)
+        } message: {
+            Text(NSLocalizedString("Review.message", comment: ""))
+        }
     }
 
     // MARK: - Navigation
 
     private var tabSelection: Binding<Tab> {
         Binding {
-            selectedTab
+            navigator.selectedTab
         } set: { newTab in
-            if newTab == selectedTab {
+            if newTab == navigator.selectedTab {
                 router(for: newTab).popToRoot()
             }
-            selectedTab = newTab
+            navigator.selectedTab = newTab
         }
     }
 
@@ -92,6 +113,8 @@ struct TabBarView: View {
         let activeColor = UIColor(resource: ColorResource.ypBlue)
         let inactiveColor = UIColor(resource: ColorResource.ypBlack)
         let titleFont = UIFont.ypMedium10
+        let badgeColor = UIColor(resource: ColorResource.ypRed)
+        let badgeTextColor = UIColor(resource: ColorResource.ypWhiteUniversal)
 
         let appearance = UITabBarAppearance()
         appearance.configureWithOpaqueBackground()
@@ -103,6 +126,10 @@ struct TabBarView: View {
         itemAppearance.normal.titleTextAttributes = [.foregroundColor: inactiveColor, .font: titleFont]
         itemAppearance.selected.iconColor = activeColor
         itemAppearance.selected.titleTextAttributes = [.foregroundColor: activeColor, .font: titleFont]
+        itemAppearance.normal.badgeBackgroundColor = badgeColor
+        itemAppearance.selected.badgeBackgroundColor = badgeColor
+        itemAppearance.normal.badgeTextAttributes = [.foregroundColor: badgeTextColor]
+        itemAppearance.selected.badgeTextAttributes = [.foregroundColor: badgeTextColor]
 
         appearance.stackedLayoutAppearance = itemAppearance
         appearance.inlineLayoutAppearance = itemAppearance
@@ -153,4 +180,5 @@ extension TabBarView {
     TabBarView()
         .environment(ServicesAssembly(networkClient: DefaultNetworkClient(), nftStorage: NftStorageImpl()))
         .environment(UserStore.preview())
+        .environment(ReviewPrompter(isEnabled: false))
 }

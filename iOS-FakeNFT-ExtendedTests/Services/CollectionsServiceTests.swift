@@ -3,7 +3,10 @@ import XCTest
 
 final class CollectionsServiceTests: XCTestCase {
     private let collectionJSON = """
-    {"name": "Peach", "cover": "https://example.com/c.png", "nfts": ["1", "2"], "description": "", "author": "1", "id": "7"}
+    {
+        "name": "Peach", "cover": "https://example.com/c.png", "nfts": ["1", "2"],
+        "description": "", "author": "1", "id": "7"
+    }
     """
 
     func testLoadCollections() async throws {

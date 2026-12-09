@@ -123,6 +123,14 @@ final class StatisticsViewModel {
         }
     }
 
+    func retry() async {
+        if users.isEmpty {
+            await reload()
+        } else {
+            await loadNextPage()
+        }
+    }
+
     func loadMoreIfNeeded(after user: User) async {
         guard let index = users.firstIndex(where: { $0.id == user.id }),
               index >= users.count - prefetchDistance

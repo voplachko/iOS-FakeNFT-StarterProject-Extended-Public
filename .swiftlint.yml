@@ -1,0 +1,88 @@
+included:
+  - iOS-FakeNFT-Extended
+  - iOS-FakeNFT-ExtendedTests
+  - iOS-FakeNFT-ExtendedUITests
+
+excluded:
+  - iOS-FakeNFT-Extended/UI/NftDetails
+
+opt_in_rules:
+  - multiline_parameters
+  - multiline_parameters_brackets
+  - vertical_parameter_alignment_on_call
+  - closure_spacing
+  - empty_count
+  - first_where
+  - sorted_first_last
+  - contains_over_filter_count
+  - toggle_bool
+  - unneeded_parentheses_in_closure_argument
+  - yoda_condition
+  - fatal_error_message
+  - modifier_order
+
+disabled_rules:
+  - implicit_optional_initialization
+  - todo
+
+line_length:
+  warning: 120
+  ignores_urls: true
+
+function_body_length:
+  warning: 60
+
+nesting:
+  type_level: 2
+
+large_tuple:
+  warning: 3
+
+identifier_name:
+  excluded:
+    - id
+    - x
+    - y
+    - t
+    - p
+    - a
+    - b
+    - s
+    - dt
+    - ms
+    - x0_5
+    - x1
+    - x2
+    - x3
+    - x4
+    - x5
+    - x6
+    - x7
+    - x8
+    - x10
+    - x12
+
+type_name:
+  excluded:
+    - iOS_FakeNFT_ExtendedApp
+    - T
+    - G
+
+custom_rules:
+  no_descriptive_comments:
+    name: "Комментарии"
+    regex: '^[ \t]*//(?![ \t]*MARK:)'
+    message: "Комментарии в коде не пишем: решения — в docs/architecture.md, разделы — через // MARK:"
+    severity: warning
+
+  parameters_on_separate_lines:
+    name: "Параметры на отдельных строках"
+    regex: '(func\s+\w+|init[?!]?)\s*(<[^>\n]*>)?\((?:[^()\n]|\([^()\n]*\))*,(?:[^()\n]|\([^()\n]*\))*,(?:[^()\n]|\([^()\n]*\))*\)'
+    message: "Функция с 3 и больше параметрами — каждый параметр на своей строке"
+    severity: warning
+
+  no_gcd:
+    name: "Только Swift Concurrency"
+    regex: '\bDispatchQueue\b|\bDispatchGroup\b|\bDispatchSemaphore\b'
+    message: "GCD не используем: только async/await, Task и акторы"
+    severity: warning

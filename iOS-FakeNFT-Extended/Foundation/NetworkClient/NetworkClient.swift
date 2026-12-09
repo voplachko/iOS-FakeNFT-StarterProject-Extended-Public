@@ -3,6 +3,8 @@ import Foundation
 enum HTTPStatusCode {
     static let success = 200 ..< 300
     static let notFound = 404
+    static let serverErrors = 500 ..< 600
+    static let transient: Set<Int> = [408, 429]
 }
 
 enum NetworkClientError: Error {
@@ -19,7 +21,8 @@ protocol NetworkClient: Sendable {
 }
 
 actor DefaultNetworkClient: NetworkClient {
-    private let session: URLSession
+    private let transport: HTTPTransport
+    private let retryPolicy: RetryPolicy
     private let decoder: JSONDecoder
     private let encoder: JSONEncoder
     private let formEncoder: FormURLEncoder
@@ -27,13 +30,15 @@ actor DefaultNetworkClient: NetworkClient {
     private var requestCounter = 0
 
     init(
-        session: URLSession = URLSession.shared,
+        transport: HTTPTransport = URLSession.shared,
+        retryPolicy: RetryPolicy = .default,
         decoder: JSONDecoder = JSONDecoder(),
         encoder: JSONEncoder = JSONEncoder(),
         formEncoder: FormURLEncoder = FormURLEncoder(),
         logger: NetworkLogger = NetworkLogger()
     ) {
-        self.session = session
+        self.transport = transport
+        self.retryPolicy = retryPolicy
         self.decoder = decoder
         self.encoder = encoder
         self.formEncoder = formEncoder
@@ -85,6 +90,30 @@ actor DefaultNetworkClient: NetworkClient {
 
     private func perform(_ request: NetworkRequest) async throws -> (data: Data, id: Int) {
         let urlRequest = try create(request: request)
+        var retry = 0
+        while true {
+            do {
+                return try await performOnce(urlRequest)
+            } catch {
+                retry += 1
+                guard
+                    request.isRetryable,
+                    retry <= retryPolicy.maxRetries,
+                    retryPolicy.shouldRetry(error)
+                else { throw error }
+                let delay = retryPolicy.delay(forRetry: retry)
+                logger.logRetry(
+                    urlRequest,
+                    retry: retry,
+                    of: retryPolicy.maxRetries,
+                    delay: delay
+                )
+                try await Task.sleep(for: delay)
+            }
+        }
+    }
+
+    private func performOnce(_ urlRequest: URLRequest) async throws -> (data: Data, id: Int) {
         requestCounter += 1
         let id = requestCounter
         logger.logRequest(urlRequest, id: id)
@@ -94,7 +123,7 @@ actor DefaultNetworkClient: NetworkClient {
         let data: Data
         let response: URLResponse
         do {
-            (data, response) = try await session.data(for: urlRequest)
+            (data, response) = try await transport.send(urlRequest)
         } catch {
             if !error.isCancellation {
                 logger.logError(

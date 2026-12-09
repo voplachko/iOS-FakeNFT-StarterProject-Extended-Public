@@ -1,7 +1,6 @@
 import XCTest
 @testable import iOS_FakeNFT_Extended
 
-/// Сетевой клиент-заглушка: запоминает запросы и отдаёт заданный JSON.
 actor NetworkClientStub: NetworkClient {
     private let response: Data
     private(set) var requests: [NetworkRequest] = []
@@ -21,7 +20,6 @@ actor NetworkClientStub: NetworkClient {
     }
 }
 
-/// Клиент, который отвечает по пути запроса и отдаёт ответы в случайном порядке.
 actor RoutingNetworkClientStub: NetworkClient {
     private let routes: [String: String]
     private(set) var requestedPaths: [String] = []
@@ -41,7 +39,6 @@ actor RoutingNetworkClientStub: NetworkClient {
         }
         inFlight += 1
         maxInFlight = max(maxInFlight, inFlight)
-        // Случайная задержка — ответы приходят не по порядку.
         try await Task.sleep(for: .milliseconds(Int.random(in: 1...20)))
         inFlight -= 1
         guard let json = routes[path] else { throw NetworkClientError.httpStatusCode(404) }

@@ -5,6 +5,10 @@ struct NftCardView: View {
     let nft: Nft
 
     @Environment(UserStore.self) private var userStore
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(CartFlightCoordinator.self) private var cartFlight: CartFlightCoordinator?
+    @State private var imageFrame: CGRect = .zero
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.x2) {
@@ -15,6 +19,11 @@ struct NftCardView: View {
             }
         }
         .accessibilityElement(children: .contain)
+        .contextMenu {
+            menuItems
+        } preview: {
+            NftContextPreview(nft: nft)
+        }
     }
 
     // MARK: - Части
@@ -24,47 +33,34 @@ struct NftCardView: View {
             .aspectRatio(1, contentMode: .fit)
             .overlay {
                 KFImage(nft.images.first)
-                    .placeholder { ProgressView() }
+                    .downsampled(to: ImageLoading.TargetSize.nftGrid(for: dynamicTypeSize))
+                    .placeholder { SkeletonBlock(cornerRadius: 0) }
                     .cancelOnDisappear(true)
                     .resizable()
                     .scaledToFill()
             }
             .clipShape(RoundedRectangle(cornerRadius: Radius.medium))
+            .onGeometryChange(for: CGRect.self) { proxy in
+                proxy.frame(in: .global)
+            } action: { frame in
+                imageFrame = frame
+            }
             .overlay(alignment: .topTrailing) {
-                likeButton
+                LikeButton(nftId: nft.id)
             }
             .accessibilityHidden(true)
-    }
-
-    private var likeButton: some View {
-        let isLiked = userStore.isLiked(nft.id)
-        return Button {
-            userStore.toggleLike(nft.id)
-        } label: {
-            Image(.ic40Heart)
-                .renderingMode(.template)
-                .resizable()
-                .scaledToFit()
-                .foregroundStyle(isLiked ? Color.ypRed : Color.ypWhiteUniversal)
-                .frame(width: Constants.buttonSize, height: Constants.buttonSize)
-                .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .disabled(!userStore.canToggleLike(nft.id))
-        .sensoryFeedback(.selection, trigger: isLiked)
-        .accessibilityLabel(Text(NSLocalizedString(isLiked ? "Nft.unlike" : "Nft.like", comment: "")))
     }
 
     private var info: some View {
         HStack(alignment: .center, spacing: 0) {
             VStack(alignment: .leading, spacing: Spacing.x1) {
                 Text(nft.name)
-                    .font(.ypBold17)
+                    .ypFont(.bold17)
                     .foregroundStyle(.ypBlack)
                     .lineLimit(1)
                     .truncationMode(.tail)
                 Text(nft.price.ethFormatted())
-                    .font(.ypMedium10)
+                    .ypFont(.medium10)
                     .foregroundStyle(.ypBlack)
                     .lineLimit(1)
             }
@@ -79,7 +75,7 @@ struct NftCardView: View {
     private var cartButton: some View {
         let isInCart = userStore.isInCart(nft.id)
         return Button {
-            userStore.toggleCart(nft.id)
+            toggleCart()
         } label: {
             CartIcon(isInCart: isInCart)
                 .frame(width: Constants.buttonSize, height: Constants.buttonSize)
@@ -89,6 +85,88 @@ struct NftCardView: View {
         .disabled(!userStore.canToggleCart(nft.id))
         .sensoryFeedback(.impact(weight: .light), trigger: isInCart)
         .accessibilityLabel(Text(NSLocalizedString(isInCart ? "Nft.removeFromCart" : "Nft.addToCart", comment: "")))
+        .accessibilityIdentifier("nft.cart.\(nft.id)")
+    }
+}
+
+extension NftCardView {
+    @ViewBuilder
+    private var menuItems: some View {
+        let isInCart = userStore.isInCart(nft.id)
+        let isLiked = userStore.isLiked(nft.id)
+
+        Button {
+            toggleCart()
+        } label: {
+            Label(
+                NSLocalizedString(isInCart ? "Nft.removeFromCart" : "Nft.addToCart", comment: ""),
+                systemImage: isInCart ? "cart.badge.minus" : "cart.badge.plus"
+            )
+        }
+        .disabled(!userStore.canToggleCart(nft.id))
+
+        Button {
+            userStore.toggleLike(nft.id)
+        } label: {
+            Label(
+                NSLocalizedString(isLiked ? "Nft.unlike" : "Nft.like", comment: ""),
+                systemImage: isLiked ? "heart.slash" : "heart"
+            )
+        }
+        .disabled(!userStore.canToggleLike(nft.id))
+
+        if let url = nft.images.first {
+            ShareLink(
+                item: url,
+                subject: Text(nft.name),
+                message: Text(String(
+                    format: NSLocalizedString("Nft.shareMessage", comment: ""),
+                    nft.name,
+                    nft.price.ethFormatted()
+                ))
+            ) {
+                Label(NSLocalizedString("Nft.share", comment: ""), systemImage: "square.and.arrow.up")
+            }
+        }
+    }
+
+    private func toggleCart() {
+        let wasInCart = userStore.isInCart(nft.id)
+        userStore.toggleCart(nft.id)
+        guard !wasInCart, userStore.isInCart(nft.id), !reduceMotion else { return }
+        cartFlight?.launch(imageURL: nft.images.first, from: imageFrame)
+    }
+}
+
+private struct NftContextPreview: View {
+    let nft: Nft
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Spacing.x3) {
+            Color.ypLightGrey
+                .overlay {
+                    KFImage(nft.images.first)
+                        .downsampled(to: ImageLoading.TargetSize.preview)
+                        .resizable()
+                        .scaledToFill()
+                }
+                .frame(width: Constants.previewSize, height: Constants.previewSize)
+                .clipShape(RoundedRectangle(cornerRadius: Radius.medium))
+
+            VStack(alignment: .leading, spacing: Spacing.x1) {
+                Text(nft.name)
+                    .ypFont(.bold17)
+                    .foregroundStyle(.ypBlack)
+                    .lineLimit(2)
+                RatingView(rating: nft.rating)
+                Text(nft.price.ethFormatted())
+                    .ypFont(.regular15)
+                    .foregroundStyle(.ypBlack)
+            }
+        }
+        .padding(Spacing.x4)
+        .frame(width: Constants.previewSize + Spacing.x8)
+        .background(.ypWhite)
     }
 }
 
@@ -107,6 +185,10 @@ private struct CartIcon: View {
 
 private enum Constants {
     static let buttonSize: CGFloat = 40
+    static let previewSize: CGFloat = 280
+    static let skeletonRatingWidth: CGFloat = 68
+    static let skeletonNameWidth: CGFloat = 60
+    static let skeletonPriceWidth: CGFloat = 44
 }
 
 struct NftCardPlaceholder: View {
@@ -119,9 +201,9 @@ struct NftCardPlaceholder: View {
                 HStack(spacing: 0) {
                     VStack(alignment: .leading, spacing: Spacing.x1) {
                         Text(verbatim: " ")
-                            .font(.ypBold17)
+                            .ypFont(.bold17)
                         Text(verbatim: " ")
-                            .font(.ypMedium10)
+                            .ypFont(.medium10)
                     }
                     Spacer(minLength: 0)
                     Color.clear
@@ -129,6 +211,13 @@ struct NftCardPlaceholder: View {
                 }
             }
             .hidden()
+            .overlay(alignment: .leading) {
+                VStack(alignment: .leading, spacing: Spacing.x2) {
+                    SkeletonLine(width: Constants.skeletonRatingWidth, height: SkeletonMetrics.smallLineHeight)
+                    SkeletonLine(width: Constants.skeletonNameWidth)
+                    SkeletonLine(width: Constants.skeletonPriceWidth, height: SkeletonMetrics.smallLineHeight)
+                }
+            }
         }
     }
 }
@@ -136,14 +225,18 @@ struct NftCardPlaceholder: View {
 enum NftGrid {
     static let columnSpacing: CGFloat = 9
     static let rowSpacing: CGFloat = Spacing.x7
-    static let columns = Array(
-        repeating: GridItem(
-            .flexible(),
-            spacing: columnSpacing,
-            alignment: .top
-        ),
-        count: 3
-    )
+    static let columns = columns(for: .large)
+
+    static func columns(for dynamicTypeSize: DynamicTypeSize) -> [GridItem] {
+        Array(
+            repeating: GridItem(
+                .flexible(),
+                spacing: columnSpacing,
+                alignment: .top
+            ),
+            count: dynamicTypeSize.isAccessibilitySize ? 2 : 3
+        )
+    }
 }
 
 #if DEBUG

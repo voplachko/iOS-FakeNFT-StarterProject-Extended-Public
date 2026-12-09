@@ -3,15 +3,47 @@ import XCTest
 
 struct StubError: Error {}
 
-/// Профиль, который умеет падать на PUT.
+struct ProfileUpdateCall: Equatable {
+    let name: String?
+    let description: String?
+    let website: String?
+    let avatar: String?
+}
+
 actor ProfileServiceStub: ProfileService {
     var shouldFail = false
+    var shouldFailLoading = false
+    var shouldFailSaving = false
     private(set) var sentLikes: [[String]] = []
-    private var profile = Profile(id: "1", name: "", avatar: "", description: "", website: "", nfts: [], likes: ["1"])
+    private(set) var sentUpdates: [ProfileUpdateCall] = []
+    private(set) var loadCount = 0
+    private var profile: Profile
+
+    init(
+        profile: Profile = Profile(
+            id: "1",
+            name: "",
+            avatar: "",
+            description: "",
+            website: "",
+            nfts: [],
+            likes: ["1"]
+        )
+    ) {
+        self.profile = profile
+    }
 
     func setShouldFail(_ value: Bool) { shouldFail = value }
 
-    func loadProfile() async throws -> Profile { profile }
+    func setShouldFailLoading(_ value: Bool) { shouldFailLoading = value }
+
+    func setShouldFailSaving(_ value: Bool) { shouldFailSaving = value }
+
+    func loadProfile() async throws -> Profile {
+        loadCount += 1
+        if shouldFailLoading { throw StubError() }
+        return profile
+    }
 
     func updateLikes(_ ids: [String]) async throws -> Profile {
         sentLikes.append(ids)
@@ -19,8 +51,29 @@ actor ProfileServiceStub: ProfileService {
         return profile
     }
 
-    func updateProfile(name: String?, description: String?, website: String?, avatar: String?) async throws -> Profile {
-        profile
+    func updateProfile(
+        name: String?,
+        description: String?,
+        website: String?,
+        avatar: String?
+    ) async throws -> Profile {
+        sentUpdates.append(ProfileUpdateCall(
+            name: name,
+            description: description,
+            website: website,
+            avatar: avatar
+        ))
+        if shouldFailSaving { throw StubError() }
+        profile = Profile(
+            id: profile.id,
+            name: name ?? profile.name,
+            avatar: avatar ?? profile.avatar,
+            description: description ?? profile.description,
+            website: website ?? profile.website,
+            nfts: profile.nfts,
+            likes: profile.likes
+        )
+        return profile
     }
 }
 

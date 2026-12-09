@@ -19,7 +19,6 @@ final class SortOptionsTests: XCTestCase {
         XCTAssertEqual(Set(keys).count, keys.count)
     }
 
-    /// @AppStorage хранит rawValue — проверяем, что выбор переживает «перезапуск».
     func testSelectionSurvivesRestoreFromDefaults() throws {
         let suite = "SortOptionsTests"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))

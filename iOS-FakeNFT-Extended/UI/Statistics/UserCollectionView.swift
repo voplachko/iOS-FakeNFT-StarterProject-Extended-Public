@@ -3,6 +3,7 @@ import SwiftUI
 struct UserCollectionView: View {
     @State private var viewModel: UserCollectionViewModel
     @State private var selectedNft: Nft?
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     init(nftIds: [String], nftService: NftService) {
         _viewModel = State(initialValue: UserCollectionViewModel(nftIds: nftIds, nftService: nftService))
@@ -18,14 +19,12 @@ struct UserCollectionView: View {
                 NftDetailBridgeView(nftId: nft.id)
                     .ignoresSafeArea()
             }
-            .alert(
-                Text(NSLocalizedString("Error.loadData", comment: "")),
-                isPresented: $viewModel.isErrorPresented
-            ) {
-                Button(NSLocalizedString("Error.cancel", comment: ""), role: .cancel) {}
-                Button(NSLocalizedString("Error.repeat", comment: "")) {
-                    Task { await viewModel.load() }
-                }
+            .prefetchImages(
+                viewModel.slots.compactMap { $0.nft?.images.first },
+                maxPointSize: ImageLoading.TargetSize.nftGrid(for: dynamicTypeSize)
+            )
+            .loadErrorAlert(isPresented: $viewModel.isErrorPresented) {
+                await viewModel.load()
             }
             .task { await viewModel.loadIfNeeded() }
     }
@@ -36,7 +35,7 @@ struct UserCollectionView: View {
     private var content: some View {
         if viewModel.isEmpty {
             Text(NSLocalizedString("UserCollection.empty", comment: ""))
-                .font(.ypBold17)
+                .ypFont(.bold17)
                 .foregroundStyle(.ypBlack)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
@@ -51,7 +50,7 @@ struct UserCollectionView: View {
     }
 
     private var grid: some View {
-        LazyVGrid(columns: NftGrid.columns, spacing: NftGrid.rowSpacing) {
+        LazyVGrid(columns: NftGrid.columns(for: dynamicTypeSize), spacing: NftGrid.rowSpacing) {
             ForEach(viewModel.slots) { slot in
                 switch slot {
                 case .loading:

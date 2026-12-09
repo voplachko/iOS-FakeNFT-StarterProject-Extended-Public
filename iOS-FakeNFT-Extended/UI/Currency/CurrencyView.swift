@@ -3,6 +3,8 @@ import SwiftUI
 
 struct CurrencyView: View {
     @State private var viewModel: CurrencyViewModel
+    @State private var isSuccessCoverPresented = false
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     private let onPaymentFinished: () -> Void
 
     init(
@@ -19,7 +21,12 @@ struct CurrencyView: View {
 
     var body: some View {
         ScrollView {
-            LazyVGrid(columns: Constants.columns, spacing: Constants.gridSpacing) {
+            LazyVGrid(columns: Constants.columns(for: dynamicTypeSize), spacing: Constants.gridSpacing) {
+                if isSkeletonVisible {
+                    ForEach(0..<Constants.skeletonCount, id: \.self) { _ in
+                        CurrencySkeletonCell()
+                    }
+                }
                 ForEach(viewModel.currencies) { currency in
                     CurrencyCell(
                         currency: currency,
@@ -33,6 +40,8 @@ struct CurrencyView: View {
             .padding(.top, Spacing.x5)
         }
         .scrollIndicators(.hidden)
+        .scrollDisabled(isSkeletonVisible)
+        .animation(.easeOut, value: isSkeletonVisible)
         .safeAreaInset(edge: .bottom, spacing: 0) {
             PaymentBar(
                 canPay: viewModel.canPay,
@@ -44,32 +53,42 @@ struct CurrencyView: View {
         .navigationTitle(NSLocalizedString("Currency.title", comment: ""))
         .navigationBarTitleDisplayMode(.inline)
         .toolbarRole(.editor)
-        .loadingOverlay(viewModel.isLoading && viewModel.currencies.isEmpty)
         .sensoryFeedback(.selection, trigger: viewModel.selectedCurrencyId)
-        .fullScreenCover(isPresented: $viewModel.isSuccessPresented, onDismiss: onPaymentFinished) {
-            PaymentSuccessView {
-                viewModel.isSuccessPresented = false
+        .onChange(of: viewModel.isSuccessPresented) { _, isPresented in
+            guard isPresented else { return }
+            withoutAnimation {
+                isSuccessCoverPresented = true
             }
         }
-        .alert(
-            Text(NSLocalizedString("Error.loadData", comment: "")),
-            isPresented: $viewModel.isLoadErrorPresented
-        ) {
-            Button(NSLocalizedString("Error.cancel", comment: ""), role: .cancel) {}
-            Button(NSLocalizedString("Error.repeat", comment: "")) {
-                Task { await viewModel.load() }
-            }
+        .fullScreenCover(isPresented: $isSuccessCoverPresented) {
+            PaymentSuccessView(onBackToCart: finishPayment)
+                .presentationBackground(.clear)
         }
-        .alert(
-            Text(NSLocalizedString("Payment.failed", comment: "")),
-            isPresented: $viewModel.isPaymentErrorPresented
-        ) {
-            Button(NSLocalizedString("Error.cancel", comment: ""), role: .cancel) {}
-            Button(NSLocalizedString("Error.repeat", comment: "")) {
-                Task { await viewModel.pay() }
-            }
+        .loadErrorAlert(isPresented: $viewModel.isLoadErrorPresented) {
+            await viewModel.load()
+        }
+        .retryAlert(viewModel.paymentErrorTitle, isPresented: $viewModel.isPaymentErrorPresented) {
+            await viewModel.retryPayment()
         }
         .task { await viewModel.loadIfNeeded() }
+    }
+
+    private func finishPayment() {
+        withoutAnimation {
+            isSuccessCoverPresented = false
+            viewModel.isSuccessPresented = false
+            onPaymentFinished()
+        }
+    }
+
+    private func withoutAnimation(_ changes: () -> Void) {
+        var transaction = Transaction()
+        transaction.disablesAnimations = true
+        withTransaction(transaction, changes)
+    }
+
+    private var isSkeletonVisible: Bool {
+        viewModel.isLoading && viewModel.currencies.isEmpty
     }
 }
 
@@ -86,6 +105,7 @@ private struct CurrencyCell: View {
                 Color.ypBlackUniversal
                     .overlay {
                         KFImage(currency.imageURL)
+                            .downsampled(to: ImageLoading.TargetSize.currencyIcon)
                             .resizable()
                             .scaledToFit()
                     }
@@ -94,10 +114,10 @@ private struct CurrencyCell: View {
 
                 VStack(alignment: .leading, spacing: 0) {
                     Text(currency.title)
-                        .font(.ypRegular13)
+                        .ypFont(.regular13)
                         .foregroundStyle(.ypBlack)
                     Text(currency.name)
-                        .font(.ypRegular13)
+                        .ypFont(.regular13)
                         .foregroundStyle(.ypGreen)
                 }
                 .lineLimit(1)
@@ -118,6 +138,16 @@ private struct CurrencyCell: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(verbatim: "\(currency.title), \(currency.name)"))
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
+        .accessibilityIdentifier("currency.\(currency.id)")
+    }
+}
+
+private struct CurrencySkeletonCell: View {
+    var body: some View {
+        SkeletonBlock()
+            .frame(height: Constants.cellHeight)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(NSLocalizedString("Common.loading", comment: "")))
     }
 }
 
@@ -132,12 +162,12 @@ private struct PaymentBar: View {
         VStack(alignment: .leading, spacing: Spacing.x4) {
             VStack(alignment: .leading, spacing: 0) {
                 Text(NSLocalizedString("Currency.agreementPrefix", comment: ""))
-                    .font(.ypRegular13)
+                    .ypFont(.regular13)
                     .foregroundStyle(.ypBlack)
                 if let url = AppLinks.userAgreement {
                     NavigationLink(value: AppRoute.website(url)) {
                         Text(NSLocalizedString("Currency.agreementLink", comment: ""))
-                            .font(.ypRegular13)
+                            .ypFont(.regular13)
                             .foregroundStyle(.ypBlue)
                     }
                 }
@@ -146,7 +176,7 @@ private struct PaymentBar: View {
             Button(action: onPay) {
                 ZStack {
                     Text(NSLocalizedString("Currency.pay", comment: ""))
-                        .font(.ypBold17)
+                        .ypFont(.bold17)
                         .foregroundStyle(.ypWhite)
                         .opacity(isPaying ? 0 : 1)
                     if isPaying {
@@ -160,6 +190,7 @@ private struct PaymentBar: View {
             }
             .buttonStyle(.plain)
             .disabled(!canPay)
+            .accessibilityIdentifier("currency.pay")
         }
         .padding(Spacing.x4)
         .background(
@@ -174,16 +205,19 @@ private struct PaymentBar: View {
 
 private enum Constants {
     static let gridSpacing: CGFloat = 7
-    static let columns = Array(
-        repeating: GridItem(.flexible(), spacing: gridSpacing),
-        count: 2
-    )
+    static func columns(for dynamicTypeSize: DynamicTypeSize) -> [GridItem] {
+        Array(
+            repeating: GridItem(.flexible(), spacing: gridSpacing),
+            count: dynamicTypeSize.isAccessibilitySize ? 1 : 2
+        )
+    }
     static let cellHeight: CGFloat = 46
     static let iconSize: CGFloat = 36
     static let iconCornerRadius: CGFloat = 6
     static let selectionBorderWidth: CGFloat = 1
     static let payButtonHeight: CGFloat = 60
     static let disabledOpacity: Double = 0.5
+    static let skeletonCount = 8
 }
 
 #if DEBUG

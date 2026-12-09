@@ -1,7 +1,6 @@
 import XCTest
 @testable import iOS_FakeNFT_Extended
 
-/// Проверка декодирования сетевых моделей на JSON из API.html.
 final class NetworkModelsDecodingTests: XCTestCase {
     private let decoder = JSONDecoder()
 
@@ -89,7 +88,12 @@ final class NetworkModelsDecodingTests: XCTestCase {
 
     func testCurrencyDecoding() throws {
         let json = """
-        [{"title": "Bitcoin", "name": "BTC", "image": "https://code.s3.yandex.net/Mobile/iOS/Currencies/Bitcoin_(BTC).png", "id": "1"}]
+        [{
+            "title": "Bitcoin",
+            "name": "BTC",
+            "image": "https://code.s3.yandex.net/Mobile/iOS/Currencies/Bitcoin_(BTC).png",
+            "id": "1"
+        }]
         """
         let currencies = try decode([Currency].self, json)
         XCTAssertEqual(currencies[0].title, "Bitcoin")
@@ -126,5 +130,31 @@ final class NetworkModelsDecodingTests: XCTestCase {
         XCTAssertTrue(result.success)
         XCTAssertEqual(result.orderId, "1")
         XCTAssertEqual(result.id, "3")
+    }
+
+    func testNftAuthorNameFromWebsite() {
+        let fromURL = Nft(
+            id: "1",
+            name: "",
+            images: [],
+            rating: 0,
+            price: 0,
+            author: "https://dreamy_hamilton.fakenfts.org/"
+        )
+        let plain = Nft(id: "2", name: "", images: [], rating: 0, price: 0, author: "John Doe")
+
+        XCTAssertEqual(fromURL.authorName, "Dreamy Hamilton")
+        XCTAssertEqual(plain.authorName, "John Doe")
+    }
+
+    func testDuplicateNftIdsAreRemovedKeepingOrder() throws {
+        let json = """
+        {
+            "name": "orci maecenas", "cover": "", "description": "", "author": "Shawn Hardin",
+            "nfts": ["1fda", "db19", "db19", "1fda", "77aa"], "id": "014a"
+        }
+        """
+        let collection = try decode(NftCollection.self, json)
+        XCTAssertEqual(collection.nfts, ["1fda", "db19", "77aa"])
     }
 }
