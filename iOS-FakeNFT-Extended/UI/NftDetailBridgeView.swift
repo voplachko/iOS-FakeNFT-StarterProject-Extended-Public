@@ -1,22 +1,14 @@
 import SwiftUI
 
 struct NftDetailBridgeView: UIViewControllerRepresentable {
-    typealias UIViewControllerType = NftDetailViewController
-
     @Environment(ServicesAssembly.self) var servicesAssembly
+    var nftId = "7773e33c-ec15-4230-a102-92426a3a6d5a"
 
-    func makeUIViewController(context: Context) -> NftDetailViewController {
-        let assembly = NftDetailAssembly(servicesAssembler: servicesAssembly)
-        let nftInput = NftDetailInput(id: Constants.testNftId)
-        let nftViewController = assembly.build(with: nftInput) as! NftDetailViewController
-        return nftViewController
+    func makeUIViewController(context: Context) -> UIViewController {
+        NftDetailAssembly(servicesAssembler: servicesAssembly)
+            .build(with: NftDetailInput(id: nftId))
     }
 
-    func updateUIViewController(_ uiViewController: NftDetailViewController, context: Context) {
-        // Обновляет состояние указанного контроллера представления новой информацией из SwiftUI.
+    func updateUIViewController(_ uiViewController: UIViewController, context: Context) {
     }
-}
-
-private enum Constants {
-    static let testNftId = "7773e33c-ec15-4230-a102-92426a3a6d5a"
 }

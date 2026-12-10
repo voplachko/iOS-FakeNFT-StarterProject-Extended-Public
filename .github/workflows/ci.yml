@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - develop
+      - feature/fakenft
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: SwiftLint
+    runs-on: ubuntu-latest
+    container: ghcr.io/realm/swiftlint:0.65.1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint
+        run: swiftlint lint --strict --reporter github-actions-logging
+
+  test:
+    name: Build & Tests
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Xcode version
+        run: xcodebuild -version
+
+      - name: Pick iPhone simulator
+        id: simulator
+        run: |
+          UDID=$(xcrun simctl list devices available --json | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          runtimes = sorted((r for r in devices if ".iOS-" in r), reverse=True)
+          phones = [d["udid"] for r in runtimes for d in devices[r] if d["name"].startswith("iPhone")]
+          print(phones[0])
+          ')
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+
+      - name: Build and test
+        run: |
+          set -o pipefail
+          command -v xcbeautify >/dev/null || brew install xcbeautify
+          xcodebuild test \
+            -project iOS-FakeNFT-Extended.xcodeproj \
+            -scheme iOS-FakeNFT-Extended \
+            -destination "id=${{ steps.simulator.outputs.udid }}" \
+            -only-testing:iOS-FakeNFT-ExtendedTests \
+            -only-testing:iOS-FakeNFT-ExtendedUITests/PurchaseFlowUITests \
+            -only-testing:iOS-FakeNFT-ExtendedUITests/OnboardingUITests \
+            -only-testing:iOS-FakeNFT-ExtendedUITests/LocalizationUITests \
+            -only-testing:iOS-FakeNFT-ExtendedUITests/AccessibilityAuditUITests \
+            -resultBundlePath TestResults.xcresult \
+            -skipPackagePluginValidation \
+            CODE_SIGNING_ALLOWED=NO \
+            | xcbeautify --renderer github-actions
+
+      - name: Upload test results
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: TestResults
+          path: TestResults.xcresult

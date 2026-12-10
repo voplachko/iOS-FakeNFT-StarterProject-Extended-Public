@@ -7,14 +7,17 @@ enum HttpMethod: String {
     case delete = "DELETE"
 }
 
-protocol NetworkRequest {
+protocol NetworkRequest: Sendable {
     var endpoint: URL? { get }
     var httpMethod: HttpMethod { get }
     var dto: Encodable? { get }
+    var formFields: [String: FormValue]? { get }
+    var isRetryable: Bool { get }
 }
 
-// default values
 extension NetworkRequest {
     var httpMethod: HttpMethod { .get }
     var dto: Encodable? { nil }
+    var formFields: [String: FormValue]? { nil }
+    var isRetryable: Bool { httpMethod == .get }
 }
