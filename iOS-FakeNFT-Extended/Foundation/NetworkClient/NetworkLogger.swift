@@ -131,7 +131,7 @@ struct NetworkLogger: Sendable {
             lines.append("URLError code: \(urlError.code.rawValue)")
             let offlineCodes: [URLError.Code] = [.notConnectedToInternet, .cannotFindHost, .timedOut]
             if offlineCodes.contains(urlError.code) {
-                lines.append("Подсказка: сервер доступен только через VPN")
+                lines.append("Подсказка: проверьте подключение к сети и доступность сервера")
             }
         }
         lines.append("Время: \(milliseconds(duration))")

@@ -84,7 +84,7 @@ final class NetworkLoggerTests: XCTestCase {
         XCTAssertTrue(text.contains("ещё 40 символов"))
     }
 
-    func testOfflineErrorHintsAboutVPN() {
+    func testOfflineErrorAddsConnectivityHint() {
         let text = logger.formatError(
             URLError(.notConnectedToInternet),
             request: URLRequest(url: url),
@@ -92,7 +92,7 @@ final class NetworkLoggerTests: XCTestCase {
             duration: .zero
         )
         XCTAssertTrue(text.contains("ERROR #2"))
-        XCTAssertTrue(text.contains("VPN"))
+        XCTAssertTrue(text.contains("Подсказка"))
     }
 
     func testDecodingErrorNamesTheField() {

@@ -10,7 +10,7 @@ final class NetworkMonitor {
 
     @ObservationIgnored private let updates: @Sendable () -> AsyncStream<Bool>
 
-    init(updates: @escaping @Sendable () -> AsyncStream<Bool> = NetworkMonitor.systemUpdates) {
+    init(updates: @escaping @Sendable () -> AsyncStream<Bool> = { NetworkMonitor.systemUpdates() }) {
         self.updates = updates
     }
 
